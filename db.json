@@ -195,6 +195,341 @@
       "linkedin": ""
     },
     {
+      "id": 8,
+      "name": "Muhamad Affan Febryan Tanjung",
+      "role": "Data, DWBI & Web Developer",
+      "category": "Data",
+      "headline": "Mahasiswa Semester 7 S1 Sistem Informasi · Telkom University Jakarta",
+      "location": "Cibitung, Kab. Bekasi, Indonesia",
+      "phone": "+62 888-0819-518",
+      "github": "",
+      "linkedin": "https://www.linkedin.com/in/affan-febriantanjung-66b27428b",
+      "email": "Affanfebriantanjung03@gmail.com",
+      "color": [
+        "#0F766E",
+        "#10B981"
+      ],
+      "photo": "/reza/foto-affan.png",
+      "openToCollab": true,
+      "endorsements": 0,
+      "about": "Mahasiswa semester 7 Program Studi Sistem Informasi di Telkom University Jakarta dengan minat besar pada pengembangan ide bisnis berbasis teknologi, pengelolaan data (Pentaho & MySQL), inovasi digital, manajemen proyek, dan pengembangan aplikasi web.",
+      "aboutParagraphs": [
+        "Saya merupakan mahasiswa semester 7 Program Studi Sistem Informasi di Telkom University Jakarta yang memiliki minat besar dalam bidang pengembangan ide bisnis berbasis teknologi dan pengelolaan data. Saya tertarik mempelajari lebih dalam bagaimana data dapat dimanfaatkan untuk mendukung pengambilan keputusan yang efektif melalui tools seperti Pentaho dan MySQL.",
+        "Selain fokus pada aspek teknis termasuk pengalaman membangun beberapa proyek web seperti Fruvit, Siar, dan Si-Kokin . Saya juga pernah menjadi Asisten Praktikum DWBI dan saya juga memiliki ketertarikan terhadap inovasi digital dan manajemen proyek, terutama yang berkaitan dengan solusi teknologi informasi di dunia bisnis modern."
+      ],
+      "quickInfo": [
+        {
+          "label": "Domisili",
+          "value": "Cibitung, Kab. Bekasi"
+        },
+        {
+          "label": "Kampus",
+          "value": "Telkom University Jakarta"
+        },
+        {
+          "label": "Fokus Utama",
+          "value": "Data, DWBI & Web Dev"
+        },
+        {
+          "label": "Bahasa",
+          "value": "ID, EN, JP (Basic)"
+        }
+      ],
+      "highlights": [
+        {
+          "value": "3.75",
+          "label": "IPK Saat Ini",
+          "sub": "Skala 4.00 · Semester 7"
+        },
+        {
+          "value": "3",
+          "label": "Proyek Web",
+          "sub": "Fruvit, Siar & Si-Kokin"
+        },
+        {
+          "value": "DWBI",
+          "label": "Asisten Praktikum",
+          "sub": "Telkom University Jakarta"
+        },
+        {
+          "value": "3 Bahasa",
+          "label": "Kemampuan Bahasa",
+          "sub": "ID, English & Japanese"
+        }
+      ],
+      "skills": [
+        {
+          "name": "Pentaho (DWBI)",
+          "desc": "Hard Skill · Proses ETL & pengelolaan data DWBI",
+          "level": 85,
+          "endorsements": 0
+        },
+        {
+          "name": "MySQL",
+          "desc": "Hard Skill · Pengelolaan & query basis data",
+          "level": 85,
+          "endorsements": 0
+        },
+        {
+          "name": "Laravel (Web Dev)",
+          "desc": "Proyek Web · Fruvit, SIAR & SIKOKIN",
+          "level": 85,
+          "endorsements": 0
+        },
+        {
+          "name": "Python",
+          "desc": "Hard Skill · Pengolahan data & analitik dasar",
+          "level": 78,
+          "endorsements": 0
+        },
+        {
+          "name": "UI/UX Design (Figma)",
+          "desc": "Basic · Desain antarmuka aplikasi web",
+          "level": 70,
+          "endorsements": 0
+        },
+        {
+          "name": "Microsoft Office",
+          "desc": "Hard Skill · Dokumentasi & administrasi",
+          "level": 85,
+          "endorsements": 0
+        },
+        {
+          "name": "Manajemen Proyek",
+          "desc": "Fokus Minat · Inovasi digital & bisnis TI",
+          "level": 80,
+          "endorsements": 0
+        },
+        {
+          "name": "Komunikasi & Kerja Sama Tim",
+          "desc": "Soft Skill · Disiplin & tanggung jawab",
+          "level": 88,
+          "endorsements": 0
+        }
+      ],
+      "skillGroups": [
+        {
+          "title": "Data & Pengembangan Web",
+          "desc": "Perangkat pengelolaan data, analitik dasar, dan pembuatan aplikasi web.",
+          "items": [
+            {
+              "name": "MySQL",
+              "tag": "Hard Skill"
+            },
+            {
+              "name": "Pentaho (DWBI)",
+              "tag": "Hard Skill"
+            },
+            {
+              "name": "Python",
+              "tag": "Hard Skill"
+            },
+            {
+              "name": "Web Development (Laravel)",
+              "tag": "Proyek Web"
+            }
+          ]
+        },
+        {
+          "title": "Desain & Produktivitas",
+          "desc": "Desain antarmuka, dokumentasi, dan dukungan manajemen proyek.",
+          "items": [
+            {
+              "name": "UI/UX Design (Figma)",
+              "tag": "Basic"
+            },
+            {
+              "name": "Microsoft Office",
+              "tag": "Hard Skill"
+            },
+            {
+              "name": "Inovasi Digital & Bisnis TI",
+              "tag": "Fokus Minat"
+            },
+            {
+              "name": "Manajemen Proyek",
+              "tag": "Fokus Minat"
+            }
+          ]
+        },
+        {
+          "title": "Soft Skills & Bahasa",
+          "desc": "Komunikasi, kolaborasi tim, serta kemampuan bahasa kerja.",
+          "items": [
+            {
+              "name": "Komunikasi yang Baik",
+              "tag": "Soft Skill"
+            },
+            {
+              "name": "Kerja Sama Tim",
+              "tag": "Soft Skill"
+            },
+            {
+              "name": "Disiplin & Tanggung Jawab",
+              "tag": "Soft Skill"
+            },
+            {
+              "name": "Bahasa Indonesia",
+              "tag": "Native"
+            },
+            {
+              "name": "English",
+              "tag": "Intermediate"
+            },
+            {
+              "name": "Japanese",
+              "tag": "Basic"
+            }
+          ]
+        }
+      ],
+      "experience": [
+        {
+          "title": "Asisten Praktikum (Asprak) DWBI",
+          "org": "Universitas Telkom Jakarta",
+          "period": "Sep 2025 – Des 2026",
+          "location": "Jakarta, Indonesia",
+          "type": "Akademik",
+          "desc": "Berperan sebagai Asisten Praktikum mata kuliah Data Warehouse & Business Intelligence (DWBI) di Program Studi Sistem Informasi.",
+          "points": [
+            "Mendampingi mahasiswa dalam praktikum pengelolaan data, proses ETL, dan pemanfaatan data untuk pengambilan keputusan bisnis.",
+            "Mendukung pemahaman penggunaan perangkat pengelolaan data seperti Pentaho dan MySQL."
+          ],
+          "tags": [
+            "DWBI",
+            "Pentaho",
+            "MySQL",
+            "Data Management"
+          ]
+        },
+        {
+          "title": "Bendahara II",
+          "org": "UKM Basket — Universitas Telkom Jakarta",
+          "period": "Feb 2025 – Agu 2025",
+          "location": "Jakarta, Indonesia",
+          "type": "Organisasi",
+          "desc": "Mengelola pencatatan keuangan operasional dan pengadaan kebutuhan perlengkapan kegiatan UKM Basket.",
+          "points": [
+            "Mencatat uang kas bulanan secara tertib dan transparan.",
+            "Mencatat dan mengelola administrasi pembayaran pembuatan jersey basket.",
+            "Mencarikan serta membandingkan harga barang yang dibutuhkan saat penyelenggaraan event."
+          ],
+          "tags": [
+            "Administrasi Keuangan",
+            "Kerja Sama Tim",
+            "Disiplin"
+          ]
+        },
+        {
+          "title": "Magang Industri",
+          "org": "PT Indalex",
+          "period": "Apr 2023 – Jun 2023",
+          "location": "Bekasi, Indonesia",
+          "type": "Magang",
+          "desc": "Terlibat langsung dalam dukungan perakitan material proyek konstruksi apartemen, logistik gudang, dan operasional produksi harian.",
+          "points": [
+            "Membantu proses perakitan kusen aluminium dan material kaca untuk proyek pembangunan apartemen.",
+            "Mengantarkan material yang telah selesai dirakit ke gudang serta memastikan penyimpanannya tertata dengan baik.",
+            "Mengambil material yang dibutuhkan dari gudang serta membantu kelancaran kegiatan produksi harian di lapangan."
+          ],
+          "tags": [
+            "Operasional Produksi",
+            "Manajemen Material",
+            "Tanggung Jawab"
+          ]
+        }
+      ],
+      "education": [
+        {
+          "title": "S1 Sistem Informasi (Semester 7)",
+          "org": "Telkom University Jakarta",
+          "period": "IPK 3.75 / 4.00",
+          "desc": "Berfokus pada pengelolaan data (Pentaho & MySQL), Data Warehouse & Business Intelligence (DWBI), inovasi digital, manajemen proyek, dan pengembangan aplikasi web."
+        }
+      ],
+      "certifications": [],
+      "projects": [
+        {
+          "id": "affan-fruvit",
+          "title": "Web Fruvit",
+          "category": "E-Commerce / Web",
+          "meta": "Fruvit",
+          "desc": "Website pemesanan produk buah segar Fruvit (Salad Buah Creamy Cheese, Susu Jelly, dan Buah Potong) yang dilengkapi katalog menu, keranjang belanja, cek pesanan, serta opsi pembayaran QRIS/Cash untuk pickup dan delivery.",
+          "background": "Website pemesanan produk buah segar Fruvit (Salad Buah Creamy Cheese, Susu Jelly, dan Buah Potong) untuk memudahkan pelanggan melihat menu dan melakukan pemesanan secara daring.",
+          "goal": "Menyediakan alur pemesanan produk buah segar yang praktis melalui katalog menu, keranjang belanja, cek pesanan, serta opsi pembayaran QRIS/Cash untuk pickup dan delivery.",
+          "contribution": "Muhamad Affan Febryan Tanjung: perancangan UI/UX dan pengembangan aplikasi web menggunakan Laravel dan MySQL.",
+          "features": [
+            "Katalog menu (Salad Buah Creamy Cheese, Susu Jelly, dan Buah Potong)",
+            "Keranjang belanja",
+            "Cek pesanan",
+            "Opsi pembayaran QRIS/Cash untuk pickup dan delivery"
+          ],
+          "stack": [
+            "E-Commerce",
+            "Laravel",
+            "MySQL",
+            "UI/UX"
+          ],
+          "color": "#0F766E",
+          "image": "/affan/fruvit.png",
+          "demo": "https://fruvitid.vercel.app/",
+          "github": "https://github.com/DwitamaGalih/FRUVIT.ID"
+        },
+        {
+          "id": "affan-siar",
+          "title": "SIAR — Sistem Informasi Arsip & Routing",
+          "category": "Sistem Informasi",
+          "meta": "2026 · F.Psi UI",
+          "desc": "Platform pengelolaan arsip dan surat untuk Fakultas Psikologi Universitas Indonesia dengan fitur penomoran otomatis, pembuatan naskah, routing distribusi naskah, serta autentikasi Login SSO Fakultas dan email.",
+          "background": "Platform pengelolaan arsip dan surat untuk Fakultas Psikologi Universitas Indonesia agar pengelolaan naskah dan distribusinya berjalan terstruktur dan efisien.",
+          "goal": "Menyediakan penomoran otomatis, pembuatan naskah, dan routing distribusi naskah yang terintegrasi dengan autentikasi Login SSO Fakultas dan email.",
+          "contribution": "Muhamad Affan Febryan Tanjung: pengembangan platform sistem informasi arsip & routing menggunakan Laravel.",
+          "features": [
+            "Penomoran surat otomatis",
+            "Pembuatan naskah",
+            "Routing distribusi naskah",
+            "Autentikasi Login SSO Fakultas dan email"
+          ],
+          "stack": [
+            "Sistem Informasi",
+            "Laravel",
+            "SSO Fakultas",
+            "Arsip & Routing"
+          ],
+          "color": "#047857",
+          "image": "/affan/siar.jpg",
+          "demo": "https://siar-psi-ui.vercel.app/",
+          "github": "https://github.com/Leitzch/SIAR"
+        },
+        {
+          "id": "affan-sikokin",
+          "title": "SIKOKIN — Sistem Informasi Kontrak Kinerja",
+          "category": "Sistem Informasi",
+          "meta": "2026 · F.Psi UI",
+          "desc": "Portal terpadu untuk Fakultas Psikologi Universitas Indonesia yang mendukung perencanaan kontrak kinerja, penurunan target, serta evaluasi realisasi kinerja unit kerja dengan akses Login SSO UI.",
+          "background": "Portal terpadu untuk Fakultas Psikologi Universitas Indonesia guna mendukung pengelolaan kontrak kinerja di tingkat unit kerja.",
+          "goal": "Mendukung perencanaan kontrak kinerja, penurunan target, serta evaluasi realisasi kinerja unit kerja dengan akses Login SSO UI.",
+          "contribution": "Muhamad Affan Febryan Tanjung: pengembangan portal monitoring kontrak kinerja menggunakan Laravel.",
+          "features": [
+            "Perencanaan kontrak kinerja",
+            "Penurunan target unit kerja",
+            "Evaluasi realisasi kinerja unit kerja",
+            "Akses Login SSO UI"
+          ],
+          "stack": [
+            "Sistem Informasi",
+            "Laravel",
+            "SSO UI",
+            "Monitoring Kinerja"
+          ],
+          "color": "#115E59",
+          "image": "/affan/sikokin.png",
+          "demo": "https://si-kokin.vercel.app/",
+          "github": "https://github.com/Leitzch/Si-Kokin"
+        }
+      ]
+    },
+    {
       "id": 1,
       "name": "Aulia Rahma",
       "role": "UI/UX Designer",
