@@ -1,0 +1,806 @@
+{
+  "members": [
+    {
+      "id": 7,
+      "name": "Reza Mohammad Rifky",
+      "role": "System Analyst",
+      "category": "System Analyst",
+      "headline": "S1 Sistem Informasi | System Analyst",
+      "location": "Tangerang, Indonesia",
+      "phone": "081382369934",
+      "github": "https://github.com/R3ZA2",
+      "email": "rezarifk2@gmail.com",
+      "color": [
+        "#3B1F4A",
+        "#F2B705"
+      ],
+      "photo": "/reza/foto.png",
+      "openToCollab": false,
+      "endorsements": 0,
+      "about": "Saya senang dan mudah bersosialisasi serta bekerja sama dengan orang yang baru saya kenal. Saya dikenal sebagai pendengar yang baik, sehingga mampu menangkap inti persoalan dan memberikan solusi yang tepat.",
+      "skills": [
+        {
+          "name": "Analisis Sistem",
+          "desc": "Mampu memberikan jawaban atas permasalahan. Pemodelan UML: class, activity, dan sequence diagram.",
+          "endorsements": 0
+        },
+        {
+          "name": "Komunikasi & Jaringan",
+          "desc": "Mudah membangun relasi dan menyampaikan gagasan.",
+          "endorsements": 0
+        },
+        {
+          "name": "Kerja Tim & Mandiri",
+          "desc": "Mampu bekerja dalam tim maupun secara independen.",
+          "endorsements": 0
+        },
+        {
+          "name": "Tahan Tekanan",
+          "desc": "Mampu bekerja di bawah tekanan dan multitugas.",
+          "endorsements": 0
+        },
+        {
+          "name": "Kualitas Kerja",
+          "desc": "Mengikuti instruksi dan memberikan hasil berkualitas.",
+          "endorsements": 0
+        },
+        {
+          "name": "Disiplin & Integritas",
+          "desc": "",
+          "endorsements": 0
+        }
+      ],
+      "experience": [
+        {
+          "title": "Wakil Ketua",
+          "org": "UKM Basket Telkom University Jakarta",
+          "period": "Nov 2024 – sekarang",
+          "desc": "Mengelola dan mengoordinasikan divisi, menyusun visi misi serta program kerja, membuat event basket, dan menjadi penasihat ketua."
+        },
+        {
+          "title": "Marketing Crew (FGD Telemarketing)",
+          "org": "Telkom University",
+          "period": "Jan 2024 – sekarang",
+          "desc": "Memberikan informasi jalur masuk Telkom University dan membuat konten FGD."
+        },
+        {
+          "title": "Praktik Kerja Lapangan (PKL)",
+          "org": "Polres Metro Tangerang Kota, Laka Lantas",
+          "period": "Mar 2022 – Mei 2022",
+          "desc": "Mencatat laporan harian kecelakaan lalu lintas, sosialisasi tertib lalu lintas, memperbaiki jaringan ruang lalu lintas, dan menjaga kebersihan lingkungan kerja."
+        }
+      ],
+      "education": [
+        {
+          "title": "S1 Sistem Informasi",
+          "org": "Telkom University Jakarta",
+          "period": "2023 – sekarang"
+        },
+        {
+          "title": "SMKN 1 Tangerang",
+          "org": "",
+          "period": "2020 – 2023"
+        },
+        {
+          "title": "SMPN 1 Kelapa Dua",
+          "org": "",
+          "period": "2017 – 2019"
+        },
+        {
+          "title": "SDN Prapat 2",
+          "org": "",
+          "period": "2010 – 2016"
+        }
+      ],
+      "certifications": [
+        {
+          "title": "Sertifikasi Jaringan",
+          "org": "Cisco"
+        },
+        {
+          "title": "Certified System Analyst",
+          "org": "System Analyst"
+        }
+      ],
+      "projects": [
+        {
+          "background": "Tugas besar mata kuliah Analisis Perancangan Sistem Informasi.",
+          "goal": "",
+          "contribution": "",
+          "image": "/reza/class-diagram.png",
+          "demo": "",
+          "github": "",
+          "id": "reza-apsi",
+          "title": "Proyek Tugas Besar: Analisis Perancangan Sistem Informasi",
+          "category": "System Analyst",
+          "desc": "Tugas besar mata kuliah Analisis Perancangan Sistem Informasi berupa pemodelan UML: class, activity, dan sequence diagram.",
+          "features": [
+            "Class diagram",
+            "Activity diagram",
+            "Sequence diagram"
+          ],
+          "stack": [
+            "UML"
+          ],
+          "color": "#0F766E",
+          "images": [
+            {
+              "src": "/reza/class-diagram.png",
+              "caption": "Class diagram"
+            },
+            {
+              "src": "/reza/activity-kurir.png",
+              "caption": "Activity diagram: kurir"
+            },
+            {
+              "src": "/reza/sequence-pengiriman.png",
+              "caption": "Sequence diagram: pengiriman produk akhir"
+            },
+            {
+              "src": "/reza/sequence-validasi.png",
+              "caption": "Sequence diagram: validasi"
+            },
+            {
+              "src": "/reza/sequence-menu-validasi.png",
+              "caption": "Sequence diagram: menu validasi"
+            }
+          ]
+        },
+        {
+          "background": "Latihan mata kuliah Pengembangan UI Lanjut.",
+          "goal": "",
+          "contribution": "",
+          "image": "",
+          "demo": "",
+          "github": "https://github.com/R3ZA2/belajar-vue",
+          "id": "reza-vue",
+          "title": "Gatherly (belajar-vue)",
+          "category": "Frontend",
+          "desc": "Latihan mata kuliah Pengembangan UI Lanjut: website event komunitas dengan Vue.",
+          "features": [
+            "Daftar dan detail event",
+            "Halaman kategori",
+            "Navigasi bertingkat dengan breadcrumb"
+          ],
+          "stack": [
+            "Vue 3",
+            "Vue Router",
+            "Pinia",
+            "Vite"
+          ],
+          "color": "#15803D"
+        },
+        {
+          "background": "Halaman CV daring yang memuat profil, pendidikan, dan pengalaman saya.",
+          "goal": "",
+          "contribution": "",
+          "image": "",
+          "demo": "",
+          "github": "https://github.com/R3ZA2/CV",
+          "id": "reza-cv",
+          "title": "Website CV Pribadi",
+          "category": "Frontend",
+          "desc": "Halaman CV satu halaman berisi kontak, pendidikan, keahlian, bahasa, dan pengalaman.",
+          "features": [
+            "Sidebar foto dan kontak",
+            "Riwayat kerja dan organisasi"
+          ],
+          "stack": [
+            "HTML",
+            "CSS"
+          ],
+          "color": "#C2410C"
+        }
+      ],
+      "linkedin": ""
+    },
+    {
+      "id": 1,
+      "name": "Aulia Rahma",
+      "role": "UI/UX Designer",
+      "category": "UI/UX",
+      "headline": "UI/UX Designer | Design System & User Research",
+      "location": "Jakarta, Indonesia",
+      "email": "aulia@example.com",
+      "color": [
+        "#0A66C2",
+        "#7FC15E"
+      ],
+      "openToCollab": true,
+      "endorsements": 24,
+      "about": "Mahasiswa Sistem Informasi yang fokus pada riset pengguna dan perancangan antarmuka. Terbiasa mengubah temuan wawancara menjadi prototipe yang dapat diuji.",
+      "skills": [
+        {
+          "name": "Figma",
+          "level": 90,
+          "endorsements": 12
+        },
+        {
+          "name": "User Research",
+          "level": 80,
+          "endorsements": 7
+        },
+        {
+          "name": "Prototyping",
+          "level": 85,
+          "endorsements": 9
+        },
+        {
+          "name": "Design System",
+          "level": 70,
+          "endorsements": 4
+        }
+      ],
+      "experience": [
+        {
+          "title": "UI/UX Intern",
+          "org": "Startup EdTech",
+          "period": "2025 · 6 bulan",
+          "desc": "Merancang alur onboarding dan menguji prototipe dengan 15 pengguna."
+        }
+      ],
+      "education": [
+        {
+          "title": "S1 Sistem Informasi",
+          "org": "Telkom University Jakarta",
+          "period": "2023 – sekarang",
+          "desc": "Fokus pada interaksi manusia dan komputer."
+        }
+      ],
+      "projects": [
+        {
+          "id": "kopi-app-ui",
+          "title": "Redesign Aplikasi Kopi Lokal",
+          "category": "UI/UX",
+          "desc": "Perancangan ulang aplikasi pemesanan kopi berdasarkan hasil usability testing.",
+          "features": [
+            "Riset 12 pengguna",
+            "Prototipe interaktif",
+            "Design system"
+          ],
+          "stack": [
+            "Figma",
+            "Maze"
+          ],
+          "color": "#C2410C",
+          "demo": "https://example.com/demo",
+          "github": "https://github.com/username/kopi-app-ui",
+          "background": "Berawal dari kebutuhan nyata: Perancangan ulang aplikasi pemesanan kopi berdasarkan hasil usability testing.",
+          "goal": "Menghasilkan Redesign Aplikasi Kopi Lokal yang mudah digunakan.",
+          "contribution": "Aulia Rahma (UI/UX Designer): perancangan dan implementasi.",
+          "image": ""
+        },
+        {
+          "id": "campus-portal-ux",
+          "title": "UX Audit Portal Kampus",
+          "category": "UI/UX",
+          "desc": "Evaluasi heuristik dan rekomendasi perbaikan portal akademik.",
+          "features": [
+            "Heuristic evaluation",
+            "Journey map"
+          ],
+          "stack": [
+            "Figma",
+            "Miro"
+          ],
+          "color": "#7C3AED",
+          "demo": "https://example.com/demo",
+          "github": "https://github.com/username/campus-portal-ux",
+          "background": "Berawal dari kebutuhan nyata: Evaluasi heuristik dan rekomendasi perbaikan portal akademik.",
+          "goal": "Menghasilkan UX Audit Portal Kampus yang mudah digunakan.",
+          "contribution": "Aulia Rahma (UI/UX Designer): perancangan dan implementasi.",
+          "image": ""
+        }
+      ],
+      "github": "https://github.com/auliarahma",
+      "linkedin": "https://linkedin.com/in/auliarahma"
+    },
+    {
+      "id": 2,
+      "name": "Bima Pratama",
+      "role": "Frontend Developer",
+      "category": "Frontend",
+      "headline": "Frontend Developer | Vue.js & Tailwind CSS",
+      "location": "Depok, Indonesia",
+      "email": "bima@example.com",
+      "color": [
+        "#0A66C2",
+        "#38BDF8"
+      ],
+      "openToCollab": true,
+      "endorsements": 31,
+      "about": "Frontend developer yang menyukai antarmuka responsif dan aksesibel. Aktif membangun komponen yang dapat dipakai ulang dengan Vue 3.",
+      "skills": [
+        {
+          "name": "Vue.js",
+          "level": 90,
+          "endorsements": 15
+        },
+        {
+          "name": "Tailwind CSS",
+          "level": 88,
+          "endorsements": 10
+        },
+        {
+          "name": "JavaScript",
+          "level": 85,
+          "endorsements": 11
+        },
+        {
+          "name": "Vite",
+          "level": 75,
+          "endorsements": 3
+        }
+      ],
+      "experience": [
+        {
+          "title": "Frontend Intern",
+          "org": "Software House Jakarta",
+          "period": "2025 · 4 bulan",
+          "desc": "Membangun dashboard internal dengan Vue 3 dan Pinia."
+        }
+      ],
+      "education": [
+        {
+          "title": "S1 Sistem Informasi",
+          "org": "Telkom University Jakarta",
+          "period": "2023 – sekarang",
+          "desc": "Peminatan pengembangan perangkat lunak."
+        }
+      ],
+      "projects": [
+        {
+          "id": "ukm-dashboard",
+          "title": "Dashboard Inventori UMKM",
+          "category": "Frontend",
+          "desc": "Dashboard stok dan penjualan untuk UMKM dengan grafik real-time.",
+          "features": [
+            "Grafik penjualan",
+            "Mode gelap",
+            "Ekspor CSV"
+          ],
+          "stack": [
+            "Vue 3",
+            "Tailwind",
+            "Chart.js"
+          ],
+          "color": "#0369A1",
+          "demo": "https://example.com/demo",
+          "github": "https://github.com/username/ukm-dashboard",
+          "background": "Berawal dari kebutuhan nyata: Dashboard stok dan penjualan untuk UMKM dengan grafik real-time.",
+          "goal": "Menghasilkan Dashboard Inventori UMKM yang mudah digunakan.",
+          "contribution": "Bima Pratama (Frontend Developer): perancangan dan implementasi.",
+          "image": ""
+        },
+        {
+          "id": "event-landing",
+          "title": "Landing Page Event Kampus",
+          "category": "Frontend",
+          "desc": "Situs pendaftaran event dengan formulir validasi dan animasi ringan.",
+          "features": [
+            "Formulir validasi",
+            "SEO dasar"
+          ],
+          "stack": [
+            "Vue 3",
+            "Vite"
+          ],
+          "color": "#15803D",
+          "demo": "https://example.com/demo",
+          "github": "https://github.com/username/event-landing",
+          "background": "Berawal dari kebutuhan nyata: Situs pendaftaran event dengan formulir validasi dan animasi ringan.",
+          "goal": "Menghasilkan Landing Page Event Kampus yang mudah digunakan.",
+          "contribution": "Bima Pratama (Frontend Developer): perancangan dan implementasi.",
+          "image": ""
+        }
+      ],
+      "github": "https://github.com/bimapratama",
+      "linkedin": "https://linkedin.com/in/bimapratama"
+    },
+    {
+      "id": 3,
+      "name": "Citra Dewi",
+      "role": "Backend Developer",
+      "category": "Backend",
+      "headline": "Backend Developer | Node.js, REST API & PostgreSQL",
+      "location": "Bekasi, Indonesia",
+      "email": "citra@example.com",
+      "color": [
+        "#0A66C2",
+        "#A78BFA"
+      ],
+      "openToCollab": false,
+      "endorsements": 19,
+      "about": "Backend developer yang tertarik pada perancangan API yang konsisten dan basis data yang ternormalisasi dengan baik.",
+      "skills": [
+        {
+          "name": "Node.js",
+          "level": 85,
+          "endorsements": 8
+        },
+        {
+          "name": "PostgreSQL",
+          "level": 80,
+          "endorsements": 6
+        },
+        {
+          "name": "REST API",
+          "level": 88,
+          "endorsements": 9
+        },
+        {
+          "name": "Docker",
+          "level": 60,
+          "endorsements": 2
+        }
+      ],
+      "experience": [
+        {
+          "title": "Backend Intern",
+          "org": "Fintech Startup",
+          "period": "2025 · 5 bulan",
+          "desc": "Mengembangkan endpoint transaksi dan dokumentasi OpenAPI."
+        }
+      ],
+      "education": [
+        {
+          "title": "S1 Sistem Informasi",
+          "org": "Telkom University Jakarta",
+          "period": "2023 – sekarang",
+          "desc": "Mata kuliah basis data dan arsitektur enterprise."
+        }
+      ],
+      "projects": [
+        {
+          "id": "library-api",
+          "title": "REST API Perpustakaan Digital",
+          "category": "Backend",
+          "desc": "API peminjaman buku dengan autentikasi JWT dan dokumentasi Swagger.",
+          "features": [
+            "JWT auth",
+            "Pagination",
+            "Swagger docs"
+          ],
+          "stack": [
+            "Node.js",
+            "Express",
+            "PostgreSQL"
+          ],
+          "color": "#6D28D9",
+          "demo": "https://example.com/demo",
+          "github": "https://github.com/username/library-api",
+          "background": "Berawal dari kebutuhan nyata: API peminjaman buku dengan autentikasi JWT dan dokumentasi Swagger.",
+          "goal": "Menghasilkan REST API Perpustakaan Digital yang mudah digunakan.",
+          "contribution": "Citra Dewi (Backend Developer): perancangan dan implementasi.",
+          "image": ""
+        },
+        {
+          "id": "queue-system",
+          "title": "Sistem Antrian Klinik",
+          "category": "Backend",
+          "desc": "Layanan antrian dengan notifikasi status melalui WebSocket.",
+          "features": [
+            "WebSocket",
+            "Role-based access"
+          ],
+          "stack": [
+            "Node.js",
+            "Redis"
+          ],
+          "color": "#BE123C",
+          "demo": "https://example.com/demo",
+          "github": "https://github.com/username/queue-system",
+          "background": "Berawal dari kebutuhan nyata: Layanan antrian dengan notifikasi status melalui WebSocket.",
+          "goal": "Menghasilkan Sistem Antrian Klinik yang mudah digunakan.",
+          "contribution": "Citra Dewi (Backend Developer): perancangan dan implementasi.",
+          "image": ""
+        }
+      ],
+      "github": "https://github.com/citradewi",
+      "linkedin": "https://linkedin.com/in/citradewi"
+    },
+    {
+      "id": 4,
+      "name": "Dimas Nugroho",
+      "role": "Mobile Developer",
+      "category": "Mobile",
+      "headline": "Mobile Developer | Flutter & Firebase",
+      "location": "Jakarta, Indonesia",
+      "email": "dimas@example.com",
+      "color": [
+        "#0A66C2",
+        "#F59E0B"
+      ],
+      "openToCollab": true,
+      "endorsements": 22,
+      "about": "Mobile developer yang membangun aplikasi lintas platform dengan Flutter, dengan perhatian pada performa dan pengalaman offline.",
+      "skills": [
+        {
+          "name": "Flutter",
+          "level": 88,
+          "endorsements": 10
+        },
+        {
+          "name": "Dart",
+          "level": 85,
+          "endorsements": 7
+        },
+        {
+          "name": "Firebase",
+          "level": 78,
+          "endorsements": 5
+        },
+        {
+          "name": "REST Integration",
+          "level": 80,
+          "endorsements": 4
+        }
+      ],
+      "experience": [
+        {
+          "title": "Mobile Intern",
+          "org": "Agensi Digital",
+          "period": "2025 · 4 bulan",
+          "desc": "Membangun fitur katalog dan keranjang pada aplikasi e-commerce."
+        }
+      ],
+      "education": [
+        {
+          "title": "S1 Sistem Informasi",
+          "org": "Telkom University Jakarta",
+          "period": "2023 – sekarang",
+          "desc": "Peminatan pengembangan aplikasi bergerak."
+        }
+      ],
+      "projects": [
+        {
+          "id": "trash-bank",
+          "title": "Aplikasi Bank Sampah",
+          "category": "Mobile",
+          "desc": "Aplikasi pencatatan setoran sampah dan poin untuk warga.",
+          "features": [
+            "Scan QR",
+            "Riwayat poin",
+            "Mode offline"
+          ],
+          "stack": [
+            "Flutter",
+            "Firebase"
+          ],
+          "color": "#B45309",
+          "demo": "https://example.com/demo",
+          "github": "https://github.com/username/trash-bank",
+          "background": "Berawal dari kebutuhan nyata: Aplikasi pencatatan setoran sampah dan poin untuk warga.",
+          "goal": "Menghasilkan Aplikasi Bank Sampah yang mudah digunakan.",
+          "contribution": "Dimas Nugroho (Mobile Developer): perancangan dan implementasi.",
+          "image": ""
+        },
+        {
+          "id": "study-planner",
+          "title": "Study Planner",
+          "category": "Mobile",
+          "desc": "Perencana belajar dengan pengingat dan statistik mingguan.",
+          "features": [
+            "Pengingat",
+            "Statistik"
+          ],
+          "stack": [
+            "Flutter",
+            "SQLite"
+          ],
+          "color": "#0F766E",
+          "demo": "https://example.com/demo",
+          "github": "https://github.com/username/study-planner",
+          "background": "Berawal dari kebutuhan nyata: Perencana belajar dengan pengingat dan statistik mingguan.",
+          "goal": "Menghasilkan Study Planner yang mudah digunakan.",
+          "contribution": "Dimas Nugroho (Mobile Developer): perancangan dan implementasi.",
+          "image": ""
+        }
+      ],
+      "github": "https://github.com/dimasnugroho",
+      "linkedin": "https://linkedin.com/in/dimasnugroho"
+    },
+    {
+      "id": 5,
+      "name": "Eka Putri",
+      "role": "Data Analyst",
+      "category": "Data",
+      "headline": "Data Analyst | SQL, Python & Power BI",
+      "location": "Tangerang, Indonesia",
+      "email": "eka@example.com",
+      "color": [
+        "#0A66C2",
+        "#F472B6"
+      ],
+      "openToCollab": true,
+      "endorsements": 27,
+      "about": "Data analyst yang mengubah data operasional menjadi wawasan bisnis melalui analisis dan visualisasi yang mudah dipahami pemangku kepentingan.",
+      "skills": [
+        {
+          "name": "SQL",
+          "level": 90,
+          "endorsements": 11
+        },
+        {
+          "name": "Python",
+          "level": 82,
+          "endorsements": 8
+        },
+        {
+          "name": "Power BI",
+          "level": 85,
+          "endorsements": 9
+        },
+        {
+          "name": "Statistika",
+          "level": 75,
+          "endorsements": 5
+        }
+      ],
+      "experience": [
+        {
+          "title": "Data Analyst Intern",
+          "org": "Perusahaan Ritel",
+          "period": "2025 · 6 bulan",
+          "desc": "Membuat dashboard penjualan mingguan untuk tim manajemen."
+        }
+      ],
+      "education": [
+        {
+          "title": "S1 Sistem Informasi",
+          "org": "Telkom University Jakarta",
+          "period": "2023 – sekarang",
+          "desc": "Mata kuliah business intelligence."
+        }
+      ],
+      "projects": [
+        {
+          "id": "retail-bi",
+          "title": "Dashboard BI Penjualan Ritel",
+          "category": "Data",
+          "desc": "Analisis tren penjualan dan segmentasi pelanggan dengan RFM.",
+          "features": [
+            "Segmentasi RFM",
+            "Forecast sederhana"
+          ],
+          "stack": [
+            "Power BI",
+            "SQL",
+            "Python"
+          ],
+          "color": "#BE185D",
+          "demo": "https://example.com/demo",
+          "github": "https://github.com/username/retail-bi",
+          "background": "Berawal dari kebutuhan nyata: Analisis tren penjualan dan segmentasi pelanggan dengan RFM.",
+          "goal": "Menghasilkan Dashboard BI Penjualan Ritel yang mudah digunakan.",
+          "contribution": "Eka Putri (Data Analyst): perancangan dan implementasi.",
+          "image": ""
+        },
+        {
+          "id": "survey-analysis",
+          "title": "Analisis Survei Kepuasan",
+          "category": "Data",
+          "desc": "Pengolahan survei 300 responden dan uji statistik dasar.",
+          "features": [
+            "Uji korelasi",
+            "Visualisasi"
+          ],
+          "stack": [
+            "Python",
+            "Pandas"
+          ],
+          "color": "#4338CA",
+          "demo": "https://example.com/demo",
+          "github": "https://github.com/username/survey-analysis",
+          "background": "Berawal dari kebutuhan nyata: Pengolahan survei 300 responden dan uji statistik dasar.",
+          "goal": "Menghasilkan Analisis Survei Kepuasan yang mudah digunakan.",
+          "contribution": "Eka Putri (Data Analyst): perancangan dan implementasi.",
+          "image": ""
+        }
+      ],
+      "github": "https://github.com/ekaputri",
+      "linkedin": "https://linkedin.com/in/ekaputri"
+    },
+    {
+      "id": 6,
+      "name": "Farhan Ali",
+      "role": "Product Manager",
+      "category": "Product",
+      "headline": "Product Manager | Business Analysis & Agile",
+      "location": "Jakarta, Indonesia",
+      "email": "farhan@example.com",
+      "color": [
+        "#0A66C2",
+        "#34D399"
+      ],
+      "openToCollab": true,
+      "endorsements": 29,
+      "about": "Menjembatani kebutuhan bisnis dan tim teknis melalui analisis kebutuhan, penyusunan backlog, dan pengelolaan sprint.",
+      "skills": [
+        {
+          "name": "Product Discovery",
+          "level": 85,
+          "endorsements": 9
+        },
+        {
+          "name": "Agile/Scrum",
+          "level": 88,
+          "endorsements": 10
+        },
+        {
+          "name": "Business Analysis",
+          "level": 82,
+          "endorsements": 7
+        },
+        {
+          "name": "Jira",
+          "level": 78,
+          "endorsements": 3
+        }
+      ],
+      "experience": [
+        {
+          "title": "Product Intern",
+          "org": "Startup Logistik",
+          "period": "2025 · 5 bulan",
+          "desc": "Menyusun PRD dan memprioritaskan backlog dengan metode RICE."
+        }
+      ],
+      "education": [
+        {
+          "title": "S1 Sistem Informasi",
+          "org": "Telkom University Jakarta",
+          "period": "2023 – sekarang",
+          "desc": "Mata kuliah analisis bisnis dan tata kelola TI."
+        }
+      ],
+      "projects": [
+        {
+          "id": "logistic-prd",
+          "title": "PRD Aplikasi Pelacakan Pengiriman",
+          "category": "Product",
+          "desc": "Dokumen kebutuhan produk lengkap dengan user story dan prioritas.",
+          "features": [
+            "User story",
+            "Roadmap",
+            "RICE scoring"
+          ],
+          "stack": [
+            "Jira",
+            "Notion"
+          ],
+          "color": "#047857",
+          "demo": "https://example.com/demo",
+          "github": "https://github.com/username/logistic-prd",
+          "background": "Berawal dari kebutuhan nyata: Dokumen kebutuhan produk lengkap dengan user story dan prioritas.",
+          "goal": "Menghasilkan PRD Aplikasi Pelacakan Pengiriman yang mudah digunakan.",
+          "contribution": "Farhan Ali (Product Manager): perancangan dan implementasi.",
+          "image": ""
+        },
+        {
+          "id": "process-bpmn",
+          "title": "Pemodelan Proses Bisnis Koperasi",
+          "category": "Product",
+          "desc": "Pemetaan proses as-is dan to-be menggunakan BPMN.",
+          "features": [
+            "BPMN as-is/to-be",
+            "Gap analysis"
+          ],
+          "stack": [
+            "Bizagi",
+            "Draw.io"
+          ],
+          "color": "#1D4ED8",
+          "demo": "https://example.com/demo",
+          "github": "https://github.com/username/process-bpmn",
+          "background": "Berawal dari kebutuhan nyata: Pemetaan proses as-is dan to-be menggunakan BPMN.",
+          "goal": "Menghasilkan Pemodelan Proses Bisnis Koperasi yang mudah digunakan.",
+          "contribution": "Farhan Ali (Product Manager): perancangan dan implementasi.",
+          "image": ""
+        }
+      ],
+      "github": "https://github.com/farhanali",
+      "linkedin": "https://linkedin.com/in/farhanali"
+    }
+  ]
+}
