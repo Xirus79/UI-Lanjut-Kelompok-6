@@ -84,8 +84,7 @@ async function toggle(name) {
 
         <div class="min-w-0 space-y-4">
           <section v-if="m.aboutParagraphs?.length || m.highlights?.length" class="card p-5">
-            <p class="text-xs font-semibold uppercase tracking-wider text-li dark:text-sun">01 · Profil Singkat</p>
-            <h2 class="mt-1 font-display text-xl font-bold">Tentang Saya</h2>
+            <h2 class="font-display text-xl font-bold">Tentang Saya</h2>
             <div v-if="aboutList.length" class="mt-3 space-y-3 text-sm leading-relaxed opacity-90">
               <p v-for="(para, idx) in aboutList" :key="idx">{{ para }}</p>
             </div>
@@ -99,8 +98,7 @@ async function toggle(name) {
           </section>
 
           <section v-if="m.experience?.length" class="card p-5">
-            <p v-if="m.aboutParagraphs?.length" class="text-xs font-semibold uppercase tracking-wider text-li dark:text-sun">02 · Rekam Jejak</p>
-            <h2 class="mt-1 font-display text-xl font-bold">Pengalaman Kerja, Akademik &amp; Organisasi</h2>
+            <h2 class="font-display text-xl font-bold">Pengalaman Kerja, Akademik &amp; Organisasi</h2>
             <div class="mt-4 space-y-4">
               <article v-for="e in m.experience" :key="e.title" class="rounded-xl border border-black/10 p-4 text-sm dark:border-white/10">
                 <div class="flex flex-wrap items-start justify-between gap-2">
@@ -126,16 +124,14 @@ async function toggle(name) {
           </section>
 
           <section v-if="projects.length" class="card p-5">
-            <p v-if="m.aboutParagraphs?.length" class="text-xs font-semibold uppercase tracking-wider text-li dark:text-sun">03 · Karya Pengembangan</p>
-            <h2 class="mt-1 font-display text-xl font-bold">Portofolio Proyek</h2>
+            <h2 class="font-display text-xl font-bold">Portofolio Proyek</h2>
             <div class="mt-4 grid gap-4 sm:grid-cols-2">
               <ProjectCard v-for="p in projects" :key="p.id" :project="p" />
             </div>
           </section>
 
           <section v-if="m.skillGroups?.length" class="card p-5">
-            <p class="text-xs font-semibold uppercase tracking-wider text-li dark:text-sun">04 · Kompetensi</p>
-            <h2 class="mt-1 font-display text-xl font-bold">Keahlian &amp; Bahasa</h2>
+            <h2 class="font-display text-xl font-bold">Keahlian &amp; Bahasa</h2>
             <div class="mt-4 grid gap-4 md:grid-cols-3">
               <div v-for="g in m.skillGroups" :key="g.title" class="rounded-xl border border-black/10 p-4 dark:border-white/10">
                 <h3 class="font-semibold">{{ g.title }}</h3>
@@ -143,7 +139,7 @@ async function toggle(name) {
                 <ul class="mt-3 space-y-2 text-xs">
                   <li v-for="item in g.items" :key="item.name" class="flex items-center justify-between gap-2 rounded-lg border border-black/10 px-2.5 py-2 dark:border-white/10">
                     <span class="font-medium">{{ item.name }}</span>
-                    <span class="shrink-0 font-semibold text-li dark:text-sun">{{ item.tag }}</span>
+                    <span v-if="item.tag" class="shrink-0 font-semibold text-li dark:text-sun">{{ item.tag }}</span>
                   </li>
                 </ul>
               </div>
@@ -152,7 +148,7 @@ async function toggle(name) {
 
           <section v-if="m.education?.length" class="card p-5">
             <h2 class="font-display text-xl font-bold">Pendidikan</h2>
-            <div v-for="e in m.education" :key="e.title" class="mt-3 text-sm">
+            <div v-for="e in m.education" :key="e.title" class="mt-3 border-b border-black/5 pb-3 text-sm last:border-none last:pb-0 dark:border-white/10">
               <b>{{ e.title }}</b>
               <p class="text-li dark:text-sun">{{ [e.org, e.period].filter(Boolean).join(' · ') }}</p>
               <p v-if="e.desc" class="mt-1 opacity-75">{{ e.desc }}</p>

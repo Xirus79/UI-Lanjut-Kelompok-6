@@ -4,7 +4,12 @@ defineProps({ project: Object })
 <template>
   <article class="card flex flex-col overflow-hidden transition hover:border-li">
     <router-link :to="`/proyek/${project.memberId}/${project.id}`" class="flex flex-1 flex-col">
-      <img v-if="project.image" :src="project.image" :alt="project.title" class="h-44 w-full border-b border-black/5 bg-white object-cover object-top dark:border-white/10" />
+      <div v-if="project.image" class="relative">
+        <img :src="project.image" :alt="project.title" class="h-44 w-full border-b border-black/5 bg-white object-cover object-top dark:border-white/10" />
+        <span v-if="project.images?.length > 1" class="absolute bottom-2 right-2 rounded-full bg-black/70 px-2.5 py-0.5 text-[11px] font-medium text-white backdrop-blur-sm">
+          {{ project.images.length }} gambar
+        </span>
+      </div>
       <div v-else class="flex h-20 items-end justify-between gap-2 p-4 text-xs font-medium text-white" :style="{ background: project.color }">
         <span>{{ project.category }}</span>
         <span v-if="project.meta" class="opacity-90">{{ project.meta }}</span>
