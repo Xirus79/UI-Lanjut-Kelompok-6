@@ -28,10 +28,11 @@ defineProps({ project: Object })
     </router-link>
     <div class="mt-auto border-t border-black/5 px-4 py-3 dark:border-white/10">
       <p class="text-xs opacity-60">{{ project.owner }}</p>
-      <div class="mt-2 flex flex-wrap gap-2">
+      <div class="mt-2 flex flex-wrap items-center gap-2">
         <a v-if="project.demo" :href="project.demo" target="_blank" rel="noopener" class="btn-primary !px-3 !py-1 !text-xs">Website ↗</a>
         <a v-if="project.github" :href="project.github" target="_blank" rel="noopener" class="btn-outline !px-3 !py-1 !text-xs">GitHub</a>
         <router-link :to="`/proyek/${project.memberId}/${project.id}`" class="btn-ghost !px-2.5 !py-1 !text-xs">Detail</router-link>
+        <slot name="admin" />
       </div>
     </div>
   </article>

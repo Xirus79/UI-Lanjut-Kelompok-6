@@ -46,6 +46,7 @@ const out = () => { logout(); router.push('/') }
       <div class="space-y-3">
         <section v-for="m in members" :key="m.id" class="card p-4 text-sm">
           <div class="flex flex-wrap gap-2"><b class="mr-auto">{{ m.name }}, {{ m.role }}</b>
+            <router-link :to="`/profile/${m.id}`" class="btn-primary !px-3 !py-1 !text-xs">Edit CV</router-link>
             <button class="btn-outline" @click="editProject(m)">Tambah proyek</button><button class="btn-outline" @click="editMember(m)">Edit</button><button class="btn text-red-600" @click="removeMember(m)">Hapus</button></div>
           <div v-for="p in m.projects" :key="p.id" class="mt-2 flex items-center gap-2 border-t border-black/10 pt-2 dark:border-white/10"><span class="mr-auto">{{ p.title }}</span>
             <button class="btn-ghost" @click="editProject(m, p)">Edit</button><button class="btn text-red-600" @click="removeProject(m, p)">Hapus</button></div>
