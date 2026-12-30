@@ -9,8 +9,6 @@ export const toList = s => String(s || '').split(',').map(x => x.trim()).filter(
 export const parseSkills = (text, old = []) => toList(text).map(t => {
   const [name, lv] = t.split(':').map(x => x.trim())
   const desc = old.find(s => s.name === name)?.desc
-  return { ...(desc && { desc }), name, level: Math.min(100, Math.max(0, Number(lv) || 50)), endorsements: old.find(s => s.name === name)?.endorsements || 0 }
+  return { ...(desc && { desc }), name, level: Math.min(100, Math.max(0, Number(lv) || 50)) }
 })
-export const applyEndorse = (skills, name, delta) =>
-  skills.map(s => s.name === name ? { ...s, endorsements: Math.max(0, s.endorsements + delta) } : s)
 export const checkLogin = (u, p) => u === 'admin' && p === 'admin123'
