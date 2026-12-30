@@ -1083,6 +1083,16 @@
       "contributionRole": "Fullstack Developer",
       "contributionDescription": "",
       "isLead": false
+    },
+    {
+      "id": "pm-1798643815149",
+      "projectId": "affan-wattcare",
+      "memberId": null,
+      "externalName": "Marza",
+      "affiliation": "external",
+      "contributionRole": ".",
+      "contributionDescription": "",
+      "isLead": false
     }
   ]
 }
