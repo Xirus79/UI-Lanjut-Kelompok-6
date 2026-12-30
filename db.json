@@ -903,41 +903,218 @@
     {
       "id": 4,
       "name": "Bryan",
-      "role": "Frontend",
+      "role": "Frontend & Mobile Developer",
       "category": "Mobile",
-      "headline": "Mobile Developer | Flutter & Firebase",
+      "headline": "S1 Sistem Informasi | Flutter, Vue.js & UI Engineering",
       "location": "Jakarta, Indonesia",
-      "email": "dimas@example.com",
+      "email": "bryan@example.com",
+      "phone": "0812-0000-0004",
       "color": [
-        "#0A66C2",
+        "#1D4ED8",
         "#F59E0B"
       ],
       "openToCollab": true,
-      "about": "Mobile developer yang membangun aplikasi lintas platform dengan Flutter, dengan perhatian pada performa dan pengalaman offline.",
+      "about": "Mahasiswa S1 Sistem Informasi Telkom University Jakarta yang berfokus pada pengembangan antarmuka web dan aplikasi mobile lintas platform menggunakan Flutter dan Vue.js.",
+      "aboutParagraphs": [
+        "Saya merupakan mahasiswa Program Studi S1 Sistem Informasi di Telkom University Jakarta yang memiliki ketertarikan pada pengembangan frontend web dan aplikasi mobile lintas platform. Saya berpengalaman membangun antarmuka responsif menggunakan Flutter, Dart, Vue.js, dan Tailwind CSS.",
+        "Dalam pengerjaan proyek, saya berfokus pada pengalaman pengguna yang mulus, kode komponen yang rapi dan mudah dirawat, serta integrasi REST API yang andal."
+      ],
+      "quickInfo": [
+        {
+          "label": "Domisili",
+          "value": "Jakarta, Indonesia"
+        },
+        {
+          "label": "Kampus",
+          "value": "Telkom University Jakarta"
+        },
+        {
+          "label": "Fokus Utama",
+          "value": "Frontend & Mobile Dev"
+        },
+        {
+          "label": "Ketersediaan",
+          "value": "Terbuka Kolaborasi"
+        }
+      ],
+      "highlights": [
+        {
+          "value": "Flutter",
+          "label": "Framework Mobile",
+          "sub": "Dart · Firebase · REST API"
+        },
+        {
+          "value": "Vue.js",
+          "label": "Framework Web",
+          "sub": "Tailwind CSS · Vite"
+        },
+        {
+          "value": "3",
+          "label": "Pengalaman",
+          "sub": "Magang, Proyek & Organisasi"
+        },
+        {
+          "value": "2",
+          "label": "Sertifikasi",
+          "sub": "Mobile & UI Development"
+        }
+      ],
       "skills": [
         {
           "name": "Flutter",
+          "desc": "Pengembangan aplikasi mobile lintas platform Android & iOS.",
           "level": 88
         },
         {
           "name": "Dart",
+          "desc": "Pemrograman berorientasi objek & state management Flutter.",
           "level": 85
         },
         {
+          "name": "Vue.js",
+          "desc": "Membangun SPA modular dengan Composition API & Vue Router.",
+          "level": 80
+        },
+        {
+          "name": "Tailwind CSS",
+          "desc": "Perancangan antarmuka responsif dan konsisten (mobile-first).",
+          "level": 84
+        },
+        {
           "name": "Firebase",
+          "desc": "Autentikasi, Firestore database, dan push notification dasar.",
           "level": 78
         },
         {
-          "name": "REST Integration",
+          "name": "REST API Integration",
+          "desc": "Konsumsi API asinkron dengan Axios, Fetch & handling error.",
+          "level": 82
+        },
+        {
+          "name": "Git & GitHub",
+          "desc": "Kolaborasi tim dengan branching, pull request & code review.",
           "level": 80
+        },
+        {
+          "name": "Figma",
+          "desc": "Translasi wireframe & design system menjadi kode antarmuka.",
+          "level": 72
+        }
+      ],
+      "skillGroups": [
+        {
+          "title": "Mobile & Frontend",
+          "desc": "Teknologi utama untuk membangun antarmuka mobile dan web.",
+          "items": [
+            {
+              "name": "Flutter & Dart"
+            },
+            {
+              "name": "Vue 3 (Composition API)"
+            },
+            {
+              "name": "Tailwind CSS"
+            },
+            {
+              "name": "HTML5, CSS3 & JavaScript"
+            }
+          ]
+        },
+        {
+          "title": "Integrasi & Perangkat",
+          "desc": "Layanan pendukung, version control, dan desain kolaborasi.",
+          "items": [
+            {
+              "name": "Firebase (Auth & Firestore)"
+            },
+            {
+              "name": "REST API & JSON"
+            },
+            {
+              "name": "Git & GitHub"
+            },
+            {
+              "name": "Figma & Postman"
+            }
+          ]
+        },
+        {
+          "title": "Soft Skills & Bahasa",
+          "desc": "Kemampuan kolaborasi dalam pengembangan perangkat lunak.",
+          "items": [
+            {
+              "name": "Kerja sama tim"
+            },
+            {
+              "name": "Problem solving"
+            },
+            {
+              "name": "Manajemen waktu"
+            },
+            {
+              "name": "Bahasa Indonesia",
+              "tag": "Native"
+            },
+            {
+              "name": "English",
+              "tag": "Intermediate"
+            }
+          ]
         }
       ],
       "experience": [
         {
-          "title": "Mobile Intern",
-          "org": "Agensi Digital",
-          "period": "2025 · 4 bulan",
-          "desc": "Membangun fitur katalog dan keranjang pada aplikasi e-commerce."
+          "title": "Mobile Developer Intern",
+          "org": "Studio Aplikasi Digital Jakarta",
+          "period": "Jul 2025 – Okt 2025",
+          "location": "Jakarta, Indonesia",
+          "type": "Magang",
+          "desc": "Berperan dalam pengembangan fitur katalog produk, keranjang belanja, dan integrasi REST API pada aplikasi mobile Flutter.",
+          "points": [
+            "Mengimplementasikan 10+ halaman antarmuka responsif berdasarkan desain Figma.",
+            "Mengintegrasikan endpoint autentikasi, katalog, dan checkout menggunakan REST API.",
+            "Melakukan debugging performa dan memperbaiki kendala tampilan pada berbagai ukuran layar."
+          ],
+          "tags": [
+            "Flutter",
+            "Dart",
+            "REST API",
+            "Figma"
+          ]
+        },
+        {
+          "title": "Asisten Proyek UI Web",
+          "org": "Kelompok Riset Mahasiswa Sistem Informasi",
+          "period": "Feb 2025 – Jun 2025",
+          "location": "Jakarta, Indonesia",
+          "type": "Akademik",
+          "desc": "Membantu perancangan dan implementasi antarmuka aplikasi web internal menggunakan Vue.js dan Tailwind CSS.",
+          "points": [
+            "Membangun komponen reusable seperti kartu data, modal form, dan filter pencarian.",
+            "Berkolaborasi dengan tim backend dalam menyepakati kontrak data JSON."
+          ],
+          "tags": [
+            "Vue.js",
+            "Tailwind CSS",
+            "Git"
+          ]
+        },
+        {
+          "title": "Anggota Divisi Teknologi & Publikasi",
+          "org": "Himpunan Mahasiswa Sistem Informasi",
+          "period": "Okt 2024 – Mei 2025",
+          "location": "Jakarta, Indonesia",
+          "type": "Organisasi",
+          "desc": "Mendukung kebutuhan dokumentasi digital dan pengelolaan halaman informasi kegiatan mahasiswa.",
+          "points": [
+            "Membantu pemeliharaan konten website informasi event dan pendaftaran peserta.",
+            "Berkoordinasi dengan divisi acara dalam publikasi materi digital."
+          ],
+          "tags": [
+            "Web",
+            "Kolaborasi",
+            "Publikasi"
+          ]
         }
       ],
       "education": [
@@ -945,15 +1122,28 @@
           "title": "S1 Sistem Informasi",
           "org": "Telkom University Jakarta",
           "period": "2023 – sekarang",
-          "desc": "Peminatan pengembangan aplikasi bergerak."
+          "desc": "Peminatan pengembangan aplikasi web dan bergerak (mobile)."
+        },
+        {
+          "title": "SMA Negeri Jakarta",
+          "org": "IPA",
+          "period": "2020 – 2023",
+          "desc": "Pendidikan menengah atas jurusan Ilmu Pengetahuan Alam."
         }
       ],
-      "github": "https://github.com/dimasnugroho",
-      "linkedin": "https://linkedin.com/in/dimasnugroho",
-      "photo": "",
-      "certifications": [],
-      "phone": "",
-      "quickInfo": []
+      "certifications": [
+        {
+          "title": "Flutter Mobile Development Fundamentals",
+          "org": "Dicoding / Platform Belajar Online"
+        },
+        {
+          "title": "Responsive Web Design with Modern CSS",
+          "org": "Platform Sertifikasi Online"
+        }
+      ],
+      "github": "",
+      "linkedin": "",
+      "photo": "/bryan/foto.png"
     }
   ],
   "projects": [
@@ -1263,6 +1453,274 @@
       "documentationUrl": "",
       "color": "#09bffb",
       "gallery": []
+    },
+    {
+      "id": "bryan-kampuspay",
+      "title": "KampusPay — Aplikasi Pencatatan Keuangan Mahasiswa",
+      "category": "Mobile Development",
+      "meta": "2025 · Mobile App",
+      "projectType": "individual",
+      "status": "Selesai",
+      "createdAt": "2025",
+      "description": "Aplikasi mobile berbasis Flutter untuk mencatat pemasukan, pengeluaran harian, serta memantau anggaran bulanan mahasiswa secara praktis.",
+      "background": "Banyak mahasiswa kesulitan memantau pengeluaran harian kecil seperti makan, transportasi, dan kebutuhan kuliah sehingga anggaran bulanan sering cepat habis.",
+      "goal": "Menyediakan aplikasi pencatatan keuangan yang ringan, cepat digunakan, dan menampilkan ringkasan pengeluaran per kategori secara visual.",
+      "features": [
+        "Input transaksi pemasukan & pengeluaran per kategori",
+        "Ringkasan saldo dan grafik pengeluaran bulanan",
+        "Batas anggaran bulanan dengan pengingat otomatis",
+        "Penyimpanan data lokal & sinkronisasi Firebase"
+      ],
+      "technologies": [
+        "Flutter",
+        "Dart",
+        "Firebase",
+        "REST API"
+      ],
+      "coverImage": "",
+      "demoUrl": "",
+      "repositoryUrl": "",
+      "documentationUrl": "",
+      "color": "#1D4ED8",
+      "gallery": []
+    },
+    {
+      "id": "bryan-taskflow-web",
+      "title": "TaskFlow — Board Manajemen Tugas Tim",
+      "category": "Frontend",
+      "meta": "2025 · Web App",
+      "projectType": "individual",
+      "status": "Selesai",
+      "createdAt": "2025",
+      "description": "Aplikasi web frontend berbasis Vue 3 dan Tailwind CSS untuk mengelola daftar tugas proyek kuliah dalam tampilan papan Kanban yang responsif.",
+      "background": "Koordinasi tugas kelompok sering tersebar di aplikasi chat sehingga progres pengerjaan dan tenggat waktu anggota sulit dilacak.",
+      "goal": "Membangun antarmuka manajemen tugas sederhana yang membantu mahasiswa membagi peran, status pengerjaan, dan prioritas tugas.",
+      "features": [
+        "Papan tugas dengan status To Do, In Progress, dan Done",
+        "Filter tugas berdasarkan prioritas dan kata kunci",
+        "Modal tambah dan edit tugas dengan validasi form",
+        "Tampilan responsif mobile-first dengan Tailwind CSS"
+      ],
+      "technologies": [
+        "Vue 3",
+        "Tailwind CSS",
+        "Vite",
+        "REST API"
+      ],
+      "coverImage": "",
+      "demoUrl": "",
+      "repositoryUrl": "",
+      "documentationUrl": "",
+      "color": "#0F766E",
+      "gallery": []
+    },
+    {
+      "id": "bryan-quickmart-mobile",
+      "title": "QuickMart — Katalog & Keranjang E-Commerce Mobile",
+      "category": "Mobile Development",
+      "meta": "2025 · Mobile App",
+      "projectType": "individual",
+      "status": "Selesai",
+      "createdAt": "2025",
+      "description": "Purwarupa aplikasi e-commerce mobile dengan Flutter yang menampilkan katalog produk, pencarian cepat, detail produk, dan simulasi keranjang belanja.",
+      "background": "Diperlukan implementasi antarmuka aplikasi belanja mobile yang konsisten dengan desain Figma dan responsif di berbagai ukuran layar.",
+      "goal": "Menerapkan komponen antarmuka Flutter yang reusable, navigasi multi-halaman yang halus, serta integrasi data produk dari API.",
+      "features": [
+        "Katalog produk dengan kategori dan pencarian instan",
+        "Halaman detail produk lengkap dengan pilihan varian",
+        "Keranjang belanja dengan perhitungan subtotal otomatis",
+        "State loading, empty, dan error saat mengambil data"
+      ],
+      "technologies": [
+        "Flutter",
+        "Dart",
+        "Figma",
+        "REST API"
+      ],
+      "coverImage": "",
+      "demoUrl": "",
+      "repositoryUrl": "",
+      "documentationUrl": "",
+      "color": "#B45309",
+      "gallery": []
+    },
+    {
+      "id": "pricenza-cobit-audit",
+      "title": "Evaluasi Tata Kelola TI Berbasis COBIT 2019",
+      "category": "System Analysis",
+      "meta": "2025 · Tata Kelola TI",
+      "projectType": "individual",
+      "status": "Selesai",
+      "createdAt": "2025",
+      "description": "Kajian evaluasi tingkat kapabilitas tata kelola teknologi informasi organisasi menggunakan kerangka COBIT 2019 beserta rekomendasi perbaikan proses.",
+      "background": "Diperlukan pengukuran terstruktur untuk memetakan kesenjangan antara kondisi tata kelola TI saat ini dengan target operasional organisasi.",
+      "goal": "Mengidentifikasi domain prioritas, menilai level kapabilitas, dan menyusun roadmap rekomendasi peningkatan tata kelola yang realistis.",
+      "features": [
+        "Pemetaan tujuan organisasi ke domain COBIT 2019",
+        "Analisis kesenjangan (gap analysis) tingkat kapabilitas",
+        "Matriks risiko dan prioritas perbaikan proses",
+        "Dokumen laporan eksekutif dan rekomendasi strategis"
+      ],
+      "technologies": [
+        "COBIT 2019",
+        "Excel",
+        "Business Process",
+        "Microsoft Office"
+      ],
+      "coverImage": "",
+      "demoUrl": "",
+      "repositoryUrl": "",
+      "documentationUrl": "",
+      "color": "#7A1E2C",
+      "gallery": []
+    },
+    {
+      "id": "pricenza-sap-procure",
+      "title": "Pemetaan Proses Bisnis Pengadaan (SAP ERP)",
+      "category": "Sistem Informasi",
+      "meta": "2025 · Proses Bisnis",
+      "projectType": "individual",
+      "status": "Selesai",
+      "createdAt": "2025",
+      "description": "Analisis dan dokumentasi alur bisnis pengadaan barang (procure-to-pay) berbasis modul SAP ERP untuk meningkatkan efisiensi dan keterlacakan transaksi.",
+      "background": "Alur pengadaan yang masih mengandalkan pencatatan terpisah rentan menimbulkan keterlambatan persetujuan dan ketidaksesuaian data pembelian.",
+      "goal": "Memetakan proses as-is dan to-be secara rapi serta mendokumentasikan kebutuhan integrasi data pada lingkungan SAP ERP.",
+      "features": [
+        "Diagram alur proses bisnis as-is dan to-be",
+        "Identifikasi kebutuhan pemangku kepentingan",
+        "Dokumentasi siklus Purchase Requisition hingga Invoice",
+        "Evaluasi titik kontrol dan efisiensi operasional"
+      ],
+      "technologies": [
+        "SAP ERP",
+        "Figma",
+        "Excel",
+        "Dokumentasi Proses"
+      ],
+      "coverImage": "",
+      "demoUrl": "",
+      "repositoryUrl": "",
+      "documentationUrl": "",
+      "color": "#9D174D",
+      "gallery": []
+    },
+    {
+      "id": "pricenza-dpm-portal",
+      "title": "Grand Design & Evaluasi Program Kerja DPM",
+      "category": "Product Management",
+      "meta": "2025 · Organisasi",
+      "projectType": "individual",
+      "status": "Berjalan",
+      "createdAt": "2025",
+      "description": "Perancangan kerangka strategis tahunan, penyelarasan koordinasi lembaga mahasiswa, dan dokumentasi evaluasi kebijakan di lingkungan DPM Telkom University.",
+      "background": "Koordinasi antara BEM, UKM, dan lembaga mahasiswa membutuhkan acuan rencana strategis yang jelas agar aspirasi dan pengawasan tata kelola terarah.",
+      "goal": "Menyediakan panduan Grand Design tahunan serta template pemantauan capaian program kerja yang terukur dan mudah dievaluasi.",
+      "features": [
+        "Dokumen rencana strategis dan indikator kinerja tahunan",
+        "Alur koordinasi lintas departemen untuk aspirasi mahasiswa",
+        "Template evaluasi kebijakan dan rekomendasi strategis",
+        "Materi presentasi dan publikasi visual di Canva"
+      ],
+      "technologies": [
+        "Canva",
+        "Figma",
+        "Excel",
+        "Microsoft Office"
+      ],
+      "coverImage": "",
+      "demoUrl": "",
+      "repositoryUrl": "",
+      "documentationUrl": "",
+      "color": "#5B21B6",
+      "gallery": []
+    },
+    {
+      "id": "fariel-mapala-logistik",
+      "title": "Perencanaan Ekspedisi & Logistik MAPALA",
+      "category": "Product Management",
+      "meta": "2025 · Organisasi",
+      "projectType": "individual",
+      "status": "Selesai",
+      "createdAt": "2025",
+      "description": "Penyusunan dokumen perencanaan kegiatan, daftar perlengkapan, jadwal operasional, serta koordinasi lapangan untuk kegiatan alam bebas MAPALA Arshaka Bimantara.",
+      "background": "Kegiatan pendidikan dasar dan perjalanan alam bebas memerlukan perencanaan logistik serta pembagian tugas yang rapi agar aman dan tepat waktu.",
+      "goal": "Menstandarkan lembar kerja perencanaan kegiatan, inventaris perlengkapan, dan panduan koordinasi tim di lapangan.",
+      "features": [
+        "Daftar inventaris perlengkapan tim & individu",
+        "Rundown perjalanan dan pembagian tugas anggota",
+        "Rekap anggaran dan kebutuhan logistik di Excel",
+        "Materi briefing lapangan dengan PowerPoint & Canva"
+      ],
+      "technologies": [
+        "Microsoft Excel",
+        "Microsoft Word",
+        "PowerPoint",
+        "Canva"
+      ],
+      "coverImage": "",
+      "demoUrl": "",
+      "repositoryUrl": "",
+      "documentationUrl": "",
+      "color": "#2D4230",
+      "gallery": []
+    },
+    {
+      "id": "fariel-kemerdekaan-event",
+      "title": "Koordinasi Acara Semarak Kemerdekaan",
+      "category": "Product Management",
+      "meta": "2025 · Event Komunitas",
+      "projectType": "individual",
+      "status": "Selesai",
+      "createdAt": "2025",
+      "description": "Perencanaan teknis, penyusunan susunan acara, serta dukungan pelaksanaan kegiatan warga Semarak Kemerdekaan bersama Karang Taruna Perumahan Griya Puspa Asri.",
+      "background": "Pelaksanaan kegiatan tahunan warga membutuhkan koordinasi aktif antarpemuda agar rangkaian lomba dan acara berjalan lancar.",
+      "goal": "Memastikan persiapan acara, komunikasi tim, dan dokumentasi pelaksanaan tersusun rapi sejak tahap perencanaan hingga evaluasi.",
+      "features": [
+        "Susunan acara dan pembagian peran panitia",
+        "Daftar kebutuhan perlengkapan dan konsumsi",
+        "Poster dan materi publikasi kegiatan warga",
+        "Laporan singkat hasil pelaksanaan dan evaluasi"
+      ],
+      "technologies": [
+        "Microsoft Word",
+        "Microsoft Excel",
+        "Canva"
+      ],
+      "coverImage": "",
+      "demoUrl": "",
+      "repositoryUrl": "",
+      "documentationUrl": "",
+      "color": "#C84B31",
+      "gallery": []
+    },
+    {
+      "id": "fariel-trailguide-portal",
+      "title": "Panduan Kegiatan Alam & Briefing Tim",
+      "category": "UI/UX Design",
+      "meta": "2025 · Konsep Media",
+      "projectType": "individual",
+      "status": "Selesai",
+      "createdAt": "2025",
+      "description": "Rancangan modul presentasi dan booklet panduan kegiatan luar ruang berisi checklist keselamatan, etika lingkungan, dan alur komunikasi darurat.",
+      "background": "Anggota baru organisasi pecinta alam membutuhkan panduan visual yang ringkas dan mudah dipahami sebelum terjun ke kegiatan lapangan.",
+      "goal": "Menyajikan informasi keselamatan, persiapan fisik, dan koordinasi tim dalam format visual yang menarik dan praktis dibawa.",
+      "features": [
+        "Checklist persiapan sebelum keberangkatan",
+        "Infografis etika kegiatan alam dan keselamatan",
+        "Template briefing kelompok dan pembagian regu",
+        "Format siap cetak dan dibagikan secara digital"
+      ],
+      "technologies": [
+        "Canva",
+        "PowerPoint",
+        "Microsoft Word"
+      ],
+      "coverImage": "",
+      "demoUrl": "",
+      "repositoryUrl": "",
+      "documentationUrl": "",
+      "color": "#1E3A5F",
+      "gallery": []
     }
   ],
   "projectMembers": [
@@ -1455,6 +1913,94 @@
       "contributionRole": ".",
       "contributionDescription": "",
       "isLead": false
+      "id": "pm-bryan-1",
+      "projectId": "bryan-kampuspay",
+      "memberId": 4,
+      "externalName": "",
+      "affiliation": "internal",
+      "contributionRole": "Mobile Developer",
+      "contributionDescription": "Merancang antarmuka Flutter, pencatatan transaksi per kategori, dan integrasi Firebase.",
+      "isLead": true
+    },
+    {
+      "id": "pm-bryan-2",
+      "projectId": "bryan-taskflow-web",
+      "memberId": 4,
+      "externalName": "",
+      "affiliation": "internal",
+      "contributionRole": "Frontend Developer",
+      "contributionDescription": "Membangun komponen papan Kanban, filter tugas, dan tampilan responsif dengan Vue 3 & Tailwind CSS.",
+      "isLead": true
+    },
+    {
+      "id": "pm-bryan-3",
+      "projectId": "bryan-quickmart-mobile",
+      "memberId": 4,
+      "externalName": "",
+      "affiliation": "internal",
+      "contributionRole": "Mobile Developer",
+      "contributionDescription": "Mengimplementasikan katalog produk, detail barang, dan keranjang belanja sesuai desain Figma.",
+      "isLead": true
+    },
+    {
+      "id": "pm-pricenza-1",
+      "projectId": "pricenza-cobit-audit",
+      "memberId": 2,
+      "externalName": "",
+      "affiliation": "internal",
+      "contributionRole": "Business & IT Governance Analyst",
+      "contributionDescription": "Menyusun pemetaan domain COBIT 2019, analisis kesenjangan kapabilitas, dan rekomendasi perbaikan.",
+      "isLead": true
+    },
+    {
+      "id": "pm-pricenza-2",
+      "projectId": "pricenza-sap-procure",
+      "memberId": 2,
+      "externalName": "",
+      "affiliation": "internal",
+      "contributionRole": "Business Process Analyst",
+      "contributionDescription": "Memetakan alur proses bisnis pengadaan as-is/to-be dan mendokumentasikan kebutuhan sistem SAP ERP.",
+      "isLead": true
+    },
+    {
+      "id": "pm-pricenza-3",
+      "projectId": "pricenza-dpm-portal",
+      "memberId": 2,
+      "externalName": "",
+      "affiliation": "internal",
+      "contributionRole": "Strategic Coordinator",
+      "contributionDescription": "Menyusun kerangka Grand Design tahunan, indikator evaluasi, dan alur koordinasi lintas lembaga.",
+      "isLead": true
+    },
+    {
+      "id": "pm-fariel-1",
+      "projectId": "fariel-mapala-logistik",
+      "memberId": 3,
+      "externalName": "",
+      "affiliation": "internal",
+      "contributionRole": "Project & Logistics Coordinator",
+      "contributionDescription": "Menyusun rencana kegiatan, inventaris perlengkapan, anggaran, dan materi briefing lapangan.",
+      "isLead": true
+    },
+    {
+      "id": "pm-fariel-2",
+      "projectId": "fariel-kemerdekaan-event",
+      "memberId": 3,
+      "externalName": "",
+      "affiliation": "internal",
+      "contributionRole": "Event Coordinator",
+      "contributionDescription": "Membantu persiapan teknis, penyusunan rundown, publikasi visual, dan pelaksanaan acara warga.",
+      "isLead": true
+    },
+    {
+      "id": "pm-fariel-3",
+      "projectId": "fariel-trailguide-portal",
+      "memberId": 3,
+      "externalName": "",
+      "affiliation": "internal",
+      "contributionRole": "Content & Visual Designer",
+      "contributionDescription": "Merancang booklet dan presentasi panduan keselamatan serta etika kegiatan alam menggunakan Canva.",
+      "isLead": true
     }
   ]
 }
