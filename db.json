@@ -357,68 +357,84 @@
       "name": "Furqon Arif Fadillah",
       "role": "System Analyst",
       "category": "System Analyst",
-      "headline": "System Analyst | UI/UX",
+      "headline": "S1 Sistem Informasi | System Analyst & UI/UX",
       "location": "Tangerang, Indonesia",
       "email": "furqonariffadillah@gmail.com",
+      "phone": "085117127905",
+      "github": "https://github.com/Xirus79",
+      "linkedin": "https://www.linkedin.com/in/furqon-arif-fadillah-0903b5230/",
+      "photo": "/furqon/foto.jpg",
       "color": [
         "#0A66C2",
         "#7FC15E"
       ],
       "openToCollab": true,
-      "about": "Mahasiswa S1 Sistem Informasi yang berfokus pada bidang System Analyst",
+      "about": "Mahasiswa S1 Sistem Informasi di Telkom University Jakarta yang berfokus pada analisis sistem, pemodelan proses bisnis, dan perancangan UI/UX.",
+      "aboutParagraphs": [
+        "Mahasiswa S1 Sistem Informasi di Telkom University Jakarta yang berfokus pada bidang System Analyst dan pemodelan proses bisnis.",
+        "Berpengalaman sebagai Asisten Praktikum Business Process Modeling serta magang Research and Development dalam membangun website company profile dan inisiasi media sosial perusahaan."
+      ],
+      "quickInfo": [
+        {
+          "label": "Domisili",
+          "value": "Tangerang, Indonesia"
+        },
+        {
+          "label": "Kampus",
+          "value": "Telkom University Jakarta"
+        },
+        {
+          "label": "Fokus Utama",
+          "value": "System Analyst & UI/UX"
+        },
+        {
+          "label": "Sertifikasi",
+          "value": "BNSP Certified System Analyst"
+        }
+      ],
+      "highlights": [
+        {
+          "value": "3",
+          "label": "Pengalaman",
+          "sub": "Magang, Asprak & Event"
+        },
+        {
+          "value": "2",
+          "label": "Sertifikasi",
+          "sub": "BNSP & System Analyst Training"
+        },
+        {
+          "value": "BPM",
+          "label": "Asisten Praktikum",
+          "sub": "Business Process Modeling"
+        }
+      ],
       "skills": [
         {
-          "name": "CSS"
+          "name": "UI/UX",
+          "desc": "Perancangan antarmuka dan pengalaman pengguna aplikasi web."
         },
         {
-          "name": "UML"
+          "name": "GitHub",
+          "desc": "Kolaborasi tim dan version control menggunakan Git/GitHub."
         },
         {
-          "name": "BPMN"
+          "name": "Requirement Gathering",
+          "desc": "Pengumpulan dan analisis kebutuhan sistem."
         },
         {
-          "name": "HTML"
+          "name": "BPMN & UML",
+          "desc": "Pemodelan proses bisnis dan diagram analisis sistem."
         },
         {
-          "name": "Requirement Gathering"
-        }
-      ],
-      "experience": [
+          "name": "HTML & CSS",
+          "desc": "Pembuatan struktur dan tampilan website company profile."
+        },
         {
-          "title": "Research And Development Intern",
-          "org": "PT Anugerah Prima Printing",
-          "period": "Juli 2026 - Agustus 2026",
-          "location": "Tangerang, Indonesia",
-          "type": "Magang",
-          "desc": "",
-          "tags": [
-            "HTML"
-          ]
+          "name": "Parkour",
+          "desc": "Keahlian atletik dan penampilan panggung."
         }
       ],
-      "education": [
-        {
-          "title": "S1 Sistem Informasi",
-          "org": "Telkom University Jakarta",
-          "period": "2023 – sekarang",
-          "desc": "Fokus pada interaksi manusia dan komputer."
-        }
-      ],
-      "github": "https://github.com/Xirus79",
-      "linkedin": "https://www.linkedin.com/in/furqon-arif-fadillah-0903b5230/",
-      "photo": "/furqon/foto.jpg",
-      "certifications": [
-        {
-          "title": "System Analyst",
-          "org": "BNSP"
-        }
-      ],
-      "phone": "085117127905",
-      "quickInfo": [],
-      "aboutParagraphs": [
-        "Mahasiswa S1 Sistem Informasi yang berfokus pada bidang System Analyst"
-      ],
-      "highlights": [],
       "skillGroups": [
         {
           "title": "Analisis Bisnis & Proses",
@@ -430,7 +446,21 @@
               "name": "BPMN"
             },
             {
-              "name": "Use Case Modeling"
+              "name": "UML & Use Case Modeling"
+            }
+          ]
+        },
+        {
+          "title": "Teknologi & Kolaborasi",
+          "items": [
+            {
+              "name": "UI/UX"
+            },
+            {
+              "name": "HTML & CSS"
+            },
+            {
+              "name": "GitHub"
             }
           ]
         },
@@ -444,6 +474,63 @@
               "name": "Agile/Scrum"
             }
           ]
+        }
+      ],
+      "experience": [
+        {
+          "title": "Research And Development Intern",
+          "org": "PT Anugerah Prima Printing",
+          "period": "Juli 2026 – Agustus 2026",
+          "location": "Kota Tangerang, Banten, Indonesia",
+          "type": "Magang",
+          "desc": "Membangun website company profile, dan menginisiasi sosial media perusahaan seperti Instagram dan TikTok.",
+          "tags": [
+            "Web Development",
+            "HTML",
+            "Social Media"
+          ]
+        },
+        {
+          "title": "Practicum Assistant – Business Process Modeling",
+          "org": "Telkom University",
+          "period": "September 2025 – Januari 2026",
+          "location": "Jakarta, Indonesia",
+          "type": "Akademik",
+          "desc": "Asisten praktikum mata kuliah Business Process Modeling.",
+          "tags": [
+            "BPMN",
+            "Business Process Modeling"
+          ]
+        },
+        {
+          "title": "Stunt Performer",
+          "org": "Dinas Kebudayaan & Pariwisata Kota Tangerang",
+          "period": "November 2022",
+          "location": "Stadion Benteng Reborn, Kota Tangerang",
+          "type": "Event",
+          "desc": "Menjadi penampil parkour dalam penutupan PORPROV VI Banten di Kota Tangerang.",
+          "tags": [
+            "Parkour",
+            "PORPROV VI Banten"
+          ]
+        }
+      ],
+      "education": [
+        {
+          "title": "S1 Sistem Informasi",
+          "org": "Universitas Telkom (Telkom University Jakarta)",
+          "period": "September 2023 – Juni 2027",
+          "desc": "Fokus pada analisis sistem, pemodelan proses bisnis, serta interaksi manusia dan komputer."
+        }
+      ],
+      "certifications": [
+        {
+          "title": "BNSP Certified System Analyst",
+          "org": "BNSP"
+        },
+        {
+          "title": "System Analyst Training",
+          "org": "System Analyst"
         }
       ]
     },
@@ -1905,14 +1992,6 @@
       "isLead": false
     },
     {
-      "id": "pm-1798643815149",
-      "projectId": "affan-wattcare",
-      "memberId": null,
-      "externalName": "Marza",
-      "affiliation": "external",
-      "contributionRole": ".",
-      "contributionDescription": "",
-      "isLead": false
       "id": "pm-bryan-1",
       "projectId": "bryan-kampuspay",
       "memberId": 4,
