@@ -586,12 +586,12 @@
     },
     {
       "id": 1,
-      "name": "Aulia Rahma",
-      "role": "UI/UX Designer",
-      "category": "UI/UX",
-      "headline": "UI/UX Designer | Design System & User Research",
-      "location": "Jakarta, Indonesia",
-      "email": "aulia@example.com",
+      "name": "Furqon Arif Fadillah",
+      "role": "System Analyst",
+      "category": "System Analyst",
+      "headline": "System Analyst | UI/UX",
+      "location": "Tangerang, Indonesia",
+      "email": "furqonariffadillah@gmail.com",
       "color": [
         "#0A66C2",
         "#7FC15E"
@@ -687,7 +687,7 @@
     },
     {
       "id": 2,
-      "name": "Bima Pratama",
+      "name": "Pricennza ",
       "role": "Frontend Developer",
       "category": "Frontend",
       "headline": "Frontend Developer | Vue.js & Tailwind CSS",
@@ -789,7 +789,7 @@
     },
     {
       "id": 3,
-      "name": "Citra Dewi",
+      "name": "Fariel",
       "role": "Backend Developer",
       "category": "Backend",
       "headline": "Backend Developer | Node.js, REST API & PostgreSQL",
@@ -891,7 +891,7 @@
     },
     {
       "id": 4,
-      "name": "Dimas Nugroho",
+      "name": "Bryan",
       "role": "Mobile Developer",
       "category": "Mobile",
       "headline": "Mobile Developer | Flutter & Firebase",
