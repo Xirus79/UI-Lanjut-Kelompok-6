@@ -13,7 +13,9 @@ import {
   linesToList,
   getInitials,
   slugify,
-  formatWhatsAppUrl
+  formatWhatsAppUrl,
+  isValidHttpUrl,
+  isExternalRelation
 } from '../src/logic'
 
 const members = [
@@ -237,5 +239,76 @@ describe('Helper utilities', () => {
     expect(getInitials('Fariel')).toBe('FA')
     expect(slugify('Sistem Informasi Arsip!')).toBe('sistem-informasi-arsip')
     expect(formatWhatsAppUrl('0813-8236-9934')).toBe('https://wa.me/6281382369934')
+  })
+
+  test('TC18 validasi URL (isValidHttpUrl)', () => {
+    expect(isValidHttpUrl('')).toBe(true)
+    expect(isValidHttpUrl('https://github.com/example')).toBe(true)
+    expect(isValidHttpUrl('http://localhost:3001')).toBe(true)
+    expect(isValidHttpUrl('javascript:alert(1)')).toBe(false)
+    expect(isValidHttpUrl('bukan-url')).toBe(false)
+  })
+
+  test('TC19 deteksi relasi eksternal (isExternalRelation) dan normalisasi memberId null', () => {
+    expect(isExternalRelation({ affiliation: 'external', memberId: null })).toBe(true)
+    expect(isExternalRelation({ affiliation: 'internal', memberId: '' })).toBe(true)
+    expect(isExternalRelation({ affiliation: 'internal', memberId: 2 })).toBe(false)
+    const legacyExt = [{ id: 'pm-x', projectId: 'proj-a', memberId: '', affiliation: 'external', externalName: 'Tamu' }]
+    const res = getProjectContributors('proj-a', legacyExt, members)
+    expect(res.external[0].memberId).toBeNull()
+    expect(res.external[0].displayName).toBe('Tamu')
+  })
+})
+
+describe('Edge cases & null/empty handling', () => {
+  test('TC20 proyek tanpa gambar dan tanpa dokumentasi tetap aman di-enrich', () => {
+    const bare = [{ id: 'bare-1', title: 'Tanpa Media', category: 'Web App', projectType: 'individual' }]
+    const result = enrichProjects(bare, [], members)
+    expect(result).toHaveLength(1)
+    expect(result[0].technologies).toEqual([])
+    expect(result[0].features).toEqual([])
+    expect(result[0].gallery).toEqual([])
+    expect(result[0].contributors).toEqual([])
+    expect(result[0].resolvedType).toBe('individual')
+  })
+
+  test('TC21 handling data kosong dan null pada fungsi filter dan enrich', () => {
+    expect(filterMembers(null, 'andi', 'All')).toEqual([])
+    expect(filterMembers([], '', 'All')).toEqual([])
+    expect(filterMembers([null, members[0]], 'andi', 'All')).toHaveLength(1)
+    expect(filterProjects(null, null, null)).toEqual([])
+    expect(filterProjects([], { query: 'vue' }, [])).toEqual([])
+    expect(enrichProjects(null, null, null)).toEqual([])
+    expect(applyEndorse(null, 'Vue', 1)).toEqual([])
+    expect(parseSkills('Vue:80', null)).toEqual([{ name: 'Vue', level: 80, endorsements: 0 }])
+  })
+
+  test('TC22 invalid ID atau ID kosong mengembalikan hasil kosong', () => {
+    expect(getProjectContributors(null, projectMembers, members)).toEqual({ internal: [], external: [], all: [] })
+    expect(getProjectContributors('tidak-ada', projectMembers, members)).toEqual({ internal: [], external: [], all: [] })
+    expect(getProjectsForMember(null, projects, projectMembers)).toEqual([])
+    expect(getProjectsForMember(99999, projects, projectMembers)).toEqual([])
+  })
+
+  test('TC23 search proyek berdasarkan nama kontributor internal dan eksternal', () => {
+    const byInternal = filterProjects(enriched, { query: 'citra' }, projectMembers)
+    const byExternal = filterProjects(enriched, { query: 'rudi hartono' }, projectMembers)
+    expect(byInternal.map(p => p.id)).toEqual(['proj-b'])
+    expect(byExternal.map(p => p.id)).toEqual(['proj-a'])
+  })
+
+  test('TC24 kombinasi filter kategori, anggota, dan tipe proyek', () => {
+    const matched = filterProjects(
+      enriched,
+      { category: 'UI/UX Design', memberId: '2', projectType: 'collaborative' },
+      projectMembers
+    )
+    const empty = filterProjects(
+      enriched,
+      { category: 'UI/UX Design', memberId: '3', projectType: 'collaborative' },
+      projectMembers
+    )
+    expect(matched.map(p => p.id)).toEqual(['proj-a'])
+    expect(empty).toEqual([])
   })
 })

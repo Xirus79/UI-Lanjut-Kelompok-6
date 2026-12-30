@@ -14,9 +14,10 @@ import {
   updateProject,
   deleteProject,
   createProjectMember,
+  updateProjectMember,
   deleteProjectMember
 } from '../services/api'
-import { parseSkills, getInitials } from '../logic'
+import { parseSkills, getInitials, isExternalRelation } from '../logic'
 import StateBox from '../components/StateBox.vue'
 import CategoryBadge from '../components/CategoryBadge.vue'
 import FormModal from '../components/FormModal.vue'
@@ -58,9 +59,10 @@ const contributorListForModal = computed(() =>
 )
 
 const projectCountByMember = computed(() => {
+  const validProjectIds = new Set(projects.value.map(p => String(p.id)))
   const map = new Map()
   for (const pm of projectMembers.value) {
-    if (pm.affiliation === 'external' || pm.memberId === null || pm.memberId === undefined) continue
+    if (isExternalRelation(pm) || !validProjectIds.has(String(pm.projectId))) continue
     const k = String(pm.memberId)
     map.set(k, (map.get(k) || 0) + 1)
   }
@@ -73,12 +75,12 @@ const MF = [
   ['category', 'Kategori (UI/UX, Frontend, Backend, Mobile, Data, Product, System Analyst)', 1, 'Frontend'],
   ['headline', 'Headline Profil', 0, 'Contoh: S1 Sistem Informasi | Vue & Tailwind'],
   ['location', 'Lokasi / Domisili', 0, 'Contoh: Jakarta, Indonesia'],
-  ['email', 'Email', 1, 'budi@example.com'],
-  ['phone', 'No. Telepon / WhatsApp', 0, '08xx-xxxx-xxxx'],
+  ['email', 'Email', 1, 'budi@example.com', 'email'],
+  ['phone', 'No. Telepon / WhatsApp', 0, '08xx-xxxx-xxxx', 'tel'],
   ['photo', 'Path / URL Foto (opsional)', 0, '/reza/foto.png'],
   ['about', 'Ringkasan Tentang Saya', 0, 'Ceritakan minat dan keahlian utama'],
-  ['github', 'URL GitHub', 0, 'https://github.com/...'],
-  ['linkedin', 'URL LinkedIn', 0, 'https://linkedin.com/in/...'],
+  ['github', 'URL GitHub', 0, 'https://github.com/...', 'url'],
+  ['linkedin', 'URL LinkedIn', 0, 'https://linkedin.com/in/...', 'url'],
   ['skillText', 'Skill (format Nama:level, pisahkan koma)', 0, 'Vue.js:90, Tailwind CSS:85']
 ]
 
@@ -150,7 +152,7 @@ async function removeMember(m) {
   if (!confirm(`Hapus anggota "${m.name}" beserta relasi proyeknya?`)) return
   await run(async () => {
     const rels = projectMembers.value.filter(
-      pm => pm.affiliation !== 'external' && String(pm.memberId) === String(m.id)
+      pm => !isExternalRelation(pm) && String(pm.memberId) === String(m.id)
     )
     await Promise.all(rels.map(r => deleteProjectMember(r.id)))
     await deleteMember(m.id)
@@ -181,6 +183,10 @@ async function removeProject(p) {
 
 async function addContributor(payload) {
   await run(() => createProjectMember(payload), 'Kontributor ditambahkan')
+}
+
+async function updateContributor(payload) {
+  await run(() => updateProjectMember(payload), 'Data kontributor diperbarui')
 }
 
 async function removeContributor(c) {
@@ -468,6 +474,7 @@ function handleLogout() {
       :saving="saving"
       @close="contributorProjectId = null"
       @add="addContributor"
+      @update="updateContributor"
       @remove="removeContributor"
     />
   </div>

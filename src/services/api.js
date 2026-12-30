@@ -9,14 +9,15 @@ const http = axios.create({
 })
 
 const data = r => r.data
+const seg = id => encodeURIComponent(String(id))
 
 // --- Members ---
 export const getMembers = () => http.get('/members').then(data)
-export const getMember = id => http.get(`/members/${id}`).then(data)
+export const getMember = id => http.get(`/members/${seg(id)}`).then(data)
 export const createMember = payload => http.post('/members', payload).then(data)
-export const updateMember = payload => http.put(`/members/${payload.id}`, payload).then(data)
-export const patchMember = (id, patch) => http.patch(`/members/${id}`, patch).then(data)
-export const deleteMember = id => http.delete(`/members/${id}`)
+export const updateMember = payload => http.put(`/members/${seg(payload.id)}`, payload).then(data)
+export const patchMember = (id, patch) => http.patch(`/members/${seg(id)}`, patch).then(data)
+export const deleteMember = id => http.delete(`/members/${seg(id)}`)
 
 export const endorseSkill = async (id, name, delta) => {
   const member = await getMember(id)
@@ -25,20 +26,20 @@ export const endorseSkill = async (id, name, delta) => {
 
 // --- Projects ---
 export const getProjects = () => http.get('/projects').then(data)
-export const getProject = id => http.get(`/projects/${id}`).then(data)
+export const getProject = id => http.get(`/projects/${seg(id)}`).then(data)
 export const createProject = payload => http.post('/projects', payload).then(data)
-export const updateProject = payload => http.put(`/projects/${payload.id}`, payload).then(data)
-export const patchProject = (id, patch) => http.patch(`/projects/${id}`, patch).then(data)
-export const deleteProject = id => http.delete(`/projects/${id}`)
+export const updateProject = payload => http.put(`/projects/${seg(payload.id)}`, payload).then(data)
+export const patchProject = (id, patch) => http.patch(`/projects/${seg(id)}`, patch).then(data)
+export const deleteProject = id => http.delete(`/projects/${seg(id)}`)
 
 // --- Project Contributors (Many-to-Many) ---
 export const getProjectMembers = (params = {}) => http.get('/projectMembers', { params }).then(data)
 export const getProjectMembersByProject = projectId => http.get('/projectMembers', { params: { projectId } }).then(data)
 export const getProjectMembersByMember = memberId => http.get('/projectMembers', { params: { memberId } }).then(data)
 export const createProjectMember = payload => http.post('/projectMembers', payload).then(data)
-export const updateProjectMember = payload => http.put(`/projectMembers/${payload.id}`, payload).then(data)
-export const patchProjectMember = (id, patch) => http.patch(`/projectMembers/${id}`, patch).then(data)
-export const deleteProjectMember = id => http.delete(`/projectMembers/${id}`)
+export const updateProjectMember = payload => http.put(`/projectMembers/${seg(payload.id)}`, payload).then(data)
+export const patchProjectMember = (id, patch) => http.patch(`/projectMembers/${seg(id)}`, patch).then(data)
+export const deleteProjectMember = id => http.delete(`/projectMembers/${seg(id)}`)
 
 // --- Combined Bundle ---
 export const getPortfolioBundle = async () => {

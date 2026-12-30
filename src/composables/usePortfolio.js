@@ -1,6 +1,6 @@
 import { ref, computed } from 'vue'
 import { getPortfolioBundle } from '../services/api'
-import { enrichProjects, getProjectContributors, getProjectsForMember } from '../logic'
+import { enrichProjects, getProjectContributors, getProjectsForMember, isExternalRelation } from '../logic'
 
 export function usePortfolio() {
   const members = ref([])
@@ -28,7 +28,7 @@ export function usePortfolio() {
     const collaborativeCount = projects.value.filter(p => p.resolvedType === 'collaborative').length
     const externalCount = new Set(
       projectMembers.value
-        .filter(pm => pm.affiliation === 'external' && pm.externalName)
+        .filter(pm => isExternalRelation(pm) && pm?.externalName)
         .map(pm => pm.externalName.trim().toLowerCase())
     ).size
     return {
@@ -56,9 +56,9 @@ export function usePortfolio() {
     errorMessage.value = ''
     try {
       const bundle = await getPortfolioBundle()
-      members.value = bundle.members
-      rawProjects.value = bundle.projects
-      projectMembers.value = bundle.projectMembers
+      members.value = Array.isArray(bundle.members) ? bundle.members : []
+      rawProjects.value = Array.isArray(bundle.projects) ? bundle.projects : []
+      projectMembers.value = Array.isArray(bundle.projectMembers) ? bundle.projectMembers : []
     } catch (err) {
       error.value = true
       errorMessage.value =
