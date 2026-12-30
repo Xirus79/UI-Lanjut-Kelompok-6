@@ -1,5 +1,5 @@
 <script setup>
-import { ref, computed } from 'vue'
+import { ref, computed, watch } from 'vue'
 import {
   getMember,
   getProjects,
@@ -57,31 +57,55 @@ const aboutList = computed(() => {
   return member.value.about ? [member.value.about] : []
 })
 
-async function load() {
+let loadSeq = 0
+
+async function load(targetId = props.id) {
+  const seq = ++loadSeq
   loading.value = true
   error.value = false
   errorMessage.value = ''
+  member.value = null
+  allProjects.value = []
+  allRelations.value = []
+  allMembers.value = []
+  contactOpen.value = false
+  editor.value = null
+  showAllSkills.value = false
+
+  if (!targetId) {
+    error.value = true
+    errorMessage.value = 'ID anggota tidak valid.'
+    loading.value = false
+    return
+  }
+
   try {
     const [m, projects, relations, members] = await Promise.all([
-      getMember(props.id),
+      getMember(targetId),
       getProjects(),
       getProjectMembers(),
       getMembers()
     ])
+    if (seq !== loadSeq) return
     member.value = m
-    allProjects.value = projects
-    allRelations.value = relations
-    allMembers.value = members
+    allProjects.value = Array.isArray(projects) ? projects : []
+    allRelations.value = Array.isArray(relations) ? relations : []
+    allMembers.value = Array.isArray(members) ? members : []
+    if (m?.name) document.title = `${m.name} — PortoLink`
   } catch (err) {
+    if (seq !== loadSeq) return
     error.value = true
     errorMessage.value = err?.response?.status === 404
       ? 'Profil anggota tidak ditemukan.'
       : 'Gagal memuat profil dari JSON Server. Pastikan API berjalan di http://localhost:3001.'
   } finally {
-    loading.value = false
+    if (seq === loadSeq) loading.value = false
   }
 }
-load()
+
+watch(() => props.id, newId => {
+  load(newId)
+}, { immediate: true })
 
 const openEditor = (section, itemIndex = -1) => {
   if (!isAdmin.value) return
@@ -318,6 +342,54 @@ async function removeItem(field, index, label) {
             <p v-else class="mt-4 rounded-xl border border-dashed divider p-6 text-center text-sm muted">
               Belum ada proyek yang terhubung dengan anggota ini.
             </p>
+          </section>
+
+          <!-- Individual Skills -->
+          <section v-if="member.skills?.length || isAdmin" class="card p-6">
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="font-display text-xl font-bold">Keahlian Utama</h2>
+              <button
+                v-if="isAdmin"
+                type="button"
+                class="btn-outline !px-2.5 !py-1 !text-xs"
+                @click="openEditor('skills')"
+              >
+                Edit
+              </button>
+            </div>
+            <p v-if="!member.skills?.length && isAdmin" class="mt-2 text-xs muted">
+              Belum ada keahlian utama. Klik Edit untuk menambahkan.
+            </p>
+            <div v-if="member.skills?.length" class="mt-4 grid gap-3 sm:grid-cols-2">
+              <article
+                v-for="(skill, sIdx) in visibleSkills"
+                :key="`${typeof skill === 'string' ? skill : skill.name}-${sIdx}`"
+                class="rounded-xl border divider p-3.5"
+              >
+                <div class="flex items-start justify-between gap-2">
+                  <h3 class="text-sm font-semibold">
+                    {{ typeof skill === 'string' ? skill : skill.name }}
+                  </h3>
+                  <span
+                    v-if="typeof skill === 'object' && skill.level !== undefined && skill.level !== null && skill.level !== ''"
+                    class="shrink-0 rounded-full bg-plum-700/[0.08] px-2 py-0.5 text-[11px] font-semibold text-plum-700 dark:bg-gold-400/10 dark:text-gold-300"
+                  >
+                    {{ skillLevelLabel(skill.level) }}
+                  </span>
+                </div>
+                <p v-if="typeof skill === 'object' && skill.desc" class="mt-1 text-xs leading-relaxed muted">
+                  {{ skill.desc }}
+                </p>
+              </article>
+            </div>
+            <button
+              v-if="member.skills?.length > 5"
+              type="button"
+              class="btn-ghost mt-3 !px-3 !py-1.5 !text-xs text-plum-700 dark:text-gold-400"
+              @click="showAllSkills = !showAllSkills"
+            >
+              {{ showAllSkills ? 'Tampilkan lebih sedikit' : `Lihat semua keahlian (${member.skills.length})` }}
+            </button>
           </section>
 
           <!-- Skill Groups -->

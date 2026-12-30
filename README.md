@@ -81,12 +81,18 @@ Website ini dirancang agar mampu menampilkan portofolio **secara individual dan 
 │   ├── logic.js               # Pure helper functions (filter, relasi, dll.)
 │   └── main.js
 ├── tests/
-│   └── logic.test.js          # Unit test Vitest (17 test cases)
+│   ├── db.test.js             # Validasi integritas db.json & aset (6 test cases)
+│   └── logic.test.js          # Unit test Vitest helper & filter (24 test cases)
+├── API_DOCUMENTATION.md       # Dokumentasi lengkap endpoint REST API lokal
+├── COMPONENT_ARCHITECTURE.md  # Struktur komponen & aliran data aplikasi
 ├── db.backup.json             # Cadangan struktur db.json sebelum migrasi
+├── db.pre-qa.backup.json      # Cadangan db.json sebelum perbaikan QA
 ├── db.json                    # Database JSON Server (members, projects, projectMembers)
 ├── package.json
 ├── README.md
-└── TESTING.md
+├── TASK_BREAKDOWN.md          # Usulan pembagian tugas (template Jira/GitHub Projects)
+├── TESTING.md                 # Hasil aktual unit, API, functional & manual testing
+└── USER_FLOW.md               # Alur navigasi pengguna & admin
 ```
 
 ---
@@ -106,6 +112,8 @@ npm run api
 ```
 
 API lokal akan berjalan di: **http://localhost:3001**
+
+*(Skrip `npm run api` menjalankan `json-server db.json --port 3001 --foreignKeySuffix _fk` agar JSON Server 0.17 tidak mengalami crash HTTP 500 saat menghapus anggota ketika terdapat relasi eksternal dengan `memberId: null`.)*
 
 ### 3. Jalankan Frontend Vite (Terminal 2)
 
@@ -132,7 +140,7 @@ Fitur Admin meliputi:
 - Tambah, edit, dan hapus anggota (`members`).
 - Edit lengkap CV anggota (profil, skill, tentang, pengalaman, pendidikan, sertifikasi, grup keahlian) langsung dari halaman `/profile/:id` saat login sebagai admin.
 - Tambah, edit, dan hapus proyek (`projects`).
-- Tambah dan hapus **kontributor internal** (anggota PortoLink) maupun **kolaborator eksternal** pada setiap proyek (`projectMembers`).
+- Tambah, edit kontribusi, dan hapus **kontributor internal** (anggota PortoLink) maupun **kolaborator eksternal** pada setiap proyek (`projectMembers`).
 
 ---
 
@@ -208,4 +216,10 @@ npm test
 npm run build
 ```
 
-Rincian skenario dan hasil pengujian tersedia di [TESTING.md](./TESTING.md).
+## Dokumentasi Pendukung
+
+- [TESTING.md](./TESTING.md) — Rincian skenario & hasil pengujian aktual (unit, API, functional, manual UI).
+- [API_DOCUMENTATION.md](./API_DOCUMENTATION.md) — Daftar endpoint, method, parameter, contoh request/response.
+- [USER_FLOW.md](./USER_FLOW.md) — Alur navigasi pengguna dan admin.
+- [COMPONENT_ARCHITECTURE.md](./COMPONENT_ARCHITECTURE.md) — Arsitektur komponen, composables, services, dan aliran data.
+- [TASK_BREAKDOWN.md](./TASK_BREAKDOWN.md) — Usulan pembagian tugas sebagai dasar manajemen proyek.

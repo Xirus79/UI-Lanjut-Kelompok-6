@@ -1,0 +1,1207 @@
+{
+  "members": [
+    {
+      "id": 7,
+      "name": "Reza Mohammad Rifky",
+      "role": "System Analyst",
+      "category": "System Analyst",
+      "headline": "S1 Sistem Informasi | System Analyst",
+      "location": "Tangerang, Indonesia",
+      "phone": "081382369934",
+      "github": "https://github.com/R3ZA2",
+      "email": "rezarifk2@gmail.com",
+      "color": [
+        "#3B1F4A",
+        "#F2B705"
+      ],
+      "photo": "/reza/foto.png",
+      "openToCollab": false,
+      "": 0,
+      "about": "Saya senang dan mudah bersosialisasi serta bekerja sama dengan orang yang baru saya kenal. Saya dikenal sebagai pendengar yang baik, sehingga mampu menangkap inti persoalan dan memberikan solusi yang tepat.",
+      "skills": [
+        {
+          "name": "Analisis Sistem",
+          "desc": "Mampu memberikan jawaban atas permasalahan. Pemodelan UML: class, activity, dan sequence diagram.",
+          "": 0
+        },
+        {
+          "name": "Komunikasi & Jaringan",
+          "desc": "Mudah membangun relasi dan menyampaikan gagasan.",
+          "": 0
+        },
+        {
+          "name": "Kerja Tim & Mandiri",
+          "desc": "Mampu bekerja dalam tim maupun secara independen.",
+          "": 0
+        },
+        {
+          "name": "Tahan Tekanan",
+          "desc": "Mampu bekerja di bawah tekanan dan multitugas.",
+          "": 0
+        },
+        {
+          "name": "Kualitas Kerja",
+          "desc": "Mengikuti instruksi dan memberikan hasil berkualitas.",
+          "": 0
+        },
+        {
+          "name": "Disiplin & Integritas",
+          "desc": "",
+          "": 0
+        }
+      ],
+      "experience": [
+        {
+          "title": "Wakil Ketua",
+          "org": "UKM Basket Telkom University Jakarta",
+          "period": "Nov 2024 – sekarang",
+          "desc": "Mengelola dan mengoordinasikan divisi, menyusun visi misi serta program kerja, membuat event basket, dan menjadi penasihat ketua."
+        },
+        {
+          "title": "Marketing Crew (FGD Telemarketing)",
+          "org": "Telkom University",
+          "period": "Jan 2024 – sekarang",
+          "desc": "Memberikan informasi jalur masuk Telkom University dan membuat konten FGD."
+        },
+        {
+          "title": "Praktik Kerja Lapangan (PKL)",
+          "org": "Polres Metro Tangerang Kota, Laka Lantas",
+          "period": "Mar 2022 – Mei 2022",
+          "desc": "Mencatat laporan harian kecelakaan lalu lintas, sosialisasi tertib lalu lintas, memperbaiki jaringan ruang lalu lintas, dan menjaga kebersihan lingkungan kerja."
+        }
+      ],
+      "education": [
+        {
+          "title": "S1 Sistem Informasi",
+          "org": "Telkom University Jakarta",
+          "period": "2023 – sekarang"
+        },
+        {
+          "title": "SMKN 1 Tangerang",
+          "org": "",
+          "period": "2020 – 2023"
+        },
+        {
+          "title": "SMPN 1 Kelapa Dua",
+          "org": "",
+          "period": "2017 – 2019"
+        },
+        {
+          "title": "SDN Prapat 2",
+          "org": "",
+          "period": "2010 – 2016"
+        }
+      ],
+      "certifications": [
+        {
+          "title": "Sertifikasi Jaringan",
+          "org": "Cisco"
+        },
+        {
+          "title": "Certified System Analyst",
+          "org": "System Analyst"
+        }
+      ],
+      "linkedin": ""
+    },
+    {
+      "id": 8,
+      "name": "Muhamad Affan Febryan Tanjung",
+      "role": "Web Developer",
+      "category": "Backend",
+      "headline": "S1 Sistem Informasi | Laravel, MySQL & Pengembangan Aplikasi Web",
+      "location": "Cibitung, Kab. Bekasi, Indonesia",
+      "phone": "+62 888-0819-518",
+      "github": "https://github.com/Leitzch",
+      "linkedin": "https://www.linkedin.com/in/affan-febriantanjung-66b27428b",
+      "email": "Affanfebriantanjung03@gmail.com",
+      "color": [
+        "#0F766E",
+        "#10B981"
+      ],
+      "photo": "/affan/foto.png",
+      "openToCollab": true,
+      "": 0,
+      "about": "Mahasiswa semester 7 S1 Sistem Informasi di Telkom University Jakarta yang berfokus pada pengembangan aplikasi web dan sistem informasi menggunakan Laravel dan MySQL.",
+      "aboutParagraphs": [
+        "Saya merupakan mahasiswa semester 7 Program Studi Sistem Informasi di Telkom University Jakarta yang berfokus pada pengembangan aplikasi web dan sistem informasi. Saya berpengalaman membangun solusi web menggunakan Laravel dan MySQL mulai dari platform e-commerce pemesanan produk hingga sistem informasi internal akademik berbasis SSO.",
+        "Dalam setiap proyek web, saya mengutamakan struktur basis data yang rapi, alur proses bisnis yang jelas, serta antarmuka yang mudah digunakan. Dan didukung dengan pengalaman sebagai asisten praktikum datawarehouse & business intelligence serta ketertarikan pada inovasi digital dan manajemen proyek, saya terbiasa menerjemahkan kebutuhan bisnis dan organisasi menjadi aplikasi web yang fungsional dan siap digunakan."
+      ],
+      "quickInfo": [
+        {
+          "label": "Domisili",
+          "value": "Cibitung, Kab. Bekasi"
+        },
+        {
+          "label": "Kampus",
+          "value": "Telkom University Jakarta"
+        },
+        {
+          "label": "Fokus Utama",
+          "value": "Web Dev (Laravel & MySQL)"
+        },
+        {
+          "label": "Bahasa",
+          "value": "ID, EN, JP (Basic)"
+        }
+      ],
+      "highlights": [
+        {
+          "value": "4 Proyek",
+          "label": "Proyek Web",
+          "sub": "Fruvit, SIAR, SI-KOKIN & WattCare"
+        },
+        {
+          "value": "Laravel",
+          "label": "Framework Utama",
+          "sub": "MySQL · SSO · UI/UX"
+        },
+        {
+          "value": "3.75",
+          "label": "IPK Saat Ini",
+          "sub": "Skala 4.00 · Semester 7"
+        },
+        {
+          "value": "3 Bahasa",
+          "label": "Kemampuan Bahasa",
+          "sub": "ID, English & Japanese"
+        }
+      ],
+      "skills": [
+        {
+          "name": "Laravel",
+          "desc": "PHP, Blade & pengembangan sistem informasi (Fruvit, SIAR, SI-KOKIN, WattCare)",
+          "level": 88,
+          "": 0
+        },
+        {
+          "name": "MySQL",
+          "desc": "Perancangan basis data & query aplikasi web",
+          "level": 85,
+          "": 0
+        },
+        {
+          "name": "HTML & CSS",
+          "desc": "Struktur & tampilan antarmuka web responsif",
+          "level": 85,
+          "": 0
+        },
+        {
+          "name": "Integrasi SSO & Sistem Web",
+          "desc": "Arsip, routing naskah & monitoring kontrak kinerja",
+          "level": 85,
+          "": 0
+        },
+        {
+          "name": "Git, GitHub & Vercel",
+          "desc": "Version control & deployment aplikasi web",
+          "level": 82,
+          "": 0
+        },
+        {
+          "name": "UI/UX Design (Figma)",
+          "desc": "Perancangan antarmuka & alur pengguna web",
+          "level": 75,
+          "": 0
+        },
+        {
+          "name": "Manajemen Proyek Web",
+          "desc": "Inovasi digital, dokumentasi & alur bisnis TI",
+          "level": 80,
+          "": 0
+        },
+        {
+          "name": "Komunikasi & Kerja Sama Tim",
+          "desc": "Kolaborasi tim, disiplin & tanggung jawab",
+          "level": 88,
+          "": 0
+        }
+      ],
+      "skillGroups": [
+        {
+          "title": "Pengembangan Web",
+          "desc": "Framework, basis data, dan teknologi inti pembangunan aplikasi web.",
+          "items": [
+            {
+              "name": "Laravel (PHP & Blade)"
+            },
+            {
+              "name": "MySQL & Database Design"
+            },
+            {
+              "name": "HTML & CSS"
+            },
+            {
+              "name": "Integrasi SSO & Sistem Web"
+            },
+            {
+              "name": "Git, GitHub & Vercel"
+            }
+          ]
+        },
+        {
+          "title": "Desain, Produk & Pendukung",
+          "desc": "Perancangan antarmuka web, manajemen proyek, dan dukungan teknis.",
+          "items": [
+            {
+              "name": "UI/UX Design (Figma)"
+            },
+            {
+              "name": "Manajemen Proyek Web"
+            },
+            {
+              "name": "Inovasi Digital & Bisnis TI"
+            },
+            {
+              "name": "Pengelolaan Basis Data & ETL"
+            },
+            {
+              "name": "Dokumentasi & Microsoft Office"
+            }
+          ]
+        },
+        {
+          "title": "Soft Skills & Bahasa",
+          "desc": "Komunikasi, kolaborasi tim, serta kemampuan bahasa kerja.",
+          "items": [
+            {
+              "name": "Komunikasi yang Baik"
+            },
+            {
+              "name": "Kerja Sama Tim"
+            },
+            {
+              "name": "Disiplin & Tanggung Jawab"
+            },
+            {
+              "name": "Bahasa Indonesia",
+              "tag": "Native"
+            },
+            {
+              "name": "English",
+              "tag": "Intermediate"
+            },
+            {
+              "name": "Japanese",
+              "tag": "Basic"
+            }
+          ]
+        }
+      ],
+      "experience": [
+        {
+          "title": "Asisten Praktikum (Asprak) DWBI",
+          "org": "Universitas Telkom Jakarta",
+          "period": "Sep 2025 - Des 2026",
+          "location": "Jakarta, Indonesia",
+          "type": "Akademik",
+          "desc": "Berperan sebagai Asisten Praktikum di Program Studi Sistem Informasi dengan fokus pada pengelolaan basis data, query SQL, dan alur data terstruktur untuk kebutuhan sistem bisnis.",
+          "points": [
+            "Mendampingi mahasiswa dalam praktikum pengelolaan basis data menggunakan MySQL serta proses integrasi/ETL data.",
+            "Membimbing pemahaman struktur data dan perangkat pengelolaan data seperti MySQL dan Pentaho."
+          ],
+          "tags": [
+            "MySQL",
+            "Database",
+            "DWBI",
+            "Pentaho"
+          ]
+        },
+        {
+          "title": "Bendahara II",
+          "org": "UKM Basket - Universitas Telkom Jakarta",
+          "period": "Feb 2025 - Agu 2025",
+          "location": "Jakarta, Indonesia",
+          "type": "Organisasi",
+          "desc": "Mengelola pencatatan keuangan operasional dan pengadaan kebutuhan perlengkapan kegiatan UKM Basket.",
+          "points": [
+            "Mencatat uang kas bulanan secara tertib dan transparan.",
+            "Mencatat dan mengelola administrasi pembayaran pembuatan jersey basket.",
+            "Mencarikan serta membandingkan harga barang yang dibutuhkan saat penyelenggaraan event."
+          ],
+          "tags": [
+            "Administrasi Keuangan",
+            "Kerja Sama Tim",
+            "Disiplin"
+          ]
+        },
+        {
+          "title": "Magang Industri",
+          "org": "PT Indalex",
+          "period": "Apr 2023 - Jun 2023",
+          "location": "Bekasi, Indonesia",
+          "type": "Magang",
+          "desc": "Terlibat langsung dalam dukungan perakitan material proyek konstruksi apartemen, logistik gudang, dan operasional produksi harian.",
+          "points": [
+            "Membantu proses perakitan kusen aluminium dan material kaca untuk proyek pembangunan apartemen.",
+            "Mengantarkan material yang telah selesai dirakit ke gudang serta memastikan penyimpanannya tertata dengan baik.",
+            "Mengambil material yang dibutuhkan dari gudang serta membantu kelancaran kegiatan produksi harian di lapangan."
+          ],
+          "tags": [
+            "Operasional Produksi",
+            "Manajemen Material",
+            "Tanggung Jawab"
+          ]
+        }
+      ],
+      "education": [
+        {
+          "title": "S1 Sistem Informasi (Semester 7)",
+          "org": "Telkom University Jakarta",
+          "period": "2023 - sekarang"
+        },
+        {
+          "title": "SMK Mitra Industri MM2100",
+          "org": "",
+          "period": "2019 - 2022"
+        },
+        {
+          "title": "SMP PGRI Tambun Selatan",
+          "org": "",
+          "period": "2016 - 2019"
+        },
+        {
+          "title": "SDN Setiadarma 01",
+          "org": "",
+          "period": "2010 - 2016"
+        }
+      ],
+      "certifications": []
+    },
+    {
+      "id": 1,
+      "name": "Furqon Arif Fadillah",
+      "role": "System Analyst",
+      "category": "System Analyst",
+      "headline": "System Analyst | UI/UX",
+      "location": "Tangerang, Indonesia",
+      "email": "furqonariffadillah@gmail.com",
+      "color": [
+        "#0A66C2",
+        "#7FC15E"
+      ],
+      "openToCollab": true,
+      "": 24,
+      "about": "",
+      "skills": [
+        {
+          "name": "HTML",
+          "level": 50
+        },
+        {
+          "name": "BPMN",
+          "level": 50
+        }
+      ],
+      "experience": [],
+      "education": [
+        {
+          "title": "S1 Sistem Informasi",
+          "org": "Telkom University Jakarta",
+          "period": "2023 – sekarang",
+          "desc": "Fokus pada interaksi manusia dan komputer."
+        }
+      ],
+      "github": "https://github.com/Xirus79",
+      "linkedin": "https://www.linkedin.com/in/furqon-arif-fadillah-0903b5230/",
+      "photo": "/furqon/foto.jpg",
+      "certifications": [
+        {
+          "title": "System Analyst",
+          "org": "BNSP"
+        }
+      ],
+      "phone": "085117127905",
+      "quickInfo": [],
+      "aboutParagraphs": [],
+      "highlights": [
+        {
+          "value": "sassasas",
+          "label": "sasasasasa",
+          "sub": "ddddddd"
+        }
+      ],
+      "skillGroups": [
+        {
+          "title": "Analisis Bisnis & Proses",
+          "items": [
+            {
+              "name": "Requirement Gathering"
+            },
+            {
+              "name": "BPMN"
+            },
+            {
+              "name": "Use Case Modeling"
+            }
+          ]
+        },
+        {
+          "title": "Manajemen Proyek & Produk",
+          "items": [
+            {
+              "name": "Risk Management"
+            },
+            {
+              "name": "Agile/Scrum"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Pricennza",
+      "role": "Frontend Developer",
+      "category": "Frontend",
+      "headline": "Frontend Developer | Vue.js & Tailwind CSS",
+      "location": "Depok, Indonesia",
+      "email": "bima@example.com",
+      "color": [
+        "#0A66C2",
+        "#38BDF8"
+      ],
+      "openToCollab": true,
+      "": 31,
+      "about": "Frontend developer yang menyukai antarmuka responsif dan aksesibel. Aktif membangun komponen yang dapat dipakai ulang dengan Vue 3.",
+      "skills": [
+        {
+          "name": "Vue.js",
+          "level": 90,
+          "": 15
+        },
+        {
+          "name": "Tailwind CSS",
+          "level": 88,
+          "": 10
+        },
+        {
+          "name": "JavaScript",
+          "level": 85,
+          "": 11
+        },
+        {
+          "name": "Vite",
+          "level": 75,
+          "": 3
+        }
+      ],
+      "experience": [
+        {
+          "title": "Frontend Intern",
+          "org": "Software House Jakarta",
+          "period": "2025 · 4 bulan",
+          "desc": "Membangun dashboard internal dengan Vue 3 dan Pinia."
+        }
+      ],
+      "education": [
+        {
+          "title": "S1 Sistem Informasi",
+          "org": "Telkom University Jakarta",
+          "period": "2023 – sekarang",
+          "desc": "Peminatan pengembangan perangkat lunak."
+        }
+      ],
+      "github": "https://github.com/bimapratama",
+      "linkedin": "https://linkedin.com/in/bimapratama",
+      "photo": "",
+      "certifications": [],
+      "phone": "",
+      "quickInfo": []
+    },
+    {
+      "id": 3,
+      "name": "Fariel",
+      "role": "Backend Developer",
+      "category": "Backend",
+      "headline": "Backend Developer | Node.js, REST API & PostgreSQL",
+      "location": "Bekasi, Indonesia",
+      "email": "citra@example.com",
+      "color": [
+        "#0A66C2",
+        "#A78BFA"
+      ],
+      "openToCollab": false,
+      "": 19,
+      "about": "Backend developer yang tertarik pada perancangan API yang konsisten dan basis data yang ternormalisasi dengan baik.",
+      "skills": [
+        {
+          "name": "Node.js",
+          "level": 85,
+          "": 8
+        },
+        {
+          "name": "PostgreSQL",
+          "level": 80,
+          "": 6
+        },
+        {
+          "name": "REST API",
+          "level": 88,
+          "": 9
+        },
+        {
+          "name": "Docker",
+          "level": 60,
+          "": 2
+        }
+      ],
+      "experience": [
+        {
+          "title": "Backend Intern",
+          "org": "Fintech Startup",
+          "period": "2025 · 5 bulan",
+          "desc": "Mengembangkan endpoint transaksi dan dokumentasi OpenAPI."
+        }
+      ],
+      "education": [
+        {
+          "title": "S1 Sistem Informasi",
+          "org": "Telkom University Jakarta",
+          "period": "2023 – sekarang",
+          "desc": "Mata kuliah basis data dan arsitektur enterprise."
+        }
+      ],
+      "github": "https://github.com/citradewi",
+      "linkedin": "https://linkedin.com/in/citradewi",
+      "photo": "",
+      "certifications": []
+    },
+    {
+      "id": 4,
+      "name": "Bryan",
+      "role": "Frontend",
+      "category": "Mobile",
+      "headline": "Mobile Developer | Flutter & Firebase",
+      "location": "Jakarta, Indonesia",
+      "email": "dimas@example.com",
+      "color": [
+        "#0A66C2",
+        "#F59E0B"
+      ],
+      "openToCollab": true,
+      "": 22,
+      "about": "Mobile developer yang membangun aplikasi lintas platform dengan Flutter, dengan perhatian pada performa dan pengalaman offline.",
+      "skills": [
+        {
+          "name": "Flutter",
+          "level": 88,
+          "": 10
+        },
+        {
+          "name": "Dart",
+          "level": 85,
+          "": 7
+        },
+        {
+          "name": "Firebase",
+          "level": 78,
+          "": 5
+        },
+        {
+          "name": "REST Integration",
+          "level": 80,
+          "": 4
+        }
+      ],
+      "experience": [
+        {
+          "title": "Mobile Intern",
+          "org": "Agensi Digital",
+          "period": "2025 · 4 bulan",
+          "desc": "Membangun fitur katalog dan keranjang pada aplikasi e-commerce."
+        }
+      ],
+      "education": [
+        {
+          "title": "S1 Sistem Informasi",
+          "org": "Telkom University Jakarta",
+          "period": "2023 – sekarang",
+          "desc": "Peminatan pengembangan aplikasi bergerak."
+        }
+      ],
+      "github": "https://github.com/dimasnugroho",
+      "linkedin": "https://linkedin.com/in/dimasnugroho",
+      "photo": "",
+      "certifications": [],
+      "phone": "",
+      "quickInfo": []
+    }
+  ],
+  "projects": [
+    {
+      "id": "reza-apsi",
+      "title": "Proyek Tugas Besar: Analisis Perancangan Sistem Informasi",
+      "description": "Tugas besar mata kuliah Analisis Perancangan Sistem Informasi berupa pemodelan UML: class, activity, dan sequence diagram.",
+      "category": "System Analysis",
+      "meta": "",
+      "projectType": "individual",
+      "status": "",
+      "background": "Tugas besar mata kuliah Analisis Perancangan Sistem Informasi.",
+      "goal": "",
+      "features": [
+        "Class diagram",
+        "Activity diagram",
+        "Sequence diagram"
+      ],
+      "openToCollab": true,
+      "": 27,
+      "about": "Data analyst yang mengubah data operasional menjadi wawasan bisnis melalui analisis dan visualisasi yang mudah dipahami pemangku kepentingan.",
+      "skills": [
+        {
+          "name": "SQL",
+          "level": 90,
+          "": 11
+        },
+        {
+          "name": "Python",
+          "level": 82,
+          "": 8
+        },
+        {
+          "name": "Power BI",
+          "level": 85,
+          "": 9
+        },
+        {
+          "name": "Statistika",
+          "level": 75,
+          "": 5
+        }
+      ],
+      "experience": [
+        {
+          "title": "Data Analyst Intern",
+          "org": "Perusahaan Ritel",
+          "period": "2025 · 6 bulan",
+          "desc": "Membuat dashboard penjualan mingguan untuk tim manajemen."
+        }
+      ],
+      "education": [
+        {
+          "title": "S1 Sistem Informasi",
+          "org": "Telkom University Jakarta",
+          "period": "2023 – sekarang",
+          "desc": "Mata kuliah business intelligence."
+        }
+      ],
+      "projects": [
+        {
+          "id": "retail-bi",
+          "title": "Dashboard BI Penjualan Ritel",
+          "category": "Data",
+          "desc": "Analisis tren penjualan dan segmentasi pelanggan dengan RFM.",
+          "features": [
+            "Segmentasi RFM",
+            "Forecast sederhana"
+          ],
+          "stack": [
+            "Power BI",
+            "SQL",
+            "Python"
+          ],
+          "color": "#BE185D",
+          "demo": "https://example.com/demo",
+          "github": "https://github.com/username/retail-bi",
+          "background": "Berawal dari kebutuhan nyata: Analisis tren penjualan dan segmentasi pelanggan dengan RFM.",
+          "goal": "Menghasilkan Dashboard BI Penjualan Ritel yang mudah digunakan.",
+          "contribution": "Eka Putri (Data Analyst): perancangan dan implementasi.",
+          "image": ""
+        },
+        {
+          "src": "/reza/sequence-menu-validasi.png",
+          "caption": "Sequence diagram: menu validasi"
+        }
+      ],
+      "demoUrl": "",
+      "repositoryUrl": "",
+      "documentationUrl": "",
+      "color": "#0F766E",
+      "createdAt": ""
+    },
+    {
+      "id": "reza-vue",
+      "title": "Gatherly (belajar-vue)",
+      "description": "Latihan mata kuliah Pengembangan UI Lanjut: website event komunitas dengan Vue.",
+      "category": "Frontend",
+      "meta": "",
+      "projectType": "individual",
+      "status": "",
+      "background": "Latihan mata kuliah Pengembangan UI Lanjut.",
+      "goal": "",
+      "features": [
+        "Daftar dan detail event",
+        "Halaman kategori",
+        "Navigasi bertingkat dengan breadcrumb"
+      ],
+      "technologies": [
+        "Vue 3",
+        "Vue Router",
+        "Pinia",
+        "Vite"
+      ],
+      "coverImage": "",
+      "gallery": [],
+      "demoUrl": "",
+      "repositoryUrl": "https://github.com/R3ZA2/belajar-vue",
+      "documentationUrl": "",
+      "color": "#15803D",
+      "createdAt": ""
+    },
+    {
+      "id": "reza-cv",
+      "title": "Website CV Pribadi",
+      "description": "Halaman CV satu halaman berisi kontak, pendidikan, keahlian, bahasa, dan pengalaman.",
+      "category": "Frontend",
+      "meta": "",
+      "projectType": "individual",
+      "status": "",
+      "background": "Halaman CV daring yang memuat profil, pendidikan, dan pengalaman saya.",
+      "goal": "",
+      "features": [
+        "Sidebar foto dan kontak",
+        "Riwayat kerja dan organisasi"
+      ],
+      "technologies": [
+        "HTML",
+        "CSS"
+      ],
+      "coverImage": "",
+      "gallery": [],
+      "demoUrl": "",
+      "repositoryUrl": "https://github.com/R3ZA2/CV",
+      "documentationUrl": "",
+      "color": "#C2410C",
+      "createdAt": ""
+    },
+    {
+      "id": "affan-fruvit",
+      "title": "Web Fruvit",
+      "description": "Website pemesanan produk buah segar Fruvit (Salad Buah Creamy Cheese, Susu Jelly, dan Buah Potong) yang dilengkapi katalog menu, keranjang belanja, cek pesanan, serta opsi pembayaran QRIS/Cash untuk pickup dan delivery.",
+      "category": "E-Commerce / Web",
+      "meta": "Fruvit",
+      "projectType": "individual",
+      "status": "",
+      "background": "Website pemesanan produk buah segar Fruvit (Salad Buah Creamy Cheese, Susu Jelly, dan Buah Potong) untuk memudahkan pelanggan melihat menu dan melakukan pemesanan secara daring.",
+      "goal": "Menyediakan alur pemesanan produk buah segar yang praktis melalui katalog menu, keranjang belanja, cek pesanan, serta opsi pembayaran QRIS/Cash untuk pickup dan delivery.",
+      "features": [
+        "Katalog menu (Salad Buah Creamy Cheese, Susu Jelly, dan Buah Potong)",
+        "Keranjang belanja",
+        "Cek pesanan",
+        "Opsi pembayaran QRIS/Cash untuk pickup dan delivery"
+      ],
+      "technologies": [
+        "E-Commerce",
+        "Laravel",
+        "MySQL",
+        "UI/UX"
+      ],
+      "coverImage": "/affan/fruvit.png",
+      "gallery": [],
+      "demoUrl": "https://fruvitid.vercel.app/",
+      "repositoryUrl": "https://github.com/DwitamaGalih/FRUVIT.ID",
+      "documentationUrl": "",
+      "color": "#0F766E",
+      "createdAt": ""
+    },
+    {
+      "id": "affan-siar",
+      "title": "SIAR - Sistem Informasi Arsip & Routing",
+      "description": "Platform pengelolaan arsip dan surat untuk Fakultas Psikologi Universitas Indonesia dengan fitur penomoran otomatis, pembuatan naskah, routing distribusi naskah, serta autentikasi Login SSO Fakultas dan email.",
+      "category": "Sistem Informasi",
+      "meta": "2026 · F.Psi UI",
+      "projectType": "individual",
+      "status": "",
+      "background": "Platform pengelolaan arsip dan surat untuk Fakultas Psikologi Universitas Indonesia agar pengelolaan naskah dan distribusinya berjalan terstruktur dan efisien.",
+      "goal": "Menyediakan penomoran otomatis, pembuatan naskah, dan routing distribusi naskah yang terintegrasi dengan autentikasi Login SSO Fakultas dan email.",
+      "features": [
+        "Penomoran surat otomatis",
+        "Pembuatan naskah",
+        "Routing distribusi naskah",
+        "Autentikasi Login SSO Fakultas dan email"
+      ],
+      "technologies": [
+        "Sistem Informasi",
+        "Laravel",
+        "SSO Fakultas",
+        "Arsip & Routing"
+      ],
+      "coverImage": "/affan/siar.jpg",
+      "gallery": [],
+      "demoUrl": "https://siar-psi-ui.vercel.app/",
+      "repositoryUrl": "https://github.com/Leitzch/SIAR",
+      "documentationUrl": "",
+      "color": "#047857",
+      "createdAt": "2026"
+    },
+    {
+      "id": "affan-sikokin",
+      "title": "SI-KOKIN - Sistem Informasi Kontrak Kinerja",
+      "description": "Portal terpadu untuk Fakultas Psikologi Universitas Indonesia yang mendukung perencanaan kontrak kinerja, penurunan target, serta evaluasi realisasi kinerja unit kerja dengan akses Login SSO UI.",
+      "category": "Sistem Informasi",
+      "meta": "2026 · F.Psi UI",
+      "projectType": "individual",
+      "status": "",
+      "background": "Portal terpadu untuk Fakultas Psikologi Universitas Indonesia guna mendukung pengelolaan kontrak kinerja di tingkat unit kerja.",
+      "goal": "Mendukung perencanaan kontrak kinerja, penurunan target, serta evaluasi realisasi kinerja unit kerja dengan akses Login SSO UI.",
+      "features": [
+        "Perencanaan kontrak kinerja",
+        "Penurunan target unit kerja",
+        "Evaluasi realisasi kinerja unit kerja",
+        "Akses Login SSO UI"
+      ],
+      "technologies": [
+        "Sistem Informasi",
+        "Laravel",
+        "SSO UI",
+        "Monitoring Kinerja"
+      ],
+      "coverImage": "/affan/sikokin.png",
+      "gallery": [],
+      "demoUrl": "https://si-kokin.vercel.app/",
+      "repositoryUrl": "https://github.com/Leitzch/Si-Kokin",
+      "documentationUrl": "",
+      "color": "#115E59",
+      "createdAt": "2026"
+    },
+    {
+      "id": "affan-wattcare",
+      "title": "WattCare - Aplikasi Monitoring Konsumsi Listrik",
+      "description": "Aplikasi web berbasis Laravel 11 untuk memantau dan menganalisis penggunaan listrik rumah tangga, dilengkapi kalkulasi kWh harian, estimasi biaya PLN, emisi CO₂, grafik 7 hari, alert boros berbasis golongan VA, serta rekomendasi tips hemat energi.",
+      "category": "Web App",
+      "meta": "2026 · PPL Kel. C",
+      "projectType": "collaborative",
+      "status": "",
+      "background": "Proyek Perangkat Lunak (PPL) Kelompok C untuk membantu pengguna mencatat perangkat elektronik, memantau konsumsi listrik rumah tangga, serta menghitung estimasi biaya dan emisi CO₂ secara otomatis.",
+      "goal": "Menyediakan dashboard monitoring pemakaian listrik harian, grafik 7 hari, alert lonjakan konsumsi berbasis golongan VA, serta rekomendasi penghematan energi.",
+      "features": [
+        "Dashboard monitoring kWh harian, estimasi biaya PLN & grafik 7 hari",
+        "Kalkulasi otomatis emisi CO₂ (0,89 kg CO₂/kWh)",
+        "Alert lonjakan konsumsi harian berbasis golongan VA",
+        "Manajemen perangkat elektronik, riwayat & filter rentang tanggal",
+        "Rekomendasi & tips hemat energi"
+      ],
+      "openToCollab": true,
+      "": 29,
+      "about": "Menjembatani kebutuhan bisnis dan tim teknis melalui analisis kebutuhan, penyusunan backlog, dan pengelolaan sprint.",
+      "skills": [
+        {
+          "name": "Product Discovery",
+          "level": 85,
+          "": 9
+        },
+        {
+          "name": "Agile/Scrum",
+          "level": 88,
+          "": 10
+        },
+        {
+          "name": "Business Analysis",
+          "level": 82,
+          "": 7
+        },
+        {
+          "name": "Jira",
+          "level": 78,
+          "": 3
+        }
+      ],
+      "experience": [
+        {
+          "title": "Product Intern",
+          "org": "Startup Logistik",
+          "period": "2025 · 5 bulan",
+          "desc": "Menyusun PRD dan memprioritaskan backlog dengan metode RICE."
+        }
+      ],
+      "education": [
+        {
+          "title": "S1 Sistem Informasi",
+          "org": "Telkom University Jakarta",
+          "period": "2023 – sekarang",
+          "desc": "Mata kuliah analisis bisnis dan tata kelola TI."
+        }
+      ],
+      "projects": [
+        {
+          "id": "logistic-prd",
+          "title": "PRD Aplikasi Pelacakan Pengiriman",
+          "category": "Product",
+          "desc": "Dokumen kebutuhan produk lengkap dengan user story dan prioritas.",
+          "features": [
+            "User story",
+            "Roadmap",
+            "RICE scoring"
+          ],
+          "stack": [
+            "Jira",
+            "Notion"
+          ],
+          "color": "#047857",
+          "demo": "https://example.com/demo",
+          "github": "https://github.com/username/logistic-prd",
+          "background": "Berawal dari kebutuhan nyata: Dokumen kebutuhan produk lengkap dengan user story dan prioritas.",
+          "goal": "Menghasilkan PRD Aplikasi Pelacakan Pengiriman yang mudah digunakan.",
+          "contribution": "Farhan Ali (Product Manager): perancangan dan implementasi.",
+          "image": ""
+        },
+        {
+          "src": "/affan/wattcare-rekomendasi.jpg",
+          "caption": "Rekomendasi — Tips dan saran hemat listrik untuk efisiensi biaya bulanan"
+        }
+      ],
+      "demoUrl": "",
+      "repositoryUrl": "https://github.com/PPL23-04C/SI2304-KELC",
+      "documentationUrl": "",
+      "color": "#0284C7",
+      "createdAt": "2026"
+    },
+    {
+      "id": "company-profile-pt-anugerah-prima-printing-7642",
+      "title": "Company Profile PT Anugerah Prima Printing",
+      "category": "Web App",
+      "meta": "",
+      "projectType": "collaborative",
+      "status": "Selesai",
+      "createdAt": "2026",
+      "description": "Membangun PWA Company Profile untuk PT Anugerah Prima Printing",
+      "background": "",
+      "goal": "",
+      "features": [],
+      "technologies": [],
+      "coverImage": "/furqon/anugerahapp.png",
+      "demoUrl": "https://xirus79.github.io/anugerahpp/",
+      "repositoryUrl": "https://github.com/Xirus79/anugerahpp",
+      "documentationUrl": "",
+      "color": "#2f54e4",
+      "gallery": []
+    },
+    {
+      "id": "linktree-fanbase-3462",
+      "title": "Linktree Fanbase",
+      "category": "Web App",
+      "meta": "",
+      "projectType": "individual",
+      "status": "Selesai",
+      "createdAt": "2026",
+      "description": "Membangun web linktree untuk fanbase dari sebuah fandom",
+      "background": "",
+      "goal": "",
+      "features": [],
+      "technologies": [
+        "HTML"
+      ],
+      "coverImage": "/furqon/anomalus.png",
+      "demoUrl": "https://github.com/Xirus79/Xirus79.github.io",
+      "repositoryUrl": "https://github.com/Xirus79/Xirus79.github.io",
+      "documentationUrl": "",
+      "color": "#042f86",
+      "gallery": []
+    },
+    {
+      "id": "learn-evrything-5070",
+      "title": "Learn Everything",
+      "category": "Web App",
+      "meta": "",
+      "projectType": "collaborative",
+      "status": "Selesai",
+      "createdAt": "2026",
+      "description": "Membangun web Learn Evrything sebagai Tugase besar mata kuliah Proyek Perangkat Lunak",
+      "background": "",
+      "goal": "",
+      "features": [],
+      "technologies": [
+        "Blade",
+        "PHP"
+      ],
+      "coverImage": "/furqon/learn.png",
+      "demoUrl": "",
+      "repositoryUrl": "https://github.com/Proyek-Perangkat-Lunak-G/Learn-Everything",
+      "documentationUrl": "",
+      "color": "#09bffb",
+      "gallery": []
+    }
+  ],
+  "projectMembers": [
+    {
+      "id": "pm-1",
+      "projectId": "reza-apsi",
+      "memberId": 7,
+      "externalName": "",
+      "affiliation": "internal",
+      "contributionRole": "System Analyst",
+      "contributionDescription": "",
+      "isLead": true
+    },
+    {
+      "id": "pm-2",
+      "projectId": "reza-vue",
+      "memberId": 7,
+      "externalName": "",
+      "affiliation": "internal",
+      "contributionRole": "System Analyst",
+      "contributionDescription": "",
+      "isLead": true
+    },
+    {
+      "id": "pm-3",
+      "projectId": "reza-cv",
+      "memberId": 7,
+      "externalName": "",
+      "affiliation": "internal",
+      "contributionRole": "System Analyst",
+      "contributionDescription": "",
+      "isLead": true
+    },
+    {
+      "id": "pm-4",
+      "projectId": "affan-fruvit",
+      "memberId": 8,
+      "externalName": "",
+      "affiliation": "internal",
+      "contributionRole": "Web Developer",
+      "contributionDescription": "Pengembangan UI/UX dan fitur web menggunakan Laravel dan MySQL , Hosting website menggunakan vercel dan TiDB Cloud.",
+      "isLead": true
+    },
+    {
+      "id": "pm-5",
+      "projectId": "affan-siar",
+      "memberId": 8,
+      "externalName": "",
+      "affiliation": "internal",
+      "contributionRole": "Web Developer",
+      "contributionDescription": "Pengembangan platform sistem informasi arsip & routing menggunakan Laravel.",
+      "isLead": true
+    },
+    {
+      "id": "pm-6",
+      "projectId": "affan-sikokin",
+      "memberId": 8,
+      "externalName": "",
+      "affiliation": "internal",
+      "contributionRole": "Web Developer",
+      "contributionDescription": "Pengembangan portal monitoring kontrak kinerja menggunakan Laravel pada fitur cascanding kontrak kinerja.",
+      "isLead": true
+    },
+    {
+      "id": "pm-7",
+      "projectId": "affan-wattcare",
+      "memberId": 8,
+      "externalName": "",
+      "affiliation": "internal",
+      "contributionRole": "Web Developer",
+      "contributionDescription": "Berkontribusi pada pengembangan fitur Tips & Rekomendasi Hemat Energi serta Monitoring Emisi CO₂.",
+      "isLead": true
+    },
+    {
+      "id": "pm-1798622169690",
+      "projectId": "company-profile-pt-anugerah-prima-printing-7642",
+      "memberId": 7,
+      "externalName": "",
+      "affiliation": "internal",
+      "contributionRole": "Fullstack Developer",
+      "contributionDescription": "",
+      "isLead": false
+    },
+    {
+      "id": "pm-1798622708782",
+      "projectId": "linktree-fanbase-3462",
+      "memberId": 1,
+      "externalName": "",
+      "affiliation": "internal",
+      "contributionRole": "Developer",
+      "contributionDescription": "",
+      "isLead": true
+    },
+    {
+      "id": "pm-1798623338709",
+      "projectId": "learn-evrything-5070",
+      "memberId": 1,
+      "externalName": "",
+      "affiliation": "internal",
+      "contributionRole": "Fullstack Developer",
+      "contributionDescription": "",
+      "isLead": false
+    },
+    {
+      "id": "pm-1798623343318",
+      "projectId": "learn-evrything-5070",
+      "memberId": 7,
+      "externalName": "",
+      "affiliation": "internal",
+      "contributionRole": "Fullstack Developer",
+      "contributionDescription": "",
+      "isLead": false
+    },
+    {
+      "id": "pm-1798639279835",
+      "projectId": "company-profile-pt-anugerah-prima-printing-7642",
+      "memberId": 1,
+      "externalName": "",
+      "affiliation": "internal",
+      "contributionRole": "Fullstack Developer",
+      "contributionDescription": "",
+      "isLead": true
+    },
+    {
+      "id": "pm-1798639299685",
+      "projectId": "company-profile-pt-anugerah-prima-printing-7642",
+      "memberId": "",
+      "externalName": "Ignatius Kevin Jumantang",
+      "affiliation": "external",
+      "contributionRole": "Fullstack Developer",
+      "contributionDescription": "",
+      "isLead": false
+    },
+    {
+      "id": "pm-1798640748394",
+      "projectId": "learn-evrything-5070",
+      "memberId": "",
+      "externalName": "Prana Ichlasul Kautsar",
+      "affiliation": "external",
+      "contributionRole": "Fullstack Developer",
+      "contributionDescription": "",
+      "isLead": true
+    },
+    {
+      "id": "pm-1798640763074",
+      "projectId": "learn-evrything-5070",
+      "memberId": "",
+      "externalName": "Fathan",
+      "affiliation": "external",
+      "contributionRole": "Fullstack Developer",
+      "contributionDescription": "",
+      "isLead": false
+    },
+    {
+      "id": "pm-1798640776218",
+      "projectId": "learn-evrything-5070",
+      "memberId": "",
+      "externalName": "Hanny Umayah",
+      "affiliation": "external",
+      "contributionRole": "Fullstack Developer",
+      "contributionDescription": "",
+      "isLead": false
+    },
+    {
+      "id": "pm-1798640785459",
+      "projectId": "learn-evrything-5070",
+      "memberId": "",
+      "externalName": "Zidan Azmi",
+      "affiliation": "external",
+      "contributionRole": "Fullstack Developer",
+      "contributionDescription": "",
+      "isLead": false
+    },
+    {
+      "id": "pm-1798640795443",
+      "projectId": "learn-evrything-5070",
+      "memberId": "",
+      "externalName": "Gading Ainunzaky",
+      "affiliation": "external",
+      "contributionRole": "Fullstack Developer",
+      "contributionDescription": "",
+      "isLead": false
+    }
+  ]
+}

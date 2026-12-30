@@ -1,7 +1,7 @@
 <script setup>
-import { reactive, computed } from 'vue'
+import { ref, reactive, computed } from 'vue'
 import BaseModal from './BaseModal.vue'
-import { toList, linesToList } from '../logic'
+import { toList, linesToList, isValidHttpUrl } from '../logic'
 
 const props = defineProps({
   section: { type: String, required: true },
@@ -14,6 +14,7 @@ const emit = defineEmits(['close', 'save'])
 const categories = ['UI/UX', 'Frontend', 'Backend', 'Mobile', 'Data', 'Product', 'System Analyst']
 const clone = v => JSON.parse(JSON.stringify(v))
 const parasToList = s => String(s || '').split(/\r?\n\s*\r?\n/).map(x => x.trim()).filter(Boolean)
+const formError = ref('')
 
 const isEditItem = computed(() => props.itemIndex >= 0)
 const titles = {
@@ -52,7 +53,9 @@ function buildState() {
       skills: (m.skills || []).map(s => ({
         name: s.name || '',
         desc: s.desc || '',
-        level: Number.isFinite(Number(s.level)) ? Number(s.level) : 80,
+        level: s.level !== undefined && s.level !== null && s.level !== '' && Number.isFinite(Number(s.level))
+          ? Number(s.level)
+          : ''
       }))
     }
   }
@@ -107,8 +110,17 @@ function buildState() {
 const form = reactive(buildState())
 
 function submit() {
+  formError.value = ''
   const m = props.member
   if (props.section === 'profile') {
+    if (!isValidHttpUrl(form.linkedin)) {
+      formError.value = 'URL LinkedIn harus diawali dengan http:// atau https://.'
+      return
+    }
+    if (!isValidHttpUrl(form.github)) {
+      formError.value = 'URL GitHub harus diawali dengan http:// atau https://.'
+      return
+    }
     const quickInfo = form.quickInfo
       .map(q => ({ label: q.label.trim(), value: q.value.trim() }))
       .filter(q => q.label && q.value)
@@ -133,10 +145,11 @@ function submit() {
       .map(s => {
         const name = s.name.trim()
         const desc = s.desc.trim()
+        const hasLevel = s.level !== '' && s.level !== null && s.level !== undefined && Number.isFinite(Number(s.level))
         return {
           name,
           ...(desc && { desc }),
-          level: Math.min(100, Math.max(0, Number(s.level) || 50)),
+          ...(hasLevel && { level: Math.min(100, Math.max(0, Number(s.level))) })
         }
       })
       .filter(s => s.name)
@@ -366,6 +379,10 @@ function submit() {
         <label class="block">Nama Sertifikasi *<input v-model="form.title" required class="input mt-1" /></label>
         <label class="block">Lembaga / Penerbit *<input v-model="form.org" required class="input mt-1" /></label>
       </template>
+
+      <p v-if="formError" role="alert" class="rounded-xl border border-red-500/25 bg-red-500/10 px-3 py-2 text-xs font-medium text-red-500">
+        {{ formError }}
+      </p>
 
       <div class="sticky bottom-0 flex justify-end gap-2 border-t divider bg-white pt-3 dark:bg-surface-cardDark">
         <button type="button" class="btn-ghost" @click="emit('close')">Batal</button>

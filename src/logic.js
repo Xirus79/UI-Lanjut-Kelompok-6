@@ -34,10 +34,30 @@ export const formatWhatsAppUrl = phone => {
   return `https://wa.me/${normalized}`
 }
 
+export const isValidHttpUrl = value => {
+  const trimmed = String(value || '').trim()
+  if (!trimmed) return true
+  try {
+    const parsed = new URL(trimmed)
+    return parsed.protocol === 'http:' || parsed.protocol === 'https:'
+  } catch {
+    return false
+  }
+}
+
+export const isExternalRelation = pm =>
+  !pm ||
+  pm.affiliation === 'external' ||
+  pm.memberId === null ||
+  pm.memberId === undefined ||
+  pm.memberId === ''
+
 export const filterMembers = (list = [], query = '', role = 'All') => {
+  if (!Array.isArray(list)) return []
   const q = String(query || '').trim().toLowerCase()
   const activeRole = role || 'All'
   return list.filter(m => {
+    if (!m) return false
     const matchRole =
       activeRole === 'All' ||
       m.category === activeRole ||
@@ -49,24 +69,32 @@ export const filterMembers = (list = [], query = '', role = 'All') => {
       m.role,
       m.category,
       m.headline,
-      ...(m.skills || []).map(s => (typeof s === 'string' ? s : s.name))
+      ...(Array.isArray(m.skills) ? m.skills : []).map(s => (typeof s === 'string' ? s : s?.name))
     ]
     return haystack.some(item => String(item || '').toLowerCase().includes(q))
   })
 }
 
 export const getProjectContributors = (projectId, projectMembers = [], members = []) => {
+  if (projectId === null || projectId === undefined || projectId === '') {
+    return { internal: [], external: [], all: [] }
+  }
   const targetId = String(projectId)
-  const memberMap = new Map((members || []).map(m => [String(m.id), m]))
-  const related = (projectMembers || []).filter(pm => String(pm.projectId) === targetId)
+  const memberMap = new Map((Array.isArray(members) ? members : []).filter(Boolean).map(m => [String(m.id), m]))
+  const related = (Array.isArray(projectMembers) ? projectMembers : []).filter(
+    pm => pm && String(pm.projectId) === targetId
+  )
 
   const enriched = related.map(pm => {
-    const isExternal = pm.affiliation === 'external' || pm.memberId === null || pm.memberId === undefined || pm.memberId === ''
+    const isExternal = isExternalRelation(pm)
     const member = !isExternal ? memberMap.get(String(pm.memberId)) || null : null
     return {
       ...pm,
+      memberId: isExternal ? null : pm.memberId,
       isExternal,
-      displayName: isExternal ? (pm.externalName || 'Kolaborator Eksternal') : (member?.name || pm.externalName || 'Anggota PortoLink'),
+      displayName: isExternal
+        ? (pm.externalName || 'Kolaborator Eksternal')
+        : (member?.name || pm.externalName || 'Anggota PortoLink'),
       photo: member?.photo || '',
       memberRole: member?.role || '',
       memberCategory: member?.category || '',
@@ -87,17 +115,18 @@ export const getProjectContributors = (projectId, projectMembers = [], members =
 
 export const resolveProjectType = (project = {}, contributors = []) => {
   if (Array.isArray(contributors) && contributors.length > 1) return 'collaborative'
-  return project.projectType === 'collaborative' ? 'collaborative' : 'individual'
+  return project?.projectType === 'collaborative' ? 'collaborative' : 'individual'
 }
 
 export const getProjectsForMember = (memberId, projects = [], projectMembers = []) => {
+  if (memberId === null || memberId === undefined || memberId === '') return []
   const targetId = String(memberId)
-  const relations = (projectMembers || []).filter(
-    pm => pm.affiliation !== 'external' && pm.memberId !== null && pm.memberId !== undefined && String(pm.memberId) === targetId
+  const relations = (Array.isArray(projectMembers) ? projectMembers : []).filter(
+    pm => pm && !isExternalRelation(pm) && String(pm.memberId) === targetId
   )
   const relationMap = new Map(relations.map(r => [String(r.projectId), r]))
-  return (projects || [])
-    .filter(p => relationMap.has(String(p.id)))
+  return (Array.isArray(projects) ? projects : [])
+    .filter(p => p && relationMap.has(String(p.id)))
     .map(p => ({
       ...p,
       memberRelation: relationMap.get(String(p.id))
@@ -105,7 +134,7 @@ export const getProjectsForMember = (memberId, projects = [], projectMembers = [
 }
 
 export const enrichProjects = (projects = [], projectMembers = [], members = []) => {
-  return (projects || []).map(p => {
+  return (Array.isArray(projects) ? projects : []).filter(Boolean).map(p => {
     const contributors = getProjectContributors(p.id, projectMembers, members)
     const computedType = resolveProjectType(p, contributors.all)
     return {
@@ -123,9 +152,11 @@ export const enrichProjects = (projects = [], projectMembers = [], members = [])
 
 export const filterProjects = (
   projects = [],
-  { query = '', category = 'All', memberId = 'All', projectType = 'All' } = {},
+  filters = {},
   projectMembers = []
 ) => {
+  if (!Array.isArray(projects)) return []
+  const { query = '', category = 'All', memberId = 'All', projectType = 'All' } = filters || {}
   const q = String(query || '').trim().toLowerCase()
   const activeCategory = category || 'All'
   const activeMember = memberId === null || memberId === undefined || memberId === '' ? 'All' : String(memberId)
@@ -135,12 +166,13 @@ export const filterProjects = (
     activeMember === 'All'
       ? null
       : new Set(
-          (projectMembers || [])
-            .filter(pm => pm.affiliation !== 'external' && pm.memberId !== null && String(pm.memberId) === activeMember)
+          (Array.isArray(projectMembers) ? projectMembers : [])
+            .filter(pm => pm && !isExternalRelation(pm) && String(pm.memberId) === activeMember)
             .map(pm => String(pm.projectId))
         )
 
-  return (projects || []).filter(p => {
+  return projects.filter(p => {
+    if (!p) return false
     if (activeCategory !== 'All' && p.category !== activeCategory) return false
 
     if (memberProjectIds) {
@@ -156,17 +188,18 @@ export const filterProjects = (
 
     if (!q) return true
     const techList = Array.isArray(p.technologies) ? p.technologies : (Array.isArray(p.stack) ? p.stack : [])
-    const contributorNames = Array.isArray(p.contributors) ? p.contributors.map(c => c.displayName) : []
+    const contributorNames = Array.isArray(p.contributors) ? p.contributors.map(c => c?.displayName) : []
     const haystack = [p.title, p.description || p.desc, p.category, p.meta, ...techList, ...contributorNames]
     return haystack.some(item => String(item || '').toLowerCase().includes(q))
   })
 }
 
 // "Vue:90, CSS" -> skill; jumlah endorse & deskripsi lama dipertahankan
-export const parseSkills = (text, old = []) =>
-  toList(text).map(t => {
+export const parseSkills = (text, old = []) => {
+  const safeOld = Array.isArray(old) ? old : []
+  return toList(text).map(t => {
     const [name, lv] = t.split(':').map(x => x.trim())
-    const existing = old.find(s => s.name === name)
+    const existing = safeOld.find(s => s?.name === name)
     return {
       ...(existing?.desc && { desc: existing.desc }),
       name,
@@ -174,8 +207,11 @@ export const parseSkills = (text, old = []) =>
       endorsements: existing?.endorsements || 0
     }
   })
+}
 
 export const applyEndorse = (skills = [], name, delta) =>
-  skills.map(s => (s.name === name ? { ...s, endorsements: Math.max(0, (s.endorsements || 0) + delta) } : s))
+  (Array.isArray(skills) ? skills : []).map(s =>
+    s?.name === name ? { ...s, endorsements: Math.max(0, (s.endorsements || 0) + delta) } : s
+  )
 
 export const checkLogin = (u, p) => u === 'admin' && p === 'admin123'

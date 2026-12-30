@@ -1,6 +1,7 @@
 <script setup>
 import { computed } from 'vue'
 import { usePortfolio } from '../composables/usePortfolio'
+import { isExternalRelation } from '../logic'
 import SectionHeading from '../components/SectionHeading.vue'
 import ProfileCard from '../components/ProfileCard.vue'
 import ProjectCard from '../components/ProjectCard.vue'
@@ -9,9 +10,10 @@ import StateBox from '../components/StateBox.vue'
 const { members, projects, projectMembers, stats, loading, error, errorMessage, load } = usePortfolio()
 
 const projectCountByMember = computed(() => {
+  const validProjectIds = new Set(projects.value.map(p => String(p.id)))
   const map = new Map()
   for (const pm of projectMembers.value) {
-    if (pm.affiliation === 'external' || pm.memberId === null || pm.memberId === undefined) continue
+    if (isExternalRelation(pm) || !validProjectIds.has(String(pm.projectId))) continue
     const k = String(pm.memberId)
     map.set(k, (map.get(k) || 0) + 1)
   }

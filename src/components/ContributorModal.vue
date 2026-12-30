@@ -1,5 +1,5 @@
 <script setup>
-import { reactive, computed } from 'vue'
+import { ref, reactive, computed } from 'vue'
 import BaseModal from './BaseModal.vue'
 import CategoryBadge from './CategoryBadge.vue'
 import { getInitials } from '../logic'
@@ -10,7 +10,10 @@ const props = defineProps({
   contributors: { type: Array, default: () => [] },
   saving: Boolean
 })
-const emit = defineEmits(['close', 'add', 'remove'])
+const emit = defineEmits(['close', 'add', 'update', 'remove'])
+
+const editingId = ref(null)
+const formError = ref('')
 
 const form = reactive({
   affiliation: 'internal',
@@ -23,26 +26,84 @@ const form = reactive({
 
 const internalList = computed(() => props.contributors.filter(c => !c.isExternal))
 const externalList = computed(() => props.contributors.filter(c => c.isExternal))
+const isEditing = computed(() => editingId.value !== null)
 
-function submit() {
-  if (form.affiliation === 'internal' && !form.memberId) return
-  if (form.affiliation === 'external' && !form.externalName.trim()) return
-
-  const payload = {
-    id: `pm-${Date.now()}`,
-    projectId: props.project.id,
-    memberId: form.affiliation === 'internal' ? Number(form.memberId) || form.memberId : '',
-    externalName: form.affiliation === 'external' ? form.externalName.trim() : '',
-    affiliation: form.affiliation,
-    contributionRole: form.contributionRole.trim() || (form.affiliation === 'external' ? 'Collaborator' : 'Contributor'),
-    contributionDescription: form.contributionDescription.trim(),
-    isLead: Boolean(form.isLead)
-  }
-  emit('add', payload)
+function resetForm() {
+  editingId.value = null
+  formError.value = ''
+  form.affiliation = 'internal'
+  form.memberId = props.members[0]?.id ?? ''
   form.externalName = ''
   form.contributionRole = ''
   form.contributionDescription = ''
   form.isLead = false
+}
+
+function startEdit(c) {
+  editingId.value = c.id
+  formError.value = ''
+  form.affiliation = c.isExternal ? 'external' : 'internal'
+  form.memberId = c.isExternal ? (props.members[0]?.id ?? '') : (c.memberId ?? '')
+  form.externalName = c.isExternal ? (c.externalName || c.displayName || '') : ''
+  form.contributionRole = c.contributionRole || ''
+  form.contributionDescription = c.contributionDescription || ''
+  form.isLead = Boolean(c.isLead)
+}
+
+function submit() {
+  formError.value = ''
+  const isExternal = form.affiliation === 'external'
+
+  if (!isExternal && (form.memberId === '' || form.memberId === null || form.memberId === undefined)) {
+    formError.value = 'Silakan pilih anggota PortoLink terlebih dahulu.'
+    return
+  }
+  if (isExternal && !form.externalName.trim()) {
+    formError.value = 'Nama kolaborator eksternal wajib diisi.'
+    return
+  }
+  if (!form.contributionRole.trim()) {
+    formError.value = 'Role dalam proyek wajib diisi.'
+    return
+  }
+
+  // Prevent duplicate internal member on the same project
+  if (!isExternal) {
+    const duplicate = props.contributors.find(
+      c =>
+        !c.isExternal &&
+        String(c.id) !== String(editingId.value) &&
+        String(c.memberId) === String(form.memberId)
+    )
+    if (duplicate) {
+      formError.value = `${duplicate.displayName} sudah terdaftar sebagai kontributor proyek ini.`
+      return
+    }
+  }
+
+  const parsedMemberId = isExternal
+    ? null
+    : (Number.isFinite(Number(form.memberId)) && String(form.memberId).trim() !== ''
+        ? Number(form.memberId)
+        : form.memberId)
+
+  const payload = {
+    id: isEditing.value ? editingId.value : `pm-${Date.now()}`,
+    projectId: props.project.id,
+    memberId: parsedMemberId,
+    externalName: isExternal ? form.externalName.trim() : '',
+    affiliation: isExternal ? 'external' : 'internal',
+    contributionRole: form.contributionRole.trim(),
+    contributionDescription: form.contributionDescription.trim(),
+    isLead: Boolean(form.isLead)
+  }
+
+  if (isEditing.value) {
+    emit('update', payload)
+  } else {
+    emit('add', payload)
+  }
+  resetForm()
 }
 </script>
 
@@ -62,7 +123,8 @@ function submit() {
             <li
               v-for="c in internalList"
               :key="c.id"
-              class="flex flex-wrap items-center justify-between gap-3 rounded-xl border divider p-3"
+              class="flex flex-wrap items-center justify-between gap-3 rounded-xl border p-3 transition"
+              :class="editingId === c.id ? 'border-gold-500/50 bg-gold-500/5' : 'divider'"
             >
               <div class="flex min-w-0 items-center gap-3">
                 <img v-if="c.photo" :src="c.photo" :alt="c.displayName" class="h-9 w-9 rounded-lg object-cover object-top" />
@@ -78,9 +140,14 @@ function submit() {
                   <p v-if="c.contributionDescription" class="mt-0.5 text-xs opacity-75">{{ c.contributionDescription }}</p>
                 </div>
               </div>
-              <button type="button" class="btn-danger !px-2.5 !py-1 !text-xs" :disabled="saving" @click="emit('remove', c)">
-                Hapus
-              </button>
+              <div class="flex shrink-0 items-center gap-1.5">
+                <button type="button" class="btn-outline !px-2.5 !py-1 !text-xs" :disabled="saving" @click="startEdit(c)">
+                  Edit
+                </button>
+                <button type="button" class="btn-danger !px-2.5 !py-1 !text-xs" :disabled="saving" @click="emit('remove', c)">
+                  Hapus
+                </button>
+              </div>
             </li>
           </ul>
         </div>
@@ -96,7 +163,8 @@ function submit() {
             <li
               v-for="c in externalList"
               :key="c.id"
-              class="flex flex-wrap items-center justify-between gap-3 rounded-xl border divider p-3"
+              class="flex flex-wrap items-center justify-between gap-3 rounded-xl border p-3 transition"
+              :class="editingId === c.id ? 'border-gold-500/50 bg-gold-500/5' : 'divider'"
             >
               <div class="flex min-w-0 items-center gap-3">
                 <span class="grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-gold-500/30 bg-gold-500/10 text-xs font-bold text-gold-600 dark:text-gold-300">
@@ -112,24 +180,36 @@ function submit() {
                   <p v-if="c.contributionDescription" class="mt-0.5 text-xs opacity-75">{{ c.contributionDescription }}</p>
                 </div>
               </div>
-              <button type="button" class="btn-danger !px-2.5 !py-1 !text-xs" :disabled="saving" @click="emit('remove', c)">
-                Hapus
-              </button>
+              <div class="flex shrink-0 items-center gap-1.5">
+                <button type="button" class="btn-outline !px-2.5 !py-1 !text-xs" :disabled="saving" @click="startEdit(c)">
+                  Edit
+                </button>
+                <button type="button" class="btn-danger !px-2.5 !py-1 !text-xs" :disabled="saving" @click="emit('remove', c)">
+                  Hapus
+                </button>
+              </div>
             </li>
           </ul>
         </div>
       </div>
 
-      <!-- Add Contributor Form -->
+      <!-- Add / Edit Contributor Form -->
       <form class="space-y-3 rounded-xl border divider bg-black/[0.02] p-4 dark:bg-white/[0.03]" @submit.prevent="submit">
-        <h3 class="font-display text-base font-bold">Tambah Kontributor</h3>
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="font-display text-base font-bold">
+            {{ isEditing ? 'Edit Kontributor' : 'Tambah Kontributor' }}
+          </h3>
+          <button v-if="isEditing" type="button" class="btn-ghost !px-2 !py-1 !text-xs" @click="resetForm">
+            Batal edit
+          </button>
+        </div>
 
         <div class="flex flex-wrap gap-2">
           <button
             type="button"
             class="rounded-xl border px-3.5 py-2 text-xs font-semibold transition"
             :class="form.affiliation === 'internal' ? 'border-plum-700 bg-plum-700 text-white dark:border-gold-400 dark:bg-gold-500 dark:text-[#16111D]' : 'border divider muted'"
-            @click="form.affiliation = 'internal'"
+            @click="form.affiliation = 'internal'; formError = ''"
           >
             Anggota PortoLink (Internal)
           </button>
@@ -137,7 +217,7 @@ function submit() {
             type="button"
             class="rounded-xl border px-3.5 py-2 text-xs font-semibold transition"
             :class="form.affiliation === 'external' ? 'border-plum-700 bg-plum-700 text-white dark:border-gold-400 dark:bg-gold-500 dark:text-[#16111D]' : 'border divider muted'"
-            @click="form.affiliation = 'external'"
+            @click="form.affiliation = 'external'; formError = ''"
           >
             Kolaborator Eksternal
           </button>
@@ -171,10 +251,16 @@ function submit() {
           Tandai sebagai Lead / Kontributor Utama
         </label>
 
+        <p v-if="formError" role="alert" class="rounded-xl border border-red-500/25 bg-red-500/10 px-3 py-2 text-xs font-medium text-red-500">
+          {{ formError }}
+        </p>
+
         <div class="flex justify-end gap-2 pt-1">
           <button type="button" class="btn-ghost" @click="emit('close')">Selesai</button>
           <button type="submit" class="btn-primary" :disabled="saving">
-            {{ saving ? 'Menambahkan…' : '+ Tambah Kontributor' }}
+            <template v-if="saving">Menyimpan…</template>
+            <template v-else-if="isEditing">Simpan Perubahan</template>
+            <template v-else>+ Tambah Kontributor</template>
           </button>
         </div>
       </form>

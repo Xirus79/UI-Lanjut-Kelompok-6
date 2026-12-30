@@ -2,14 +2,14 @@
 import { computed } from 'vue'
 import { usePortfolio } from '../composables/usePortfolio'
 import { useFilters } from '../composables/useFilters'
-import { filterMembers } from '../logic'
+import { filterMembers, isExternalRelation } from '../logic'
 import SectionHeading from '../components/SectionHeading.vue'
 import SearchInput from '../components/SearchInput.vue'
 import RoleFilter from '../components/RoleFilter.vue'
 import ProfileCard from '../components/ProfileCard.vue'
 import StateBox from '../components/StateBox.vue'
 
-const { members, projectMembers, loading, error, errorMessage, load } = usePortfolio()
+const { members, projects, projectMembers, loading, error, errorMessage, load } = usePortfolio()
 const { search, role, resetMemberFilters } = useFilters()
 
 const availableRoles = computed(() => {
@@ -18,9 +18,10 @@ const availableRoles = computed(() => {
 })
 
 const projectCountByMember = computed(() => {
+  const validProjectIds = new Set(projects.value.map(p => String(p.id)))
   const map = new Map()
   for (const pm of projectMembers.value) {
-    if (pm.affiliation === 'external' || pm.memberId === null || pm.memberId === undefined) continue
+    if (isExternalRelation(pm) || !validProjectIds.has(String(pm.projectId))) continue
     const k = String(pm.memberId)
     map.set(k, (map.get(k) || 0) + 1)
   }

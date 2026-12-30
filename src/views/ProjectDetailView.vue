@@ -1,10 +1,11 @@
 <script setup>
-import { ref, computed } from 'vue'
+import { ref, computed, watch } from 'vue'
 import {
   getProject,
   getProjectMembersByProject,
   getMembers,
   createProjectMember,
+  updateProjectMember,
   deleteProjectMember
 } from '../services/api'
 import { useAuth } from '../composables/useAuth'
@@ -56,30 +57,51 @@ const hasLinks = computed(() =>
   Boolean(project.value?.demoUrl || project.value?.repositoryUrl || project.value?.documentationUrl)
 )
 
-async function load() {
+let loadSeq = 0
+
+async function load(targetId = props.id) {
+  const seq = ++loadSeq
   loading.value = true
   error.value = false
   errorMessage.value = ''
+  project.value = null
+  relations.value = []
+  members.value = []
+  lightbox.value = null
+  contributorModalOpen.value = false
+
+  if (!targetId) {
+    error.value = true
+    errorMessage.value = 'ID proyek tidak valid.'
+    loading.value = false
+    return
+  }
+
   try {
     const [p, rels, mems] = await Promise.all([
-      getProject(props.id),
-      getProjectMembersByProject(props.id),
+      getProject(targetId),
+      getProjectMembersByProject(targetId),
       getMembers()
     ])
+    if (seq !== loadSeq) return
     project.value = p
-    relations.value = rels
-    members.value = mems
-    document.title = `${p.title} — PortoLink`
+    relations.value = Array.isArray(rels) ? rels : []
+    members.value = Array.isArray(mems) ? mems : []
+    if (p?.title) document.title = `${p.title} — PortoLink`
   } catch (err) {
+    if (seq !== loadSeq) return
     error.value = true
     errorMessage.value = err?.response?.status === 404
       ? 'Proyek tidak ditemukan.'
       : 'Gagal memuat detail proyek dari JSON Server. Pastikan API berjalan di http://localhost:3001.'
   } finally {
-    loading.value = false
+    if (seq === loadSeq) loading.value = false
   }
 }
-load()
+
+watch(() => props.id, newId => {
+  load(newId)
+}, { immediate: true })
 
 async function addContributor(payload) {
   saving.value = true
@@ -89,6 +111,19 @@ async function addContributor(payload) {
     push('Kontributor berhasil ditambahkan')
   } catch {
     push('Gagal menambahkan kontributor', 'error')
+  } finally {
+    saving.value = false
+  }
+}
+
+async function updateContributor(payload) {
+  saving.value = true
+  try {
+    await updateProjectMember(payload)
+    relations.value = await getProjectMembersByProject(props.id)
+    push('Data kontributor berhasil diperbarui')
+  } catch {
+    push('Gagal memperbarui kontributor', 'error')
   } finally {
     saving.value = false
   }
@@ -360,6 +395,7 @@ async function removeContributor(c) {
       :saving="saving"
       @close="contributorModalOpen = false"
       @add="addContributor"
+      @update="updateContributor"
       @remove="removeContributor"
     />
   </div>

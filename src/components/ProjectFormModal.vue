@@ -1,7 +1,7 @@
 <script setup>
-import { reactive, computed } from 'vue'
+import { ref, reactive, computed } from 'vue'
 import BaseModal from './BaseModal.vue'
-import { toList, linesToList, slugify } from '../logic'
+import { toList, linesToList, slugify, isValidHttpUrl } from '../logic'
 
 const props = defineProps({
   project: { type: Object, default: null },
@@ -26,6 +26,7 @@ const emit = defineEmits(['close', 'save'])
 
 const isEdit = computed(() => Boolean(props.project?.id))
 const clone = v => JSON.parse(JSON.stringify(v))
+const formError = ref('')
 
 const form = reactive({
   id: props.project?.id || '',
@@ -49,6 +50,18 @@ const form = reactive({
 })
 
 function submit() {
+  formError.value = ''
+  const urlChecks = [
+    ['URL Demo Website', form.demoUrl],
+    ['URL Repository GitHub', form.repositoryUrl],
+    ['URL Dokumentasi Eksternal', form.documentationUrl]
+  ]
+  for (const [label, value] of urlChecks) {
+    if (!isValidHttpUrl(value)) {
+      formError.value = `${label} harus diawali dengan http:// atau https://.`
+      return
+    }
+  }
   const generatedId = form.id.trim() || `${slugify(form.title) || 'proyek'}-${Date.now().toString().slice(-4)}`
   const payload = {
     id: generatedId,
@@ -193,6 +206,10 @@ function submit() {
           <button type="button" class="btn-ghost !px-2 text-red-500" aria-label="Hapus gambar" @click="form.gallery.splice(i, 1)">✕</button>
         </div>
       </div>
+
+      <p v-if="formError" role="alert" class="rounded-xl border border-red-500/25 bg-red-500/10 px-3 py-2 text-xs font-medium text-red-500">
+        {{ formError }}
+      </p>
 
       <div class="sticky bottom-0 flex justify-end gap-2 border-t divider bg-white pt-3 dark:bg-surface-cardDark">
         <button type="button" class="btn-ghost" @click="emit('close')">Batal</button>
