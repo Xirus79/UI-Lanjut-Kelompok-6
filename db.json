@@ -365,18 +365,37 @@
         "#7FC15E"
       ],
       "openToCollab": true,
-      "about": "",
+      "about": "Mahasiswa S1 Sistem Informasi yang berfokus pada bidang System Analyst",
       "skills": [
         {
-          "name": "HTML",
-          "level": 50
+          "name": "CSS"
         },
         {
-          "name": "BPMN",
-          "level": 50
+          "name": "UML"
+        },
+        {
+          "name": "BPMN"
+        },
+        {
+          "name": "HTML"
+        },
+        {
+          "name": "Requirement Gathering"
         }
       ],
-      "experience": [],
+      "experience": [
+        {
+          "title": "Research And Development Intern",
+          "org": "PT Anugerah Prima Printing",
+          "period": "Juli 2026 - Agustus 2026",
+          "location": "Tangerang, Indonesia",
+          "type": "Magang",
+          "desc": "",
+          "tags": [
+            "HTML"
+          ]
+        }
+      ],
       "education": [
         {
           "title": "S1 Sistem Informasi",
@@ -396,14 +415,10 @@
       ],
       "phone": "085117127905",
       "quickInfo": [],
-      "aboutParagraphs": [],
-      "highlights": [
-        {
-          "value": "sassasas",
-          "label": "sasasasasa",
-          "sub": "ddddddd"
-        }
+      "aboutParagraphs": [
+        "Mahasiswa S1 Sistem Informasi yang berfokus pada bidang System Analyst"
       ],
+      "highlights": [],
       "skillGroups": [
         {
           "title": "Analisis Bisnis & Proses",
@@ -1384,7 +1399,9 @@
       "background": "",
       "goal": "",
       "features": [],
-      "technologies": [],
+      "technologies": [
+        "HTML"
+      ],
       "coverImage": "/furqon/anugerahapp.png",
       "demoUrl": "https://xirus79.github.io/anugerahpp/",
       "repositoryUrl": "https://github.com/Xirus79/anugerahpp",
@@ -1888,6 +1905,14 @@
       "isLead": false
     },
     {
+      "id": "pm-1798643815149",
+      "projectId": "affan-wattcare",
+      "memberId": null,
+      "externalName": "Marza",
+      "affiliation": "external",
+      "contributionRole": ".",
+      "contributionDescription": "",
+      "isLead": false
       "id": "pm-bryan-1",
       "projectId": "bryan-kampuspay",
       "memberId": 4,
