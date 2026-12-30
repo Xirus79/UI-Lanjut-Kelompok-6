@@ -1,72 +1,21 @@
 <script setup>
 import { ref, computed } from 'vue'
-import { getMember, endorseSkill, updateMember } from '../services/api'
-import { useAuth } from '../composables/useAuth'
-import { useToast } from '../composables/useToast'
-import { allProjects, applyEndorse } from '../logic'
+import { getMember } from '../services/api'
+import { allProjects } from '../logic'
 import StateBox from '../components/StateBox.vue'
 import ProjectCard from '../components/ProjectCard.vue'
 import ContactModal from '../components/ContactModal.vue'
-import CvSectionModal from '../components/CvSectionModal.vue'
 const props = defineProps({ id: String })
-const { isAdmin, logout } = useAuth()
-const { push } = useToast()
-const m = ref(null), loading = ref(true), error = ref(false), contact = ref(false), busy = ref(false)
-const editor = ref(null), saving = ref(false)
-const key = `endorse-${props.id}`
-const mine = ref(JSON.parse(localStorage.getItem(key) || '[]'))
+const m = ref(null), loading = ref(true), error = ref(false), contact = ref(false)
 const projects = computed(() => m.value ? allProjects([m.value]) : [])
-const aboutList = computed(() => {
-  if (!m.value) return []
-  if (m.value.aboutParagraphs?.length) return m.value.aboutParagraphs
-  return m.value.about ? [m.value.about] : []
-})
 async function load() {
   loading.value = true; error.value = false
   try { m.value = await getMember(props.id) } catch { error.value = true }
   loading.value = false
 }
 load()
-async function toggle(name) {
-  const on = mine.value.includes(name)
-  busy.value = true
-  try {
-    await endorseSkill(props.id, name, on ? -1 : 1)
-    m.value.skills = applyEndorse(m.value.skills, name, on ? -1 : 1)
-    mine.value = on ? mine.value.filter(n => n !== name) : [...mine.value, name]
-    localStorage.setItem(key, JSON.stringify(mine.value))
-    push(on ? `Endorse ${name} dibatalkan` : `Kamu endorse ${name}`)
-  } catch { push('Gagal menyimpan endorse', 'error') }
-  busy.value = false
-}
-const openEditor = (section, itemIndex = -1) => {
-  if (!isAdmin.value) return
-  editor.value = { section, itemIndex }
-}
-async function saveSection(patch) {
-  if (!isAdmin.value || !m.value) return
-  saving.value = true
-  try {
-    const updated = await updateMember({ ...m.value, ...patch })
-    m.value = updated
-    editor.value = null
-    push('Perubahan CV disimpan')
-  } catch { push('Gagal menyimpan perubahan ke API', 'error') }
-  saving.value = false
-}
-async function removeItem(field, index, label) {
-  if (!isAdmin.value || !m.value) return
-  if (!confirm(`Hapus "${label}"?`)) return
-  saving.value = true
-  try {
-    const list = (m.value[field] || []).filter((_, i) => i !== index)
-    const updated = await updateMember({ ...m.value, [field]: list })
-    m.value = updated
-    push('Data dihapus')
-  } catch { push('Gagal menghapus data di API', 'error') }
-  saving.value = false
-}
 </script>
+
 <template>
   <StateBox :loading="loading" :error="error" :empty="!m" @retry="load">
     <div v-if="m" class="space-y-4">
@@ -110,23 +59,13 @@ async function removeItem(field, index, label) {
             </div>
           </div>
 
-          <div class="card p-5">
-            <div class="flex items-center justify-between gap-2">
-              <h2 class="font-semibold">Skill &amp; Endorse</h2>
-              <button v-if="isAdmin" class="btn-outline !px-2.5 !py-1 !text-xs" @click="openEditor('skills')">Edit</button>
-            </div>
-            <p class="mt-1 text-xs opacity-70">Endorse = dukungan bahwa skill ini memang dikuasai. Klik lagi untuk membatalkan.</p>
-            <p v-if="!m.skills?.length" class="mt-3 text-xs opacity-60">Belum ada skill.</p>
-            <div v-for="s in m.skills" :key="s.name" class="mt-3 flex items-center justify-between gap-2 text-sm">
-              <span class="min-w-0">
-                <span class="font-medium">{{ s.name }}</span> ({{ s.endorsements }})
-                <span v-if="s.desc" class="block text-xs opacity-70">{{ s.desc }}</span>
-              </span>
-              <button :disabled="busy" :aria-pressed="mine.includes(s.name)" :class="mine.includes(s.name) ? 'btn-primary shrink-0' : 'btn-outline shrink-0'" @click="toggle(s.name)">
-                {{ mine.includes(s.name) ? 'Batalkan' : 'Endorse' }}
-              </button>
-            </div>
-          </div>
+        <div class="card p-5"><h2 class="font-semibold">Skill</h2>
+          <div v-for="s in m.skills" :key="s.name" class="mt-3 text-sm">
+            <span>{{ s.name }}
+              <span v-if="s.desc" class="block text-xs opacity-70">
+              {{ s.desc }}</span>
+            </span>
+          </div></div>
         </aside>
 
         <div class="min-w-0 space-y-4">
