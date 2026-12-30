@@ -2,6 +2,7 @@
 import { computed } from 'vue'
 import { usePortfolio } from '../composables/usePortfolio'
 import { useFilters } from '../composables/useFilters'
+import { useAuth } from '../composables/useAuth'
 import { filterProjects } from '../logic'
 import SectionHeading from '../components/SectionHeading.vue'
 import SearchInput from '../components/SearchInput.vue'
@@ -10,6 +11,7 @@ import ProjectCard from '../components/ProjectCard.vue'
 import StateBox from '../components/StateBox.vue'
 
 const { members, projects, projectMembers, categories, loading, error, errorMessage, load } = usePortfolio()
+const { isAdmin } = useAuth()
 const {
   projectSearch,
   projectCategory,
@@ -140,7 +142,16 @@ const hasActiveFilter = computed(
       @empty-action="resetProjectFilters"
     >
       <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        <ProjectCard v-for="p in shown" :key="p.id" :project="p" />
+        <ProjectCard v-for="p in shown" :key="p.id" :project="p">
+          <template v-if="isAdmin" #corner>
+            <router-link
+              :to="`/proyek/${p.id}`"
+              class="inline-flex items-center rounded-xl border border-[#191420]/15 bg-white/90 px-2.5 py-1 text-xs font-semibold text-[#191420] shadow-sm backdrop-blur-sm transition hover:border-plum-400 hover:text-plum-800 dark:border-white/20 dark:bg-[#191321]/85 dark:text-[#F4EFF8] dark:hover:border-gold-400/50 dark:hover:text-gold-300"
+            >
+              Edit
+            </router-link>
+          </template>
+        </ProjectCard>
       </div>
     </StateBox>
   </div>

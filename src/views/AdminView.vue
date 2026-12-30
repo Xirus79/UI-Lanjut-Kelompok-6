@@ -1,6 +1,6 @@
 <script setup>
-import { ref, computed } from 'vue'
-import { useRouter } from 'vue-router'
+import { ref, computed, watch } from 'vue'
+import { useRouter, useRoute } from 'vue-router'
 import { usePortfolio } from '../composables/usePortfolio'
 import { useAuth } from '../composables/useAuth'
 import { useToast } from '../composables/useToast'
@@ -41,8 +41,16 @@ const { push } = useToast()
 const { logout } = useAuth()
 const { dark, toggle } = useTheme()
 const router = useRouter()
+const route = useRoute()
 
-const activeTab = ref('overview') // overview | members | projects
+const validTabs = ['overview', 'members', 'projects']
+const activeTab = ref(validTabs.includes(route.query.tab) ? route.query.tab : 'overview') // overview | members | projects
+watch(
+  () => route.query.tab,
+  tab => {
+    if (validTabs.includes(tab)) activeTab.value = tab
+  }
+)
 const memberForm = ref(null)
 const projectModal = ref(null) // null | { project }
 const contributorProjectId = ref(null)
@@ -426,13 +434,12 @@ function handleLogout() {
                 >
                   Kontributor ({{ p.contributors.length }})
                 </button>
-                <button
-                  type="button"
+                <router-link
+                  :to="`/proyek/${p.id}`"
                   class="btn-outline !px-3 !py-1.5 !text-xs"
-                  @click="projectModal = { project: p }"
                 >
                   Edit
-                </button>
+                </router-link>
                 <button
                   type="button"
                   class="btn-danger !px-3 !py-1.5 !text-xs"

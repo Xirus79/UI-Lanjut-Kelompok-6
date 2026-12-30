@@ -434,110 +434,455 @@
     },
     {
       "id": 2,
-      "name": "Pricennza",
-      "role": "Frontend Developer",
-      "category": "Frontend",
-      "headline": "Frontend Developer | Vue.js & Tailwind CSS",
-      "location": "Depok, Indonesia",
-      "email": "bima@example.com",
+      "name": "Pricenza Alexandria Prestinne",
+      "role": "Business Process & System Analyst",
+      "category": "System Analyst",
+      "headline": "S1 Sistem Informasi | Analisis Proses Bisnis · Tata Kelola Organisasi · Sistem Informasi",
+      "location": "Jakarta, Indonesia",
+      "email": "pricenzaalexie@gmail.com",
       "color": [
-        "#0A66C2",
-        "#38BDF8"
+        "#7A1E2C",
+        "#E5B427"
       ],
       "openToCollab": true,
-      "about": "Frontend developer yang menyukai antarmuka responsif dan aksesibel. Aktif membangun komponen yang dapat dipakai ulang dengan Vue 3.",
+      "about": "Mahasiswi S1 Sistem Informasi Telkom University yang tertarik pada analisis proses bisnis, tata kelola organisasi, dan sistem informasi untuk meningkatkan kinerja organisasi, efisiensi operasional, dan pengambilan keputusan.",
+      "aboutParagraphs": [
+        "Saya mahasiswi Sistem Informasi yang tertarik pada analisis proses bisnis, tata kelola organisasi, dan sistem informasi. Saya senang memanfaatkan teknologi dan data untuk meningkatkan kinerja organisasi, efisiensi operasional, dan pengambilan keputusan.",
+        "Melalui proyek akademik dan pengalaman kepemimpinan, saya mengasah pemikiran analitis, koordinasi pemangku kepentingan, manajemen proyek, penganggaran, dan kolaborasi lintas fungsi. Saya proaktif, adaptif, teliti, dan terus ingin belajar."
+      ],
+      "quickInfo": [
+        {
+          "label": "Domisili",
+          "value": "Jakarta"
+        },
+        {
+          "label": "Kampus",
+          "value": "Telkom University"
+        },
+        {
+          "label": "Fokus Utama",
+          "value": "Proses Bisnis & Tata Kelola TI"
+        },
+        {
+          "label": "Telepon",
+          "value": "087791164895"
+        }
+      ],
+      "highlights": [
+        {
+          "value": "5",
+          "label": "Pengalaman",
+          "sub": "Organisasi, Olahraga & Profesional"
+        },
+        {
+          "value": "COBIT",
+          "label": "Tata Kelola TI",
+          "sub": "SAP ERP & Analisis Proses"
+        },
+        {
+          "value": "340+",
+          "label": "Tiket Terjual",
+          "sub": "Acara Musik Lokal (2024)"
+        },
+        {
+          "value": "DPM",
+          "label": "Divisi Strategis",
+          "sub": "Telkom University"
+        }
+      ],
       "skills": [
         {
-          "name": "Vue.js",
-          "level": 90
+          "name": "Analisis Proses Bisnis",
+          "desc": "Analisis dan pemetaan proses bisnis serta identifikasi kebutuhan."
         },
         {
-          "name": "Tailwind CSS",
-          "level": 88
+          "name": "Tata Kelola TI (COBIT)",
+          "desc": "Tata kelola organisasi dan evaluasi kebijakan berbasis kerangka COBIT."
         },
         {
-          "name": "JavaScript",
-          "level": 85
+          "name": "SAP ERP",
+          "desc": "Pemahaman penggunaan sistem ERP untuk mendukung proses bisnis."
         },
         {
-          "name": "Vite",
-          "level": 75
+          "name": "Dokumentasi & Pelaporan",
+          "desc": "Dokumentasi proses, penulisan laporan, dan evaluasi kegiatan."
+        },
+        {
+          "name": "Analisis Data & Microsoft Office",
+          "desc": "Pengolahan data menggunakan Excel dan perangkat Microsoft Office."
+        },
+        {
+          "name": "Canva & Figma",
+          "desc": "Penyusunan materi visual, presentasi, dan perancangan antarmuka dasar."
+        }
+      ],
+      "skillGroups": [
+        {
+          "title": "Keahlian Teknis",
+          "desc": "Kompetensi analisis proses bisnis, tata kelola TI, dan perangkat pendukung.",
+          "items": [
+            {
+              "name": "Analisis dan pemetaan proses bisnis"
+            },
+            {
+              "name": "Tata kelola TI (COBIT)"
+            },
+            {
+              "name": "SAP ERP"
+            },
+            {
+              "name": "Identifikasi dan analisis kebutuhan"
+            },
+            {
+              "name": "Dokumentasi proses dan penulisan laporan"
+            },
+            {
+              "name": "Analisis data (Excel), Microsoft Office"
+            },
+            {
+              "name": "Canva dan Figma"
+            }
+          ]
+        },
+        {
+          "title": "Soft Skills",
+          "desc": "Kemampuan analitis, koordinasi, kepemimpinan, dan kolaborasi lintas fungsi.",
+          "items": [
+            {
+              "name": "Berpikir analitis dan kritis"
+            },
+            {
+              "name": "Pemecahan masalah"
+            },
+            {
+              "name": "Koordinasi pemangku kepentingan dan proyek"
+            },
+            {
+              "name": "Kepemimpinan dan kerja tim"
+            },
+            {
+              "name": "Komunikasi dan presentasi"
+            },
+            {
+              "name": "Manajemen waktu dan ketelitian"
+            },
+            {
+              "name": "Adaptif dan terus belajar"
+            }
+          ]
         }
       ],
       "experience": [
         {
-          "title": "Frontend Intern",
-          "org": "Software House Jakarta",
-          "period": "2025 · 4 bulan",
-          "desc": "Membangun dashboard internal dengan Vue 3 dan Pinia."
+          "title": "Anggota Divisi Strategis, DPM",
+          "org": "Telkom University",
+          "period": "Mei 2025 – sekarang",
+          "location": "Jakarta, Indonesia",
+          "type": "Organisasi",
+          "desc": "Berperan dalam perencanaan strategis, analisis kebijakan, dan pengawasan tata kelola lembaga mahasiswa.",
+          "points": [
+            "Menyusun dan mengevaluasi rencana strategis tahunan",
+            "Menganalisis kebijakan dan memberi rekomendasi strategis",
+            "Menyelaraskan koordinasi BEM, UKM, dan lembaga mahasiswa",
+            "Menginisiasi forum lintas departemen untuk aspirasi mahasiswa",
+            "Berkontribusi pada Grand Design dan pengawasan tata kelola"
+          ],
+          "tags": [
+            "Strategi",
+            "Tata Kelola",
+            "Koordinasi"
+          ]
+        },
+        {
+          "title": "Duta Wisata Jakarta Barat",
+          "org": "Kantor Wali Kota Jakarta Barat",
+          "period": "10–13 Juni 2025",
+          "location": "Jakarta Barat, Indonesia",
+          "type": "Profesional",
+          "desc": "Menjadi penghubung resmi dan mempresentasikan budaya serta aset wisata Jakarta kepada delegasi Malaysia.",
+          "points": [
+            "Mempresentasikan sejarah, budaya, dan aset wisata Jakarta kepada delegasi Malaysia",
+            "Menjadi penghubung resmi pemerintah dan tamu asing sesuai protokol",
+            "Memandu kunjungan dan memberi penjelasan sejarah",
+            "Turut mempererat hubungan budaya dan citra wisata Jakarta"
+          ],
+          "tags": [
+            "Public Speaking",
+            "Protokoler",
+            "Pariwisata"
+          ]
+        },
+        {
+          "title": "Panitia Acara & Humas, Basketball League",
+          "org": "Telkom University",
+          "period": "Mei – Agustus 2025",
+          "location": "Jakarta, Indonesia",
+          "type": "Kepanitiaan",
+          "desc": "Mengelola teknis acara, promosi media sosial, serta pelaporan turnamen basket antardepartemen.",
+          "points": [
+            "Mengelola pelaksanaan turnamen basket antardepartemen",
+            "Menyusun rundown dan mengatur teknis acara",
+            "Bekerja sama dengan wasit, keamanan, dan unit kampus",
+            "Meningkatkan partisipasi lewat promosi media sosial",
+            "Menyusun laporan pertanggungjawaban dan evaluasi"
+          ],
+          "tags": [
+            "Event Management",
+            "Humas",
+            "Evaluasi"
+          ]
+        },
+        {
+          "title": "Manajer UKM Basket",
+          "org": "Telkom University",
+          "period": "Okt 2024 – April 2025",
+          "location": "Jakarta, Indonesia",
+          "type": "Organisasi",
+          "desc": "Memimpin operasional latihan, kompetisi, logistik, serta pengelolaan anggaran dan koordinasi eksternal UKM Basket.",
+          "points": [
+            "Mengelola latihan, kompetisi, dan logistik harian",
+            "Memimpin koordinasi sparring, turnamen, dan program latihan",
+            "Mengelola anggaran, laporan keuangan, dan proposal dana",
+            "Berkoordinasi dengan pelatih, sponsor, dan pihak kampus",
+            "Membina anggota aktif agar performa dan disiplin terjaga"
+          ],
+          "tags": [
+            "Kepemimpinan",
+            "Penganggaran",
+            "Manajemen Tim"
+          ]
+        },
+        {
+          "title": "Penjual Tiket Acara Musik Lokal",
+          "org": "Jakarta Selatan",
+          "period": "Agustus 2024",
+          "location": "Jakarta Selatan, Indonesia",
+          "type": "Profesional",
+          "desc": "Menjalankan pemasaran, transaksi, dan rekonsiliasi penjualan tiket acara musik lokal.",
+          "points": [
+            "Menjual 340+ tiket lewat pemasaran langsung dan digital",
+            "Menjalankan promosi melalui media sosial dan jaringan pribadi",
+            "Mengelola transaksi tunai dan digital secara akurat",
+            "Menyusun laporan penjualan dan rekonsiliasi tiket bersama penyelenggara"
+          ],
+          "tags": [
+            "Pemasaran",
+            "Transaksi",
+            "Rekonsiliasi"
+          ]
         }
       ],
       "education": [
         {
-          "title": "S1 Sistem Informasi",
-          "org": "Telkom University Jakarta",
-          "period": "2023 – sekarang",
-          "desc": "Peminatan pengembangan perangkat lunak."
+          "title": "S1 Teknik Industri",
+          "org": "Telkom University",
+          "period": "2023 – sekarang"
+        },
+        {
+          "title": "SMA Negeri 101 Jakarta",
+          "org": "MIPA",
+          "period": "2020 – 2023"
         }
       ],
-      "github": "https://github.com/bimapratama",
-      "linkedin": "https://linkedin.com/in/bimapratama",
-      "photo": "",
+      "github": "https://github.com/alexie2125",
+      "linkedin": "",
+      "photo": "/pricenza/foto.jpg",
       "certifications": [],
-      "phone": "",
-      "quickInfo": []
+      "phone": "087791164895"
     },
     {
       "id": 3,
-      "name": "Fariel",
-      "role": "Backend Developer",
-      "category": "Backend",
-      "headline": "Backend Developer | Node.js, REST API & PostgreSQL",
-      "location": "Bekasi, Indonesia",
-      "email": "citra@example.com",
+      "name": "Fariel Zahdan Raihuzzaki",
+      "role": "Project & Event Coordinator",
+      "category": "Product",
+      "headline": "Telkom University Kampus Jakarta | NIM 102042300199",
+      "location": "Jakarta, Indonesia",
+      "email": "farielraihuzzaki2@gmail.com",
+      "phone": "085213265553",
       "color": [
-        "#0A66C2",
-        "#A78BFA"
+        "#2D4230",
+        "#C84B31"
       ],
-      "openToCollab": false,
-      "about": "Backend developer yang tertarik pada perancangan API yang konsisten dan basis data yang ternormalisasi dengan baik.",
+      "openToCollab": true,
+      "about": "Saya adalah mahasiswa Telkom University Kampus Jakarta dengan minat pada kegiatan alam, olahraga, dan pengembangan kepemudaan. Aktif di MAPALA Arshaka Bimantara dan Karang Taruna Perumahan Griya Puspa Asri, saya terbiasa bekerja dalam tim dan bercita-cita menjadi profesional yang mampu memimpin tim serta mengelola proyek.",
+      "aboutParagraphs": [
+        "Saya adalah mahasiswa Telkom University Kampus Jakarta dengan minat pada kegiatan alam, olahraga, dan pengembangan kepemudaan. Aktif di MAPALA Arshaka Bimantara dan Karang Taruna Perumahan Griya Puspa Asri, saya terbiasa bekerja dalam tim dan bercita-cita menjadi profesional yang mampu memimpin tim serta mengelola proyek."
+      ],
+      "quickInfo": [
+        {
+          "label": "NIM",
+          "value": "102042300199"
+        },
+        {
+          "label": "Kampus",
+          "value": "Telkom University Jakarta"
+        },
+        {
+          "label": "Organisasi",
+          "value": "MAPALA Arshaka Bimantara"
+        },
+        {
+          "label": "Telepon",
+          "value": "085213265553"
+        }
+      ],
+      "highlights": [
+        {
+          "value": "2",
+          "label": "Organisasi Aktif",
+          "sub": "MAPALA & Karang Taruna"
+        },
+        {
+          "value": "8",
+          "label": "Keahlian & Tools",
+          "sub": "Tim, Lapangan & Office"
+        },
+        {
+          "value": "3",
+          "label": "Hobi & Minat",
+          "sub": "Alam, Olahraga & Travelling"
+        }
+      ],
       "skills": [
         {
-          "name": "Node.js",
-          "level": 85
+          "name": "Kerja sama tim",
+          "desc": "Terbiasa berkolaborasi dalam organisasi dan kegiatan lapangan."
         },
         {
-          "name": "PostgreSQL",
-          "level": 80
+          "name": "Komunikasi efektif",
+          "desc": "Koordinasi bersama anggota organisasi dan warga dalam pelaksanaan acara."
         },
         {
-          "name": "REST API",
-          "level": 88
+          "name": "Perencanaan kegiatan",
+          "desc": "Membantu persiapan dan pelaksanaan acara bersama tim."
         },
         {
-          "name": "Docker",
-          "level": 60
+          "name": "Adaptasi di lapangan",
+          "desc": "Berpengalaman mengikuti kegiatan alam bebas dan pendidikan dasar."
+        },
+        {
+          "name": "Microsoft Word",
+          "desc": "Pengolahan dokumen dan administrasi kegiatan."
+        },
+        {
+          "name": "Microsoft Excel",
+          "desc": "Pengolahan data dasar menggunakan spreadsheet."
+        },
+        {
+          "name": "Microsoft PowerPoint",
+          "desc": "Penyusunan materi presentasi."
+        },
+        {
+          "name": "Canva",
+          "desc": "Pembuatan desain dan materi visual dasar."
+        }
+      ],
+      "skillGroups": [
+        {
+          "title": "Keahlian",
+          "desc": "Kompetensi kerja tim, komunikasi, dan lapangan.",
+          "items": [
+            {
+              "name": "Kerja sama tim"
+            },
+            {
+              "name": "Komunikasi efektif"
+            },
+            {
+              "name": "Perencanaan kegiatan"
+            },
+            {
+              "name": "Adaptasi di lapangan"
+            }
+          ]
+        },
+        {
+          "title": "Perangkat Lunak",
+          "desc": "Aplikasi perkantoran dan desain yang digunakan.",
+          "items": [
+            {
+              "name": "Microsoft Word"
+            },
+            {
+              "name": "Microsoft Excel"
+            },
+            {
+              "name": "Microsoft PowerPoint"
+            },
+            {
+              "name": "Canva"
+            }
+          ]
+        },
+        {
+          "title": "Hobi & Minat",
+          "desc": "Aktivitas yang ditekuni di luar perkuliahan.",
+          "items": [
+            {
+              "name": "Berkegiatan alam"
+            },
+            {
+              "name": "Berolahraga"
+            },
+            {
+              "name": "Travelling"
+            }
+          ]
         }
       ],
       "experience": [
         {
-          "title": "Backend Intern",
-          "org": "Fintech Startup",
-          "period": "2025 · 5 bulan",
-          "desc": "Mengembangkan endpoint transaksi dan dokumentasi OpenAPI."
+          "title": "Anggota — MAPALA Arshaka Bimantara",
+          "org": "Telkom University Kampus Jakarta",
+          "period": "",
+          "location": "Jakarta, Indonesia",
+          "type": "Organisasi",
+          "desc": "Mengikuti kegiatan organisasi pecinta alam, termasuk pendidikan dasar dan kegiatan di alam bebas.",
+          "points": [
+            "Melatih kerja sama, disiplin, dan tanggung jawab melalui kegiatan organisasi.",
+            "Mengikuti pendidikan dasar dan kegiatan di alam bebas."
+          ],
+          "tags": [
+            "Organisasi",
+            "Alam Bebas",
+            "Kerja Tim"
+          ]
+        },
+        {
+          "title": "Anggota — Karang Taruna",
+          "org": "Perumahan Griya Puspa Asri",
+          "period": "",
+          "location": "",
+          "type": "Organisasi",
+          "desc": "Terlibat dalam kegiatan warga bersama pemuda perumahan, termasuk Semarak Kemerdekaan.",
+          "points": [
+            "Membantu persiapan dan pelaksanaan acara warga.",
+            "Berpartisipasi dalam kegiatan Semarak Kemerdekaan bersama pemuda perumahan."
+          ],
+          "tags": [
+            "Kepemudaan",
+            "Event",
+            "Kolaborasi"
+          ]
         }
       ],
       "education": [
         {
-          "title": "S1 Sistem Informasi",
-          "org": "Telkom University Jakarta",
-          "period": "2023 – sekarang",
-          "desc": "Mata kuliah basis data dan arsitektur enterprise."
+          "title": "Telkom University Kampus Jakarta",
+          "org": "",
+          "period": "2023 – Sekarang",
+          "desc": "Saat ini saya melanjutkan studi di Telkom University Kampus Jakarta. Selain kuliah, saya aktif di MAPALA Arshaka Bimantara, tempat saya melatih kerja sama, disiplin, dan tanggung jawab."
+        },
+        {
+          "title": "MA Al Kahfi",
+          "org": "",
+          "period": "2020 - 2023",
+          "desc": "Saya menempuh pendidikan menengah di MA Al Kahfi sebelum melanjutkan ke perguruan tinggi."
         }
       ],
-      "github": "https://github.com/citradewi",
-      "linkedin": "https://linkedin.com/in/citradewi",
-      "photo": "",
+      "github": "https://github.com/frielzhzzki-hub",
+      "linkedin": "",
+      "photo": "/fariel/foto.jpg",
       "certifications": []
     },
     {
