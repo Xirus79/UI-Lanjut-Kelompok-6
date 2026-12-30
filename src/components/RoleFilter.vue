@@ -1,6 +1,13 @@
 <script setup>
-defineProps({ modelValue: String })
-defineEmits(['update:modelValue'])
+defineProps({
+  modelValue: { type: String, default: 'All' },
+  roles: {
+    type: Array,
+    default: () => ['All', 'UI/UX', 'Frontend', 'Backend', 'Mobile', 'Data', 'Product', 'System Analyst']
+  }
+})
+const emit = defineEmits(['update:modelValue'])
+
 const icons = {
   All: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
   'UI/UX': 'M4 20l4-1L20 7l-3-3L5 16zM14 7l3 3',
@@ -12,11 +19,36 @@ const icons = {
   'System Analyst': 'M9 3h6v5H9zM3 16h6v5H3zM15 16h6v5h-6zM12 8v4M6 16v-4h12v4'
 }
 </script>
+
 <template>
-  <div class="flex flex-wrap gap-2" role="group" aria-label="Filter role">
-    <button v-for="(d, r) in icons" :key="r" :aria-pressed="modelValue === r" :title="r" @click="$emit('update:modelValue', r)"
-      class="card flex w-20 flex-col items-center gap-1 p-2 text-xs" :class="modelValue === r && '!bg-li text-sun'">
-      <svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path :d="d" /></svg>{{ r }}
+  <div class="flex flex-wrap gap-2" role="group" aria-label="Filter role anggota">
+    <button
+      v-for="r in roles"
+      :key="r"
+      type="button"
+      :aria-pressed="modelValue === r"
+      class="inline-flex items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-semibold transition"
+      :class="
+        modelValue === r
+          ? 'border-plum-700 bg-plum-700 text-white shadow-sm dark:border-gold-400 dark:bg-gold-500 dark:text-[#16111D]'
+          : 'border-[#191420]/10 bg-white text-[#4A4156] hover:border-plum-400/50 hover:text-plum-800 dark:border-white/10 dark:bg-surface-cardDark dark:text-[#C5BBCF] dark:hover:border-gold-400/40 dark:hover:text-gold-300'
+      "
+      @click="emit('update:modelValue', r)"
+    >
+      <svg
+        v-if="icons[r]"
+        viewBox="0 0 24 24"
+        class="h-3.5 w-3.5 shrink-0"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path :d="icons[r]" />
+      </svg>
+      <span>{{ r === 'All' ? 'Semua Role' : r }}</span>
     </button>
   </div>
 </template>

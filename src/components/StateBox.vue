@@ -1,10 +1,31 @@
 <script setup>
-defineProps({ loading: Boolean, error: Boolean, empty: Boolean })
-defineEmits(['retry'])
+import LoadingState from './LoadingState.vue'
+import ErrorState from './ErrorState.vue'
+import EmptyState from './EmptyState.vue'
+
+defineProps({
+  loading: Boolean,
+  error: Boolean,
+  empty: Boolean,
+  loadingVariant: { type: String, default: 'project' },
+  loadingCount: { type: Number, default: 3 },
+  errorMessage: { type: String, default: '' },
+  emptyTitle: { type: String, default: 'Tidak ada data ditemukan' },
+  emptyMessage: { type: String, default: 'Coba ubah kata kunci pencarian atau bersihkan filter yang aktif.' },
+  emptyActionLabel: { type: String, default: '' }
+})
+const emit = defineEmits(['retry', 'emptyAction'])
 </script>
+
 <template>
-  <p v-if="loading" role="status" class="card animate-pulse p-10 text-center">Memuat data…</p>
-  <div v-else-if="error" role="alert" class="card p-10 text-center">Data gagal dimuat. Pastikan API berjalan.<br><button class="btn-primary mt-3" @click="$emit('retry')">Coba lagi</button></div>
-  <p v-else-if="empty" class="card p-10 text-center">Belum ada data yang cocok.</p>
+  <LoadingState v-if="loading" :variant="loadingVariant" :count="loadingCount" />
+  <ErrorState v-else-if="error" :message="errorMessage || undefined" @retry="emit('retry')" />
+  <EmptyState
+    v-else-if="empty"
+    :title="emptyTitle"
+    :message="emptyMessage"
+    :action-label="emptyActionLabel"
+    @action="emit('emptyAction')"
+  />
   <slot v-else />
 </template>
