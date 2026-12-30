@@ -16,38 +16,38 @@
       ],
       "photo": "/reza/foto.png",
       "openToCollab": false,
-      "endorsements": 0,
+      "": 0,
       "about": "Saya senang dan mudah bersosialisasi serta bekerja sama dengan orang yang baru saya kenal. Saya dikenal sebagai pendengar yang baik, sehingga mampu menangkap inti persoalan dan memberikan solusi yang tepat.",
       "skills": [
         {
           "name": "Analisis Sistem",
           "desc": "Mampu memberikan jawaban atas permasalahan. Pemodelan UML: class, activity, dan sequence diagram.",
-          "endorsements": 0
+          "": 0
         },
         {
           "name": "Komunikasi & Jaringan",
           "desc": "Mudah membangun relasi dan menyampaikan gagasan.",
-          "endorsements": 0
+          "": 0
         },
         {
           "name": "Kerja Tim & Mandiri",
           "desc": "Mampu bekerja dalam tim maupun secara independen.",
-          "endorsements": 0
+          "": 0
         },
         {
           "name": "Tahan Tekanan",
           "desc": "Mampu bekerja di bawah tekanan dan multitugas.",
-          "endorsements": 0
+          "": 0
         },
         {
           "name": "Kualitas Kerja",
           "desc": "Mengikuti instruksi dan memberikan hasil berkualitas.",
-          "endorsements": 0
+          "": 0
         },
         {
           "name": "Disiplin & Integritas",
           "desc": "",
-          "endorsements": 0
+          "": 0
         }
       ],
       "experience": [
@@ -121,7 +121,7 @@
       ],
       "photo": "/affan/foto.png",
       "openToCollab": true,
-      "endorsements": 0,
+      "": 0,
       "about": "Mahasiswa semester 7 S1 Sistem Informasi di Telkom University Jakarta yang berfokus pada pengembangan aplikasi web dan sistem informasi menggunakan Laravel dan MySQL.",
       "aboutParagraphs": [
         "Saya merupakan mahasiswa semester 7 Program Studi Sistem Informasi di Telkom University Jakarta yang berfokus pada pengembangan aplikasi web dan sistem informasi. Saya berpengalaman membangun solusi web menggunakan Laravel dan MySQL mulai dari platform e-commerce pemesanan produk hingga sistem informasi internal akademik berbasis SSO.",
@@ -172,49 +172,49 @@
           "name": "Laravel",
           "desc": "PHP, Blade & pengembangan sistem informasi (Fruvit, SIAR, SI-KOKIN, WattCare)",
           "level": 88,
-          "endorsements": 0
+          "": 0
         },
         {
           "name": "MySQL",
           "desc": "Perancangan basis data & query aplikasi web",
           "level": 85,
-          "endorsements": 0
+          "": 0
         },
         {
           "name": "HTML & CSS",
           "desc": "Struktur & tampilan antarmuka web responsif",
           "level": 85,
-          "endorsements": 0
+          "": 0
         },
         {
           "name": "Integrasi SSO & Sistem Web",
           "desc": "Arsip, routing naskah & monitoring kontrak kinerja",
           "level": 85,
-          "endorsements": 0
+          "": 0
         },
         {
           "name": "Git, GitHub & Vercel",
           "desc": "Version control & deployment aplikasi web",
           "level": 82,
-          "endorsements": 0
+          "": 0
         },
         {
           "name": "UI/UX Design (Figma)",
           "desc": "Perancangan antarmuka & alur pengguna web",
           "level": 75,
-          "endorsements": 0
+          "": 0
         },
         {
           "name": "Manajemen Proyek Web",
           "desc": "Inovasi digital, dokumentasi & alur bisnis TI",
           "level": 80,
-          "endorsements": 0
+          "": 0
         },
         {
           "name": "Komunikasi & Kerja Sama Tim",
           "desc": "Kolaborasi tim, disiplin & tanggung jawab",
           "level": 88,
-          "endorsements": 0
+          "": 0
         }
       ],
       "skillGroups": [
@@ -381,10 +381,38 @@
         "#7FC15E"
       ],
       "openToCollab": true,
-      "endorsements": 24,
-      "about": "Mahasiswa Sistem Informasi",
-      "skills": [],
-      "experience": [],
+      "": 24,
+      "about": "Mahasiswa Sistem Informasi yang fokus pada riset pengguna dan perancangan antarmuka. Terbiasa mengubah temuan wawancara menjadi prototipe yang dapat diuji.",
+      "skills": [
+        {
+          "name": "Figma",
+          "level": 90,
+          "": 12
+        },
+        {
+          "name": "User Research",
+          "level": 80,
+          "": 7
+        },
+        {
+          "name": "Prototyping",
+          "level": 85,
+          "": 9
+        },
+        {
+          "name": "Design System",
+          "level": 70,
+          "": 4
+        }
+      ],
+      "experience": [
+        {
+          "title": "UI/UX Intern",
+          "org": "Startup EdTech",
+          "period": "2025 · 6 bulan",
+          "desc": "Merancang alur onboarding dan menguji prototipe dengan 15 pengguna."
+        }
+      ],
       "education": [
         {
           "title": "S1 Sistem Informasi",
@@ -418,28 +446,28 @@
         "#38BDF8"
       ],
       "openToCollab": true,
-      "endorsements": 31,
+      "": 31,
       "about": "Frontend developer yang menyukai antarmuka responsif dan aksesibel. Aktif membangun komponen yang dapat dipakai ulang dengan Vue 3.",
       "skills": [
         {
           "name": "Vue.js",
           "level": 90,
-          "endorsements": 15
+          "": 15
         },
         {
           "name": "Tailwind CSS",
           "level": 88,
-          "endorsements": 10
+          "": 10
         },
         {
           "name": "JavaScript",
           "level": 85,
-          "endorsements": 11
+          "": 11
         },
         {
           "name": "Vite",
           "level": 75,
-          "endorsements": 3
+          "": 3
         }
       ],
       "experience": [
@@ -476,28 +504,28 @@
         "#A78BFA"
       ],
       "openToCollab": false,
-      "endorsements": 19,
+      "": 19,
       "about": "Backend developer yang tertarik pada perancangan API yang konsisten dan basis data yang ternormalisasi dengan baik.",
       "skills": [
         {
           "name": "Node.js",
           "level": 85,
-          "endorsements": 8
+          "": 8
         },
         {
           "name": "PostgreSQL",
           "level": 80,
-          "endorsements": 6
+          "": 6
         },
         {
           "name": "REST API",
           "level": 88,
-          "endorsements": 9
+          "": 9
         },
         {
           "name": "Docker",
           "level": 60,
-          "endorsements": 2
+          "": 2
         }
       ],
       "experience": [
@@ -534,28 +562,28 @@
         "#F59E0B"
       ],
       "openToCollab": true,
-      "endorsements": 22,
+      "": 22,
       "about": "Mobile developer yang membangun aplikasi lintas platform dengan Flutter, dengan perhatian pada performa dan pengalaman offline.",
       "skills": [
         {
           "name": "Flutter",
           "level": 88,
-          "endorsements": 10
+          "": 10
         },
         {
           "name": "Dart",
           "level": 85,
-          "endorsements": 7
+          "": 7
         },
         {
           "name": "Firebase",
           "level": 78,
-          "endorsements": 5
+          "": 5
         },
         {
           "name": "REST Integration",
           "level": 80,
-          "endorsements": 4
+          "": 4
         }
       ],
       "experience": [
@@ -596,26 +624,69 @@
         "Activity diagram",
         "Sequence diagram"
       ],
-      "technologies": [
-        "UML"
+      "openToCollab": true,
+      "": 27,
+      "about": "Data analyst yang mengubah data operasional menjadi wawasan bisnis melalui analisis dan visualisasi yang mudah dipahami pemangku kepentingan.",
+      "skills": [
+        {
+          "name": "SQL",
+          "level": 90,
+          "": 11
+        },
+        {
+          "name": "Python",
+          "level": 82,
+          "": 8
+        },
+        {
+          "name": "Power BI",
+          "level": 85,
+          "": 9
+        },
+        {
+          "name": "Statistika",
+          "level": 75,
+          "": 5
+        }
       ],
-      "coverImage": "/reza/class-diagram.png",
-      "gallery": [
+      "experience": [
         {
-          "src": "/reza/class-diagram.png",
-          "caption": "Class diagram"
-        },
+          "title": "Data Analyst Intern",
+          "org": "Perusahaan Ritel",
+          "period": "2025 · 6 bulan",
+          "desc": "Membuat dashboard penjualan mingguan untuk tim manajemen."
+        }
+      ],
+      "education": [
         {
-          "src": "/reza/activity-kurir.png",
-          "caption": "Activity diagram: kurir"
-        },
+          "title": "S1 Sistem Informasi",
+          "org": "Telkom University Jakarta",
+          "period": "2023 – sekarang",
+          "desc": "Mata kuliah business intelligence."
+        }
+      ],
+      "projects": [
         {
-          "src": "/reza/sequence-pengiriman.png",
-          "caption": "Sequence diagram: pengiriman produk akhir"
-        },
-        {
-          "src": "/reza/sequence-validasi.png",
-          "caption": "Sequence diagram: validasi"
+          "id": "retail-bi",
+          "title": "Dashboard BI Penjualan Ritel",
+          "category": "Data",
+          "desc": "Analisis tren penjualan dan segmentasi pelanggan dengan RFM.",
+          "features": [
+            "Segmentasi RFM",
+            "Forecast sederhana"
+          ],
+          "stack": [
+            "Power BI",
+            "SQL",
+            "Python"
+          ],
+          "color": "#BE185D",
+          "demo": "https://example.com/demo",
+          "github": "https://github.com/username/retail-bi",
+          "background": "Berawal dari kebutuhan nyata: Analisis tren penjualan dan segmentasi pelanggan dengan RFM.",
+          "goal": "Menghasilkan Dashboard BI Penjualan Ritel yang mudah digunakan.",
+          "contribution": "Eka Putri (Data Analyst): perancangan dan implementasi.",
+          "image": ""
         },
         {
           "src": "/reza/sequence-menu-validasi.png",
@@ -790,25 +861,69 @@
         "Manajemen perangkat elektronik, riwayat & filter rentang tanggal",
         "Rekomendasi & tips hemat energi"
       ],
-      "technologies": [
-        "Laravel 11",
-        "MySQL",
-        "Blade",
-        "Chart.js"
+      "openToCollab": true,
+      "": 29,
+      "about": "Menjembatani kebutuhan bisnis dan tim teknis melalui analisis kebutuhan, penyusunan backlog, dan pengelolaan sprint.",
+      "skills": [
+        {
+          "name": "Product Discovery",
+          "level": 85,
+          "": 9
+        },
+        {
+          "name": "Agile/Scrum",
+          "level": 88,
+          "": 10
+        },
+        {
+          "name": "Business Analysis",
+          "level": 82,
+          "": 7
+        },
+        {
+          "name": "Jira",
+          "level": 78,
+          "": 3
+        }
       ],
-      "coverImage": "/affan/wattcare-dashboard.jpg",
-      "gallery": [
+      "experience": [
         {
-          "src": "/affan/wattcare-dashboard.jpg",
-          "caption": "Dashboard — Monitoring total penggunaan kWh, estimasi biaya, emisi CO₂, alert harian & grafik 7 hari"
-        },
+          "title": "Product Intern",
+          "org": "Startup Logistik",
+          "period": "2025 · 5 bulan",
+          "desc": "Menyusun PRD dan memprioritaskan backlog dengan metode RICE."
+        }
+      ],
+      "education": [
         {
-          "src": "/affan/wattcare-input.jpg",
-          "caption": "Input Data — Pencatatan perangkat elektronik, daya (Watt), lama pemakaian & jumlah unit"
-        },
+          "title": "S1 Sistem Informasi",
+          "org": "Telkom University Jakarta",
+          "period": "2023 – sekarang",
+          "desc": "Mata kuliah analisis bisnis dan tata kelola TI."
+        }
+      ],
+      "projects": [
         {
-          "src": "/affan/wattcare-riwayat.jpg",
-          "caption": "Riwayat — Filter data berdasarkan rentang tanggal dan kategori alat beserta grafik riwayat"
+          "id": "logistic-prd",
+          "title": "PRD Aplikasi Pelacakan Pengiriman",
+          "category": "Product",
+          "desc": "Dokumen kebutuhan produk lengkap dengan user story dan prioritas.",
+          "features": [
+            "User story",
+            "Roadmap",
+            "RICE scoring"
+          ],
+          "stack": [
+            "Jira",
+            "Notion"
+          ],
+          "color": "#047857",
+          "demo": "https://example.com/demo",
+          "github": "https://github.com/username/logistic-prd",
+          "background": "Berawal dari kebutuhan nyata: Dokumen kebutuhan produk lengkap dengan user story dan prioritas.",
+          "goal": "Menghasilkan PRD Aplikasi Pelacakan Pengiriman yang mudah digunakan.",
+          "contribution": "Farhan Ali (Product Manager): perancangan dan implementasi.",
+          "image": ""
         },
         {
           "src": "/affan/wattcare-rekomendasi.jpg",

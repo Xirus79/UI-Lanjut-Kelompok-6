@@ -1,54 +1,15 @@
 <script setup>
 import { ref, computed } from 'vue'
-import {
-  getMember,
-  getProjects,
-  getProjectMembers,
-  getMembers,
-  endorseSkill,
-  patchMember
-} from '../services/api'
-import { useAuth } from '../composables/useAuth'
-import { useToast } from '../composables/useToast'
-import { applyEndorse, getInitials, enrichProjects, getProjectsForMember } from '../logic'
+import { getMember } from '../services/api'
+import { allProjects } from '../logic'
 import StateBox from '../components/StateBox.vue'
 import ProjectCard from '../components/ProjectCard.vue'
 import CategoryBadge from '../components/CategoryBadge.vue'
 import TechnologyBadge from '../components/TechnologyBadge.vue'
 import ContactModal from '../components/ContactModal.vue'
-import CvSectionModal from '../components/CvSectionModal.vue'
-
 const props = defineProps({ id: String })
-const { isAdmin, logout } = useAuth()
-const { push } = useToast()
-
-const member = ref(null)
-const allMembers = ref([])
-const allProjects = ref([])
-const allRelations = ref([])
-const loading = ref(true)
-const error = ref(false)
-const errorMessage = ref('')
-const contactOpen = ref(false)
-const busy = ref(false)
-const editor = ref(null)
-const saving = ref(false)
-
-const key = `endorse-${props.id}`
-const mine = ref(JSON.parse(localStorage.getItem(key) || '[]'))
-
-const memberProjects = computed(() => {
-  if (!member.value) return []
-  const related = getProjectsForMember(member.value.id, allProjects.value, allRelations.value)
-  return enrichProjects(related, allRelations.value, allMembers.value)
-})
-
-const aboutList = computed(() => {
-  if (!member.value) return []
-  if (member.value.aboutParagraphs?.length) return member.value.aboutParagraphs
-  return member.value.about ? [member.value.about] : []
-})
-
+const m = ref(null), loading = ref(true), error = ref(false), contact = ref(false)
+const projects = computed(() => m.value ? allProjects([m.value]) : [])
 async function load() {
   loading.value = true
   error.value = false
@@ -74,60 +35,6 @@ async function load() {
   }
 }
 load()
-
-async function toggleEndorse(name) {
-  if (!member.value) return
-  const on = mine.value.includes(name)
-  busy.value = true
-  try {
-    const delta = on ? -1 : 1
-    await endorseSkill(member.value.id, name, delta)
-    member.value.skills = applyEndorse(member.value.skills, name, delta)
-    mine.value = on ? mine.value.filter(n => n !== name) : [...mine.value, name]
-    localStorage.setItem(key, JSON.stringify(mine.value))
-    push(on ? `Endorse ${name} dibatalkan` : `Kamu mendukung skill ${name}`)
-  } catch {
-    push('Gagal menyimpan endorse ke API', 'error')
-  } finally {
-    busy.value = false
-  }
-}
-
-const openEditor = (section, itemIndex = -1) => {
-  if (!isAdmin.value) return
-  editor.value = { section, itemIndex }
-}
-
-async function saveSection(patch) {
-  if (!isAdmin.value || !member.value) return
-  saving.value = true
-  try {
-    const updated = await patchMember(member.value.id, patch)
-    member.value = updated
-    editor.value = null
-    push('Perubahan profil disimpan')
-  } catch {
-    push('Gagal menyimpan perubahan ke API', 'error')
-  } finally {
-    saving.value = false
-  }
-}
-
-async function removeItem(field, index, label) {
-  if (!isAdmin.value || !member.value) return
-  if (!confirm(`Hapus "${label}"?`)) return
-  saving.value = true
-  try {
-    const list = (member.value[field] || []).filter((_, i) => i !== index)
-    const updated = await patchMember(member.value.id, { [field]: list })
-    member.value = updated
-    push('Data dihapus')
-  } catch {
-    push('Gagal menghapus data di API', 'error')
-  } finally {
-    saving.value = false
-  }
-}
 </script>
 
 <template>
@@ -270,57 +177,13 @@ async function removeItem(field, index, label) {
             </div>
           </div>
 
-          <!-- Skills & Endorse -->
-          <div class="card p-5">
-            <div class="flex items-center justify-between gap-2">
-              <h2 class="font-display text-base font-bold">Skill &amp; Endorse</h2>
-              <button
-                v-if="isAdmin"
-                type="button"
-                class="btn-outline !px-2.5 !py-1 !text-xs"
-                @click="openEditor('skills')"
-              >
-                Edit
-              </button>
-            </div>
-            <p class="mt-1 text-xs muted">Klik Endorse untuk memberi dukungan pada keahlian anggota ini.</p>
-
-            <p v-if="!member.skills?.length" class="mt-4 text-xs muted">Belum ada skill tercatat.</p>
-            <div v-else class="mt-4 space-y-3">
-              <div
-                v-for="s in member.skills"
-                :key="s.name"
-                class="rounded-xl border divider p-3"
-              >
-                <div class="flex items-start justify-between gap-2">
-                  <div class="min-w-0">
-                    <p class="text-sm font-semibold leading-snug">{{ s.name }}</p>
-                    <p v-if="s.desc" class="mt-0.5 text-[11px] leading-relaxed muted">{{ s.desc }}</p>
-                  </div>
-                  <button
-                    type="button"
-                    :disabled="busy"
-                    :aria-pressed="mine.includes(s.name)"
-                    class="shrink-0 rounded-lg px-2.5 py-1 text-[11px] font-semibold transition"
-                    :class="
-                      mine.includes(s.name)
-                        ? 'bg-plum-700 text-white dark:bg-gold-500 dark:text-[#16111D]'
-                        : 'border divider muted hover:border-plum-400/50 hover:text-plum-800 dark:hover:border-gold-400/40 dark:hover:text-gold-300'
-                    "
-                    @click="toggleEndorse(s.name)"
-                  >
-                    {{ mine.includes(s.name) ? '✓ ' : '+ ' }}{{ s.endorsements || 0 }}
-                  </button>
-                </div>
-                <div v-if="s.level" class="mt-2 h-1.5 overflow-hidden rounded-full bg-black/[0.06] dark:bg-white/[0.08]">
-                  <div
-                    class="h-full rounded-full bg-plum-600 dark:bg-gold-400"
-                    :style="{ width: `${Math.min(100, Math.max(0, Number(s.level) || 0))}%` }"
-                  />
-                </div>
-              </div>
-            </div>
-          </div>
+        <div class="card p-5"><h2 class="font-semibold">Skill</h2>
+          <div v-for="s in m.skills" :key="s.name" class="mt-3 text-sm">
+            <span>{{ s.name }}
+              <span v-if="s.desc" class="block text-xs opacity-70">
+              {{ s.desc }}</span>
+            </span>
+          </div></div>
         </aside>
 
         <!-- Main Content -->
