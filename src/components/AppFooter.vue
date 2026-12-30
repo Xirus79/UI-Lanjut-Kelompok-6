@@ -14,13 +14,16 @@ const links = [
       <div class="grid gap-10 md:grid-cols-[1.5fr_1fr_1fr]">
         <div>
           <router-link to="/" class="inline-flex items-center gap-2.5">
-            <span class="grid h-8 w-8 place-items-center rounded-lg bg-plum-700 text-xs font-extrabold text-gold-400">
-              PL
-            </span>
-            <span class="font-display text-xl font-bold tracking-tight text-plum-800 dark:text-white">
-              Porto<span class="text-gold-600 dark:text-gold-400">Link</span>
-            </span>
+              <img
+                src="/logo-portolink.png"
+                alt="Logo PortoLink"
+                class="h-8 w-8 rounded-lg object-contain"
+              />
+              <span class="font-display text-xl font-bold tracking-tight text-plum-800 dark:text-white">
+                Porto<span class="text-gold-600 dark:text-gold-400">Link</span>
+              </span>
           </router-link>
+
           <p class="mt-3 max-w-sm text-sm leading-relaxed muted">
             Platform portofolio kolektif dan individual mahasiswa Sistem Informasi — Telkom University Jakarta.
             Menghubungkan profil anggota, keahlian, proyek individu, serta kolaborasi lintas tim.

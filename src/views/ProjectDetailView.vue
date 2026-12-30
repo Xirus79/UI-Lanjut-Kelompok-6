@@ -294,7 +294,7 @@ async function removeContributor(c) {
           </div>
         </div>
 
-        <!-- 6. Project Contributors (Internal vs External separated clearly) -->
+        <!-- 6. Project Contributors -->
         <section class="card space-y-6 p-6 sm:p-8">
           <div class="flex flex-wrap items-end justify-between gap-3 border-b divider pb-5">
             <div>
@@ -303,9 +303,6 @@ async function removeContributor(c) {
                 Project Contributors
               </p>
               <h2 class="font-display text-2xl font-bold">Siapa yang terlibat?</h2>
-              <p class="mt-1 text-sm muted">
-                Kontributor dipisahkan secara jelas antara anggota resmi PortoLink dan kolaborator eksternal.
-              </p>
             </div>
             <button
               v-if="isAdmin"
@@ -317,47 +314,23 @@ async function removeContributor(c) {
             </button>
           </div>
 
-          <!-- A. Internal Contributors -->
-          <div>
-            <div class="mb-3 flex items-center gap-2">
-              <h3 class="font-display text-lg font-bold">A. Internal Contributors</h3>
-              <CategoryBadge :label="`${contributorGroup.internal.length} Anggota`" accent="plum" />
-            </div>
-            <div v-if="contributorGroup.internal.length" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              <ContributorCard
-                v-for="c in contributorGroup.internal"
-                :key="c.id"
-                :contributor="c"
-              />
-            </div>
-            <p v-else class="rounded-xl border border-dashed divider p-5 text-sm muted">
-              Belum ada anggota internal PortoLink yang ditautkan ke proyek ini.
-            </p>
+          <div v-if="contributorGroup.all.length" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <ContributorCard
+              v-for="c in contributorGroup.all"
+              :key="c.id"
+              :contributor="c"
+            />
           </div>
+          <p v-else class="rounded-xl border border-dashed divider p-5 text-sm muted">
+            Belum ada kontributor yang ditautkan ke proyek ini.
+          </p>
 
-          <!-- B. External Collaborators -->
-          <div>
-            <div class="mb-3 flex items-center gap-2">
-              <h3 class="font-display text-lg font-bold">B. External Collaborators</h3>
-              <CategoryBadge :label="`${contributorGroup.external.length} Eksternal`" accent="muted" />
-            </div>
-            <div v-if="contributorGroup.external.length" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              <ContributorCard
-                v-for="c in contributorGroup.external"
-                :key="c.id"
-                :contributor="c"
-              />
-            </div>
-            <p v-else class="rounded-xl border border-dashed divider p-5 text-sm muted">
-              <template v-if="resolvedType === 'collaborative'">
-                Proyek ini ditandai sebagai proyek kolaboratif, namun kolaborator eksternal atau anggota tambahan belum tercatat.
-                <span v-if="!isAdmin"> Admin dapat menambahkannya melalui Panel Admin.</span>
-              </template>
-              <template v-else>
-                Tidak ada kolaborator eksternal tercatat pada proyek ini.
-              </template>
-            </p>
-          </div>
+          <p
+            v-if="resolvedType === 'collaborative' || contributorGroup.external.length"
+            class="rounded-xl border border-gold-500/30 bg-gold-500/10 px-4 py-3 text-sm text-gold-600 dark:text-gold-300"
+          >
+            <strong class="font-semibold">Catatan:</strong> Proyek ini juga melibatkan pihak eksternal di luar tim UI Lanjut (Kelompok 6).
+          </p>
         </section>
       </article>
     </StateBox>

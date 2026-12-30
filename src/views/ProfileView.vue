@@ -156,67 +156,74 @@ async function removeItem(field, index, label) {
       </div>
 
       <!-- Profile Header Card -->
-      <section class="card relative overflow-hidden p-6 sm:p-8">
+      <section class="card overflow-hidden">
+        <!-- Banner atas -->
         <div
-          class="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-r from-plum-800/80 via-plum-700/60 to-gold-500/15 dark:from-plum-800/90 dark:via-plum-700/40 dark:to-gold-400/10"
+          class="h-24 bg-gradient-to-r from-plum-800/80 via-plum-700/60 to-gold-500/15 sm:h-28 dark:from-plum-800/90 dark:via-plum-700/40 dark:to-gold-400/10"
           aria-hidden="true"
         />
-        <div class="relative flex flex-col gap-5 sm:flex-row sm:items-end">
-          <img
-            v-if="member.photo"
-            :src="member.photo"
-            :alt="`Foto ${member.name}`"
-            class="h-24 w-24 shrink-0 rounded-3xl border-4 border-white object-cover object-top shadow-md sm:h-28 sm:w-28 dark:border-surface-cardDark"
-          />
-          <span
-            v-else
-            class="grid h-24 w-24 shrink-0 place-items-center rounded-3xl border-4 border-white bg-gradient-to-br from-plum-700 to-plum-900 font-display text-3xl font-bold text-gold-300 shadow-md sm:h-28 sm:w-28 dark:border-surface-cardDark"
-          >
-            {{ getInitials(member.name) }}
-          </span>
 
-          <div class="min-w-0 flex-1 sm:pb-1">
+        <!-- Isi profil di bawah banner -->
+        <div class="px-6 pb-6 sm:px-8 sm:pb-8">
+          <!-- Baris Foto + Tombol Aksi -->
+          <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <img
+              v-if="member.photo"
+              :src="member.photo"
+              :alt="`Foto ${member.name}`"
+              class="-mt-12 h-24 w-24 shrink-0 rounded-3xl border-4 border-white object-cover object-top shadow-md sm:-mt-14 sm:h-28 sm:w-28 dark:border-surface-cardDark"
+            />
+            <span
+              v-else
+              class="-mt-12 grid h-24 w-24 shrink-0 place-items-center rounded-3xl border-4 border-white bg-gradient-to-br from-plum-700 to-plum-900 font-display text-3xl font-bold text-gold-300 shadow-md sm:-mt-14 sm:h-28 sm:w-28 dark:border-surface-cardDark"
+            >
+              {{ getInitials(member.name) }}
+            </span>
+
+            <div class="flex flex-wrap gap-2">
+              <button type="button" class="btn-primary" @click="contactOpen = true">Hubungi</button>
+              <a
+                v-if="member.github"
+                :href="member.github"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-outline"
+              >
+                GitHub ↗
+              </a>
+              <a
+                v-if="member.linkedin"
+                :href="member.linkedin"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-outline"
+              >
+                LinkedIn ↗
+              </a>
+              <button
+                v-if="isAdmin"
+                type="button"
+                class="btn-ghost border divider !text-xs"
+                @click="openEditor('profile')"
+              >
+                Edit Profil
+              </button>
+            </div>
+          </div>
+
+          <!-- Identitas (sepenuhnya di area bersih, tidak menabrak banner) -->
+          <div class="mt-4 min-w-0">
             <div class="flex flex-wrap items-center gap-2">
               <CategoryBadge :label="member.category || member.role" accent="gold" />
               <span v-if="member.location" class="text-xs muted">· {{ member.location }}</span>
             </div>
-            <h1 class="mt-2 font-display text-2xl font-bold leading-tight sm:text-4xl">
+            <h1 class="mt-2 font-display text-2xl font-bold leading-tight sm:text-3xl">
               {{ member.name }}
             </h1>
             <p class="mt-1 text-sm font-medium text-plum-700 sm:text-base dark:text-gold-300">
               {{ member.role }}
             </p>
             <p v-if="member.headline" class="mt-1 text-xs muted sm:text-sm">{{ member.headline }}</p>
-          </div>
-
-          <div class="flex shrink-0 flex-wrap gap-2">
-            <button type="button" class="btn-primary" @click="contactOpen = true">Hubungi</button>
-            <a
-              v-if="member.github"
-              :href="member.github"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn-outline"
-            >
-              GitHub ↗
-            </a>
-            <a
-              v-if="member.linkedin"
-              :href="member.linkedin"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn-outline"
-            >
-              LinkedIn ↗
-            </a>
-            <button
-              v-if="isAdmin"
-              type="button"
-              class="btn-ghost border divider !text-xs"
-              @click="openEditor('profile')"
-            >
-              Edit Profil
-            </button>
           </div>
         </div>
       </section>

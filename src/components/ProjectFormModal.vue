@@ -30,7 +30,7 @@ const clone = v => JSON.parse(JSON.stringify(v))
 const form = reactive({
   id: props.project?.id || '',
   title: props.project?.title || '',
-  category: props.project?.category || 'Web App',
+  category: props.project?.category || '',
   meta: props.project?.meta || '',
   projectType: props.project?.projectType || 'individual',
   status: props.project?.status || '',
@@ -87,7 +87,12 @@ function submit() {
 
         <label class="block">
           Kategori *
-          <input v-model="form.category" list="project-categories" required class="input mt-1" />
+          <input
+            v-model="form.category"
+            list="project-categories"
+            placeholder="Pilih atau ketik kategori..."
+            required
+            class="input mt-1"/>
           <datalist id="project-categories">
             <option v-for="c in categories" :key="c" :value="c" />
           </datalist>

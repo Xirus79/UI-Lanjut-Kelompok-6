@@ -4,6 +4,8 @@ import { useRouter } from 'vue-router'
 import { usePortfolio } from '../composables/usePortfolio'
 import { useAuth } from '../composables/useAuth'
 import { useToast } from '../composables/useToast'
+import { useTheme } from '../composables/useTheme'
+
 import {
   createMember,
   updateMember,
@@ -36,6 +38,7 @@ const {
 
 const { push } = useToast()
 const { logout } = useAuth()
+const { dark, toggle } = useTheme()
 const router = useRouter()
 
 const activeTab = ref('overview') // overview | members | projects
@@ -197,15 +200,18 @@ function handleLogout() {
     <aside class="card flex h-fit flex-col gap-5 p-5 lg:sticky lg:top-6">
       <div>
         <router-link to="/" class="inline-flex items-center gap-2">
-          <span class="grid h-8 w-8 place-items-center rounded-lg bg-plum-700 text-xs font-extrabold text-gold-400">
-            PL
-          </span>
+          <img
+            src="/logo-portolink.png"
+            alt="Logo PortoLink"
+            class="h-8 w-8 rounded-lg object-contain"
+          />
           <span class="font-display text-lg font-bold">
             Porto<span class="text-gold-600 dark:text-gold-400">Link</span>
           </span>
         </router-link>
-        <p class="mt-1 text-xs muted">Panel Admin Lokal (JSON Server)</p>
+        <p class="mt-1 text-xs muted">Panel Admin</p>
       </div>
+
 
       <nav class="flex flex-wrap gap-1.5 lg:flex-col" aria-label="Menu admin">
         <button
@@ -229,6 +235,21 @@ function handleLogout() {
       </nav>
 
       <div class="flex flex-wrap gap-2 border-t divider pt-4 lg:flex-col">
+        <button
+          type="button"
+          class="btn-outline flex w-full items-center justify-center gap-2 !py-2 !text-xs"
+          :aria-label="dark ? 'Aktifkan mode terang' : 'Aktifkan mode gelap'"
+          @click="toggle"
+        >
+          <svg v-if="dark" class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l1.41 1.41M19.07 4.93l1.41 1.41" />
+          </svg>
+          <svg v-else class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+          {{ dark ? 'Mode Terang' : 'Mode Gelap' }}
+        </button>
         <router-link to="/" class="btn-outline w-full !py-2 !text-xs">Lihat Situs ↗</router-link>
         <button type="button" class="btn-ghost w-full !py-2 !text-xs text-red-500" @click="handleLogout">
           Keluar Admin

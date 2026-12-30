@@ -382,37 +382,9 @@
       ],
       "openToCollab": true,
       "endorsements": 24,
-      "about": "Mahasiswa Sistem Informasi yang fokus pada riset pengguna dan perancangan antarmuka. Terbiasa mengubah temuan wawancara menjadi prototipe yang dapat diuji.",
-      "skills": [
-        {
-          "name": "Figma",
-          "level": 90,
-          "endorsements": 12
-        },
-        {
-          "name": "User Research",
-          "level": 80,
-          "endorsements": 7
-        },
-        {
-          "name": "Prototyping",
-          "level": 85,
-          "endorsements": 9
-        },
-        {
-          "name": "Design System",
-          "level": 70,
-          "endorsements": 4
-        }
-      ],
-      "experience": [
-        {
-          "title": "UI/UX Intern",
-          "org": "Startup EdTech",
-          "period": "2025 · 6 bulan",
-          "desc": "Merancang alur onboarding dan menguji prototipe dengan 15 pengguna."
-        }
-      ],
+      "about": "Mahasiswa Sistem Informasi",
+      "skills": [],
+      "experience": [],
       "education": [
         {
           "title": "S1 Sistem Informasi",
@@ -421,10 +393,17 @@
           "desc": "Fokus pada interaksi manusia dan komputer."
         }
       ],
-      "github": "https://github.com/auliarahma",
-      "linkedin": "https://linkedin.com/in/auliarahma",
-      "photo": "",
-      "certifications": []
+      "github": "https://github.com/Xirus79",
+      "linkedin": "https://www.linkedin.com/in/furqon-arif-fadillah-0903b5230/",
+      "photo": "/furqon/foto.jpg",
+      "certifications": [
+        {
+          "title": "System Analyst",
+          "org": "BNSP"
+        }
+      ],
+      "phone": "085117127905",
+      "quickInfo": []
     },
     {
       "id": 2,
@@ -597,122 +576,6 @@
       ],
       "github": "https://github.com/dimasnugroho",
       "linkedin": "https://linkedin.com/in/dimasnugroho",
-      "photo": "",
-      "certifications": []
-    },
-    {
-      "id": 5,
-      "name": "Eka Putri",
-      "role": "Data Analyst",
-      "category": "Data",
-      "headline": "Data Analyst | SQL, Python & Power BI",
-      "location": "Tangerang, Indonesia",
-      "email": "eka@example.com",
-      "color": [
-        "#0A66C2",
-        "#F472B6"
-      ],
-      "openToCollab": true,
-      "endorsements": 27,
-      "about": "Data analyst yang mengubah data operasional menjadi wawasan bisnis melalui analisis dan visualisasi yang mudah dipahami pemangku kepentingan.",
-      "skills": [
-        {
-          "name": "SQL",
-          "level": 90,
-          "endorsements": 11
-        },
-        {
-          "name": "Python",
-          "level": 82,
-          "endorsements": 8
-        },
-        {
-          "name": "Power BI",
-          "level": 85,
-          "endorsements": 9
-        },
-        {
-          "name": "Statistika",
-          "level": 75,
-          "endorsements": 5
-        }
-      ],
-      "experience": [
-        {
-          "title": "Data Analyst Intern",
-          "org": "Perusahaan Ritel",
-          "period": "2025 · 6 bulan",
-          "desc": "Membuat dashboard penjualan mingguan untuk tim manajemen."
-        }
-      ],
-      "education": [
-        {
-          "title": "S1 Sistem Informasi",
-          "org": "Telkom University Jakarta",
-          "period": "2023 – sekarang",
-          "desc": "Mata kuliah business intelligence."
-        }
-      ],
-      "github": "https://github.com/ekaputri",
-      "linkedin": "https://linkedin.com/in/ekaputri",
-      "photo": "",
-      "certifications": []
-    },
-    {
-      "id": 6,
-      "name": "Farhan Ali",
-      "role": "Product Manager",
-      "category": "Product",
-      "headline": "Product Manager | Business Analysis & Agile",
-      "location": "Jakarta, Indonesia",
-      "email": "farhan@example.com",
-      "color": [
-        "#0A66C2",
-        "#34D399"
-      ],
-      "openToCollab": true,
-      "endorsements": 29,
-      "about": "Menjembatani kebutuhan bisnis dan tim teknis melalui analisis kebutuhan, penyusunan backlog, dan pengelolaan sprint.",
-      "skills": [
-        {
-          "name": "Product Discovery",
-          "level": 85,
-          "endorsements": 9
-        },
-        {
-          "name": "Agile/Scrum",
-          "level": 88,
-          "endorsements": 10
-        },
-        {
-          "name": "Business Analysis",
-          "level": 82,
-          "endorsements": 7
-        },
-        {
-          "name": "Jira",
-          "level": 78,
-          "endorsements": 3
-        }
-      ],
-      "experience": [
-        {
-          "title": "Product Intern",
-          "org": "Startup Logistik",
-          "period": "2025 · 5 bulan",
-          "desc": "Menyusun PRD dan memprioritaskan backlog dengan metode RICE."
-        }
-      ],
-      "education": [
-        {
-          "title": "S1 Sistem Informasi",
-          "org": "Telkom University Jakarta",
-          "period": "2023 – sekarang",
-          "desc": "Mata kuliah analisis bisnis dan tata kelola TI."
-        }
-      ],
-      "github": "https://github.com/farhanali",
-      "linkedin": "https://linkedin.com/in/farhanali",
       "photo": "",
       "certifications": []
     }
@@ -959,324 +822,69 @@
       "createdAt": "2026"
     },
     {
-      "id": "kopi-app-ui",
-      "title": "Redesign Aplikasi Kopi Lokal",
-      "description": "Perancangan ulang aplikasi pemesanan kopi berdasarkan hasil usability testing.",
-      "category": "UI/UX Design",
+      "id": "company-profile-pt-anugerah-prima-printing-7642",
+      "title": "Company Profile PT Anugerah Prima Printing",
+      "category": "Web App",
       "meta": "",
-      "projectType": "individual",
-      "status": "",
-      "background": "Berawal dari kebutuhan nyata: Perancangan ulang aplikasi pemesanan kopi berdasarkan hasil usability testing.",
-      "goal": "Menghasilkan Redesign Aplikasi Kopi Lokal yang mudah digunakan.",
-      "features": [
-        "Riset 12 pengguna",
-        "Prototipe interaktif",
-        "Design system"
-      ],
-      "technologies": [
-        "Figma",
-        "Maze"
-      ],
-      "coverImage": "",
-      "gallery": [],
-      "demoUrl": "https://example.com/demo",
-      "repositoryUrl": "https://github.com/username/kopi-app-ui",
+      "projectType": "collaborative",
+      "status": "Selesai",
+      "createdAt": "2026",
+      "description": "Membangun PWA Company Profile untuk PT Anugerah Prima Printing",
+      "background": "",
+      "goal": "",
+      "features": [],
+      "technologies": [],
+      "coverImage": "/furqon/anugerahapp.png",
+      "demoUrl": "https://xirus79.github.io/anugerahpp/",
+      "repositoryUrl": "https://github.com/Xirus79/anugerahpp",
       "documentationUrl": "",
-      "color": "#C2410C",
-      "createdAt": ""
+      "color": "#2f54e4",
+      "gallery": []
     },
     {
-      "id": "campus-portal-ux",
-      "title": "UX Audit Portal Kampus",
-      "description": "Evaluasi heuristik dan rekomendasi perbaikan portal akademik.",
-      "category": "UI/UX Design",
+      "id": "linktree-fanbase-3462",
+      "title": "Linktree Fanbase",
+      "category": "Web App",
       "meta": "",
       "projectType": "individual",
-      "status": "",
-      "background": "Berawal dari kebutuhan nyata: Evaluasi heuristik dan rekomendasi perbaikan portal akademik.",
-      "goal": "Menghasilkan UX Audit Portal Kampus yang mudah digunakan.",
-      "features": [
-        "Heuristic evaluation",
-        "Journey map"
-      ],
+      "status": "Selesai",
+      "createdAt": "2026",
+      "description": "Membangun web linktree untuk fanbase dari sebuah fandom",
+      "background": "",
+      "goal": "",
+      "features": [],
       "technologies": [
-        "Figma",
-        "Miro"
+        "HTML"
       ],
-      "coverImage": "",
-      "gallery": [],
-      "demoUrl": "https://example.com/demo",
-      "repositoryUrl": "https://github.com/username/campus-portal-ux",
+      "coverImage": "/furqon/anomalus.png",
+      "demoUrl": "https://github.com/Xirus79/Xirus79.github.io",
+      "repositoryUrl": "https://github.com/Xirus79/Xirus79.github.io",
       "documentationUrl": "",
-      "color": "#7C3AED",
-      "createdAt": ""
+      "color": "#042f86",
+      "gallery": []
     },
     {
-      "id": "ukm-dashboard",
-      "title": "Dashboard Inventori UMKM",
-      "description": "Dashboard stok dan penjualan untuk UMKM dengan grafik real-time.",
-      "category": "Frontend",
+      "id": "learn-evrything-5070",
+      "title": "Learn Evrything",
+      "category": "Web App",
       "meta": "",
-      "projectType": "individual",
-      "status": "",
-      "background": "Berawal dari kebutuhan nyata: Dashboard stok dan penjualan untuk UMKM dengan grafik real-time.",
-      "goal": "Menghasilkan Dashboard Inventori UMKM yang mudah digunakan.",
-      "features": [
-        "Grafik penjualan",
-        "Mode gelap",
-        "Ekspor CSV"
-      ],
+      "projectType": "collaborative",
+      "status": "Selesai",
+      "createdAt": "2026",
+      "description": "Membangun web Learn Evrything sebagai Tugase besar mata kuliah Proyek Perangkat Lunak",
+      "background": "",
+      "goal": "",
+      "features": [],
       "technologies": [
-        "Vue 3",
-        "Tailwind",
-        "Chart.js"
+        "Blade",
+        "PHP"
       ],
-      "coverImage": "",
-      "gallery": [],
-      "demoUrl": "https://example.com/demo",
-      "repositoryUrl": "https://github.com/username/ukm-dashboard",
+      "coverImage": "/furqon/learn.png",
+      "demoUrl": "",
+      "repositoryUrl": "https://github.com/Proyek-Perangkat-Lunak-G/Learn-Everything",
       "documentationUrl": "",
-      "color": "#0369A1",
-      "createdAt": ""
-    },
-    {
-      "id": "event-landing",
-      "title": "Landing Page Event Kampus",
-      "description": "Situs pendaftaran event dengan formulir validasi dan animasi ringan.",
-      "category": "Frontend",
-      "meta": "",
-      "projectType": "individual",
-      "status": "",
-      "background": "Berawal dari kebutuhan nyata: Situs pendaftaran event dengan formulir validasi dan animasi ringan.",
-      "goal": "Menghasilkan Landing Page Event Kampus yang mudah digunakan.",
-      "features": [
-        "Formulir validasi",
-        "SEO dasar"
-      ],
-      "technologies": [
-        "Vue 3",
-        "Vite"
-      ],
-      "coverImage": "",
-      "gallery": [],
-      "demoUrl": "https://example.com/demo",
-      "repositoryUrl": "https://github.com/username/event-landing",
-      "documentationUrl": "",
-      "color": "#15803D",
-      "createdAt": ""
-    },
-    {
-      "id": "library-api",
-      "title": "REST API Perpustakaan Digital",
-      "description": "API peminjaman buku dengan autentikasi JWT dan dokumentasi Swagger.",
-      "category": "Backend",
-      "meta": "",
-      "projectType": "individual",
-      "status": "",
-      "background": "Berawal dari kebutuhan nyata: API peminjaman buku dengan autentikasi JWT dan dokumentasi Swagger.",
-      "goal": "Menghasilkan REST API Perpustakaan Digital yang mudah digunakan.",
-      "features": [
-        "JWT auth",
-        "Pagination",
-        "Swagger docs"
-      ],
-      "technologies": [
-        "Node.js",
-        "Express",
-        "PostgreSQL"
-      ],
-      "coverImage": "",
-      "gallery": [],
-      "demoUrl": "https://example.com/demo",
-      "repositoryUrl": "https://github.com/username/library-api",
-      "documentationUrl": "",
-      "color": "#6D28D9",
-      "createdAt": ""
-    },
-    {
-      "id": "queue-system",
-      "title": "Sistem Antrian Klinik",
-      "description": "Layanan antrian dengan notifikasi status melalui WebSocket.",
-      "category": "Backend",
-      "meta": "",
-      "projectType": "individual",
-      "status": "",
-      "background": "Berawal dari kebutuhan nyata: Layanan antrian dengan notifikasi status melalui WebSocket.",
-      "goal": "Menghasilkan Sistem Antrian Klinik yang mudah digunakan.",
-      "features": [
-        "WebSocket",
-        "Role-based access"
-      ],
-      "technologies": [
-        "Node.js",
-        "Redis"
-      ],
-      "coverImage": "",
-      "gallery": [],
-      "demoUrl": "https://example.com/demo",
-      "repositoryUrl": "https://github.com/username/queue-system",
-      "documentationUrl": "",
-      "color": "#BE123C",
-      "createdAt": ""
-    },
-    {
-      "id": "trash-bank",
-      "title": "Aplikasi Bank Sampah",
-      "description": "Aplikasi pencatatan setoran sampah dan poin untuk warga.",
-      "category": "Mobile Development",
-      "meta": "",
-      "projectType": "individual",
-      "status": "",
-      "background": "Berawal dari kebutuhan nyata: Aplikasi pencatatan setoran sampah dan poin untuk warga.",
-      "goal": "Menghasilkan Aplikasi Bank Sampah yang mudah digunakan.",
-      "features": [
-        "Scan QR",
-        "Riwayat poin",
-        "Mode offline"
-      ],
-      "technologies": [
-        "Flutter",
-        "Firebase"
-      ],
-      "coverImage": "",
-      "gallery": [],
-      "demoUrl": "https://example.com/demo",
-      "repositoryUrl": "https://github.com/username/trash-bank",
-      "documentationUrl": "",
-      "color": "#B45309",
-      "createdAt": ""
-    },
-    {
-      "id": "study-planner",
-      "title": "Study Planner",
-      "description": "Perencana belajar dengan pengingat dan statistik mingguan.",
-      "category": "Mobile Development",
-      "meta": "",
-      "projectType": "individual",
-      "status": "",
-      "background": "Berawal dari kebutuhan nyata: Perencana belajar dengan pengingat dan statistik mingguan.",
-      "goal": "Menghasilkan Study Planner yang mudah digunakan.",
-      "features": [
-        "Pengingat",
-        "Statistik"
-      ],
-      "technologies": [
-        "Flutter",
-        "SQLite"
-      ],
-      "coverImage": "",
-      "gallery": [],
-      "demoUrl": "https://example.com/demo",
-      "repositoryUrl": "https://github.com/username/study-planner",
-      "documentationUrl": "",
-      "color": "#0F766E",
-      "createdAt": ""
-    },
-    {
-      "id": "retail-bi",
-      "title": "Dashboard BI Penjualan Ritel",
-      "description": "Analisis tren penjualan dan segmentasi pelanggan dengan RFM.",
-      "category": "Data Analytics",
-      "meta": "",
-      "projectType": "individual",
-      "status": "",
-      "background": "Berawal dari kebutuhan nyata: Analisis tren penjualan dan segmentasi pelanggan dengan RFM.",
-      "goal": "Menghasilkan Dashboard BI Penjualan Ritel yang mudah digunakan.",
-      "features": [
-        "Segmentasi RFM",
-        "Forecast sederhana"
-      ],
-      "technologies": [
-        "Power BI",
-        "SQL",
-        "Python"
-      ],
-      "coverImage": "",
-      "gallery": [],
-      "demoUrl": "https://example.com/demo",
-      "repositoryUrl": "https://github.com/username/retail-bi",
-      "documentationUrl": "",
-      "color": "#BE185D",
-      "createdAt": ""
-    },
-    {
-      "id": "survey-analysis",
-      "title": "Analisis Survei Kepuasan",
-      "description": "Pengolahan survei 300 responden dan uji statistik dasar.",
-      "category": "Data Analytics",
-      "meta": "",
-      "projectType": "individual",
-      "status": "",
-      "background": "Berawal dari kebutuhan nyata: Pengolahan survei 300 responden dan uji statistik dasar.",
-      "goal": "Menghasilkan Analisis Survei Kepuasan yang mudah digunakan.",
-      "features": [
-        "Uji korelasi",
-        "Visualisasi"
-      ],
-      "technologies": [
-        "Python",
-        "Pandas"
-      ],
-      "coverImage": "",
-      "gallery": [],
-      "demoUrl": "https://example.com/demo",
-      "repositoryUrl": "https://github.com/username/survey-analysis",
-      "documentationUrl": "",
-      "color": "#4338CA",
-      "createdAt": ""
-    },
-    {
-      "id": "logistic-prd",
-      "title": "PRD Aplikasi Pelacakan Pengiriman",
-      "description": "Dokumen kebutuhan produk lengkap dengan user story dan prioritas.",
-      "category": "Product Management",
-      "meta": "",
-      "projectType": "individual",
-      "status": "",
-      "background": "Berawal dari kebutuhan nyata: Dokumen kebutuhan produk lengkap dengan user story dan prioritas.",
-      "goal": "Menghasilkan PRD Aplikasi Pelacakan Pengiriman yang mudah digunakan.",
-      "features": [
-        "User story",
-        "Roadmap",
-        "RICE scoring"
-      ],
-      "technologies": [
-        "Jira",
-        "Notion"
-      ],
-      "coverImage": "",
-      "gallery": [],
-      "demoUrl": "https://example.com/demo",
-      "repositoryUrl": "https://github.com/username/logistic-prd",
-      "documentationUrl": "",
-      "color": "#047857",
-      "createdAt": ""
-    },
-    {
-      "id": "process-bpmn",
-      "title": "Pemodelan Proses Bisnis Koperasi",
-      "description": "Pemetaan proses as-is dan to-be menggunakan BPMN.",
-      "category": "Product Management",
-      "meta": "",
-      "projectType": "individual",
-      "status": "",
-      "background": "Berawal dari kebutuhan nyata: Pemetaan proses as-is dan to-be menggunakan BPMN.",
-      "goal": "Menghasilkan Pemodelan Proses Bisnis Koperasi yang mudah digunakan.",
-      "features": [
-        "BPMN as-is/to-be",
-        "Gap analysis"
-      ],
-      "technologies": [
-        "Bizagi",
-        "Draw.io"
-      ],
-      "coverImage": "",
-      "gallery": [],
-      "demoUrl": "https://example.com/demo",
-      "repositoryUrl": "https://github.com/username/process-bpmn",
-      "documentationUrl": "",
-      "color": "#1D4ED8",
-      "createdAt": ""
+      "color": "#09bffb",
+      "gallery": []
     }
   ],
   "projectMembers": [
@@ -1351,124 +959,54 @@
       "isLead": true
     },
     {
-      "id": "pm-8",
-      "projectId": "kopi-app-ui",
+      "id": "pm-1798622134809",
+      "projectId": "company-profile-pt-anugerah-prima-printing-7642",
       "memberId": 1,
       "externalName": "",
       "affiliation": "internal",
-      "contributionRole": "System Analyst",
-      "contributionDescription": "Furqon Arif Fadillah (System Analyst): perancangan dan implementasi.",
+      "contributionRole": "Full Stack Developer",
+      "contributionDescription": "",
       "isLead": true
     },
     {
-      "id": "pm-9",
-      "projectId": "campus-portal-ux",
+      "id": "pm-1798622169690",
+      "projectId": "company-profile-pt-anugerah-prima-printing-7642",
+      "memberId": 7,
+      "externalName": "",
+      "affiliation": "internal",
+      "contributionRole": "Fullstack Developer",
+      "contributionDescription": "",
+      "isLead": false
+    },
+    {
+      "id": "pm-1798622708782",
+      "projectId": "linktree-fanbase-3462",
       "memberId": 1,
       "externalName": "",
       "affiliation": "internal",
-      "contributionRole": "System Analyst",
-      "contributionDescription": "Furqon Arif Fadillah (System Analyst): perancangan dan implementasi.",
+      "contributionRole": "Developer",
+      "contributionDescription": "",
       "isLead": true
     },
     {
-      "id": "pm-10",
-      "projectId": "ukm-dashboard",
-      "memberId": 2,
+      "id": "pm-1798623338709",
+      "projectId": "learn-evrything-5070",
+      "memberId": 1,
       "externalName": "",
       "affiliation": "internal",
-      "contributionRole": "Frontend Developer",
-      "contributionDescription": "Pricennza (Frontend Developer): perancangan dan implementasi.",
-      "isLead": true
+      "contributionRole": "Fullstack Developer",
+      "contributionDescription": "",
+      "isLead": false
     },
     {
-      "id": "pm-11",
-      "projectId": "event-landing",
-      "memberId": 2,
+      "id": "pm-1798623343318",
+      "projectId": "learn-evrything-5070",
+      "memberId": 7,
       "externalName": "",
       "affiliation": "internal",
-      "contributionRole": "Frontend Developer",
-      "contributionDescription": "Pricennza (Frontend Developer): perancangan dan implementasi.",
-      "isLead": true
-    },
-    {
-      "id": "pm-12",
-      "projectId": "library-api",
-      "memberId": 3,
-      "externalName": "",
-      "affiliation": "internal",
-      "contributionRole": "Backend Developer",
-      "contributionDescription": "Fariel (Backend Developer): perancangan dan implementasi.",
-      "isLead": true
-    },
-    {
-      "id": "pm-13",
-      "projectId": "queue-system",
-      "memberId": 3,
-      "externalName": "",
-      "affiliation": "internal",
-      "contributionRole": "Backend Developer",
-      "contributionDescription": "Fariel (Backend Developer): perancangan dan implementasi.",
-      "isLead": true
-    },
-    {
-      "id": "pm-14",
-      "projectId": "trash-bank",
-      "memberId": 4,
-      "externalName": "",
-      "affiliation": "internal",
-      "contributionRole": "Mobile Developer",
-      "contributionDescription": "Bryan (Mobile Developer): perancangan dan implementasi.",
-      "isLead": true
-    },
-    {
-      "id": "pm-15",
-      "projectId": "study-planner",
-      "memberId": 4,
-      "externalName": "",
-      "affiliation": "internal",
-      "contributionRole": "Mobile Developer",
-      "contributionDescription": "Bryan (Mobile Developer): perancangan dan implementasi.",
-      "isLead": true
-    },
-    {
-      "id": "pm-16",
-      "projectId": "retail-bi",
-      "memberId": 5,
-      "externalName": "",
-      "affiliation": "internal",
-      "contributionRole": "Data Analyst",
-      "contributionDescription": "Eka Putri (Data Analyst): perancangan dan implementasi.",
-      "isLead": true
-    },
-    {
-      "id": "pm-17",
-      "projectId": "survey-analysis",
-      "memberId": 5,
-      "externalName": "",
-      "affiliation": "internal",
-      "contributionRole": "Data Analyst",
-      "contributionDescription": "Eka Putri (Data Analyst): perancangan dan implementasi.",
-      "isLead": true
-    },
-    {
-      "id": "pm-18",
-      "projectId": "logistic-prd",
-      "memberId": 6,
-      "externalName": "",
-      "affiliation": "internal",
-      "contributionRole": "Product Manager",
-      "contributionDescription": "Farhan Ali (Product Manager): perancangan dan implementasi.",
-      "isLead": true
-    },
-    {
-      "id": "pm-19",
-      "projectId": "process-bpmn",
-      "memberId": 6,
-      "externalName": "",
-      "affiliation": "internal",
-      "contributionRole": "Product Manager",
-      "contributionDescription": "Farhan Ali (Product Manager): perancangan dan implementasi.",
-      "isLead": true
+      "contributionRole": "Fullstack Developer",
+      "contributionDescription": "",
+      "isLead": false
     }
   ]
 }

@@ -31,7 +31,7 @@ function submit() {
   const payload = {
     id: `pm-${Date.now()}`,
     projectId: props.project.id,
-    memberId: form.affiliation === 'internal' ? Number(form.memberId) || form.memberId : null,
+    memberId: form.affiliation === 'internal' ? Number(form.memberId) || form.memberId : '',
     externalName: form.affiliation === 'external' ? form.externalName.trim() : '',
     affiliation: form.affiliation,
     contributionRole: form.contributionRole.trim() || (form.affiliation === 'external' ? 'Collaborator' : 'Contributor'),

@@ -27,14 +27,16 @@ watch(() => route.fullPath, () => {
   <header class="sticky top-0 z-40 border-b divider bg-white/85 backdrop-blur-md dark:bg-surface-dark/85">
     <nav class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6" aria-label="Navigasi utama">
       <router-link to="/" class="flex items-center gap-2.5">
-        <span class="grid h-8 w-8 place-items-center rounded-lg bg-plum-700 text-xs font-extrabold tracking-tight text-gold-400 shadow-sm dark:bg-plum-700">
-          PL
-        </span>
+        <img
+          src="/logo-portolink.png"
+          alt="Logo PortoLink"
+          class="h-8 w-8 rounded-lg object-contain"
+        />
         <span class="font-display text-xl font-bold tracking-tight text-plum-800 dark:text-white">
           Porto<span class="text-gold-600 dark:text-gold-400">Link</span>
         </span>
       </router-link>
-
+      
       <!-- Desktop nav -->
       <div class="hidden items-center gap-1 md:flex">
         <router-link
