@@ -18,10 +18,10 @@ const parasToList = s => String(s || '').split(/\r?\n\s*\r?\n/).map(x => x.trim(
 const isEditItem = computed(() => props.itemIndex >= 0)
 const titles = {
   profile: 'Edit Profil & Info Ringkas',
-  skills: 'Edit Skill & Endorse',
+  skills: 'Edit Keahlian',
   about: 'Edit Tentang Saya & Sorotan',
   experience: () => (isEditItem.value ? 'Edit Pengalaman' : 'Tambah Pengalaman'),
-  skillGroups: 'Edit Keahlian & Bahasa',
+  skillGroups: 'Edit Keahlian',
   education: () => (isEditItem.value ? 'Edit Pendidikan' : 'Tambah Pendidikan'),
   certifications: () => (isEditItem.value ? 'Edit Sertifikasi' : 'Tambah Sertifikasi')
 }
@@ -53,7 +53,6 @@ function buildState() {
         name: s.name || '',
         desc: s.desc || '',
         level: Number.isFinite(Number(s.level)) ? Number(s.level) : 80,
-        endorsements: Number(s.endorsements) || 0
       }))
     }
   }
@@ -138,7 +137,6 @@ function submit() {
           name,
           ...(desc && { desc }),
           level: Math.min(100, Math.max(0, Number(s.level) || 50)),
-          endorsements: Math.max(0, Number(s.endorsements) || 0)
         }
       })
       .filter(s => s.name)
@@ -238,9 +236,13 @@ function submit() {
           <label class="block">Nama lengkap *<input v-model="form.name" required class="input mt-1" /></label>
           <label class="block">Role / Jabatan *<input v-model="form.role" required class="input mt-1" /></label>
           <label class="block">Kategori filter *
-            <select v-model="form.category" class="input mt-1">
-              <option v-for="c in categories" :key="c" :value="c">{{ c }}</option>
-            </select>
+            <input
+              v-model="form.category"
+              type="text"
+              placeholder="Ketik kategori (mis. System Analyst, UI/UX)"
+              required
+              class="input mt-1"
+            />
           </label>
           <label class="block">Email *<input v-model="form.email" type="email" required class="input mt-1" /></label>
           <label class="block">Telepon / WhatsApp<input v-model="form.phone" placeholder="+62 8xx-xxxx-xxxx" class="input mt-1" /></label>
@@ -269,19 +271,26 @@ function submit() {
 
       <template v-else-if="section === 'skills'">
         <div class="flex items-center justify-between gap-2">
-          <p class="text-xs muted">Jumlah endorse yang sudah ada akan tetap dipertahankan.</p>
-          <button type="button" class="btn-outline !px-2.5 !py-1 !text-xs" @click="form.skills.push({ name: '', desc: '', level: 80, endorsements: 0 })">+ Tambah skill</button>
+          <p class="text-xs muted">Tambahkan nama keahlian utama dan keterangan singkat.</p>
+          <button
+            type="button"
+            class="btn-outline !px-2.5 !py-1 !text-xs"
+            @click="form.skills.push({ name: '', desc: '' })"
+          >
+            + Tambah keahlian
+          </button>
         </div>
         <div v-for="(s, i) in form.skills" :key="i" class="space-y-2 rounded-xl border divider p-3">
-          <div class="flex flex-wrap items-center gap-2">
-            <input v-model="s.name" placeholder="Nama skill *" required class="input flex-1" />
-            <input v-model.number="s.level" type="number" min="0" max="100" title="Level (0-100)" class="input w-20" />
-            <span class="chip">Endorse: {{ s.endorsements }}</span>
-            <button type="button" class="btn-ghost !px-2 text-red-500" @click="form.skills.splice(i, 1)">Hapus</button>
+          <div class="flex items-center gap-2">
+            <input v-model="s.name" placeholder="Nama keahlian *" required class="input flex-1" />
+            <button type="button" class="btn-ghost !px-2 text-red-500" @click="form.skills.splice(i, 1)">
+              Hapus
+            </button>
           </div>
-          <input v-model="s.desc" placeholder="Deskripsi singkat (opsional)" class="input" />
+          <input v-model="s.desc" placeholder="Pengalaman atau konteks penggunaan (opsional)" class="input" />
         </div>
       </template>
+
 
       <template v-else-if="section === 'about'">
         <label class="block">
@@ -335,7 +344,7 @@ function submit() {
           <input v-model="g.desc" placeholder="Deskripsi singkat grup (opsional)" class="input" />
           <div class="space-y-1.5 pt-1">
             <div v-for="(item, ii) in g.items" :key="ii" class="flex items-center gap-2">
-              <input v-model="item.name" placeholder="Nama keahlian / bahasa" class="input flex-1" />
+              <input v-model="item.name" placeholder="Nama keahlian" class="input flex-1" />
               <input v-model="item.tag" placeholder="Label (opsional)" class="input w-32" />
               <button type="button" class="btn-ghost !px-2 text-red-500" @click="g.items.splice(ii, 1)" aria-label="Hapus item">✕</button>
             </div>

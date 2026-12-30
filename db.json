@@ -382,37 +382,18 @@
       ],
       "openToCollab": true,
       "": 24,
-      "about": "Mahasiswa Sistem Informasi yang fokus pada riset pengguna dan perancangan antarmuka. Terbiasa mengubah temuan wawancara menjadi prototipe yang dapat diuji.",
+      "about": "",
       "skills": [
         {
-          "name": "Figma",
-          "level": 90,
-          "": 12
+          "name": "HTML",
+          "level": 50
         },
         {
-          "name": "User Research",
-          "level": 80,
-          "": 7
-        },
-        {
-          "name": "Prototyping",
-          "level": 85,
-          "": 9
-        },
-        {
-          "name": "Design System",
-          "level": 70,
-          "": 4
+          "name": "BPMN",
+          "level": 50
         }
       ],
-      "experience": [
-        {
-          "title": "UI/UX Intern",
-          "org": "Startup EdTech",
-          "period": "2025 · 6 bulan",
-          "desc": "Merancang alur onboarding dan menguji prototipe dengan 15 pengguna."
-        }
-      ],
+      "experience": [],
       "education": [
         {
           "title": "S1 Sistem Informasi",
@@ -431,7 +412,42 @@
         }
       ],
       "phone": "085117127905",
-      "quickInfo": []
+      "quickInfo": [],
+      "aboutParagraphs": [],
+      "highlights": [
+        {
+          "value": "sassasas",
+          "label": "sasasasasa",
+          "sub": "ddddddd"
+        }
+      ],
+      "skillGroups": [
+        {
+          "title": "Analisis Bisnis & Proses",
+          "items": [
+            {
+              "name": "Requirement Gathering"
+            },
+            {
+              "name": "BPMN"
+            },
+            {
+              "name": "Use Case Modeling"
+            }
+          ]
+        },
+        {
+          "title": "Manajemen Proyek & Produk",
+          "items": [
+            {
+              "name": "Risk Management"
+            },
+            {
+              "name": "Agile/Scrum"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": 2,
@@ -489,7 +505,9 @@
       "github": "https://github.com/bimapratama",
       "linkedin": "https://linkedin.com/in/bimapratama",
       "photo": "",
-      "certifications": []
+      "certifications": [],
+      "phone": "",
+      "quickInfo": []
     },
     {
       "id": 3,
@@ -552,7 +570,7 @@
     {
       "id": 4,
       "name": "Bryan",
-      "role": "Mobile Developer",
+      "role": "Frontend",
       "category": "Mobile",
       "headline": "Mobile Developer | Flutter & Firebase",
       "location": "Jakarta, Indonesia",
@@ -605,7 +623,9 @@
       "github": "https://github.com/dimasnugroho",
       "linkedin": "https://linkedin.com/in/dimasnugroho",
       "photo": "",
-      "certifications": []
+      "certifications": [],
+      "phone": "",
+      "quickInfo": []
     }
   ],
   "projects": [
@@ -980,7 +1000,7 @@
     },
     {
       "id": "learn-evrything-5070",
-      "title": "Learn Evrything",
+      "title": "Learn Everything",
       "category": "Web App",
       "meta": "",
       "projectType": "collaborative",
@@ -1074,16 +1094,6 @@
       "isLead": true
     },
     {
-      "id": "pm-1798622134809",
-      "projectId": "company-profile-pt-anugerah-prima-printing-7642",
-      "memberId": 1,
-      "externalName": "",
-      "affiliation": "internal",
-      "contributionRole": "Full Stack Developer",
-      "contributionDescription": "",
-      "isLead": true
-    },
-    {
       "id": "pm-1798622169690",
       "projectId": "company-profile-pt-anugerah-prima-printing-7642",
       "memberId": 7,
@@ -1119,6 +1129,76 @@
       "memberId": 7,
       "externalName": "",
       "affiliation": "internal",
+      "contributionRole": "Fullstack Developer",
+      "contributionDescription": "",
+      "isLead": false
+    },
+    {
+      "id": "pm-1798639279835",
+      "projectId": "company-profile-pt-anugerah-prima-printing-7642",
+      "memberId": 1,
+      "externalName": "",
+      "affiliation": "internal",
+      "contributionRole": "Fullstack Developer",
+      "contributionDescription": "",
+      "isLead": true
+    },
+    {
+      "id": "pm-1798639299685",
+      "projectId": "company-profile-pt-anugerah-prima-printing-7642",
+      "memberId": "",
+      "externalName": "Ignatius Kevin Jumantang",
+      "affiliation": "external",
+      "contributionRole": "Fullstack Developer",
+      "contributionDescription": "",
+      "isLead": false
+    },
+    {
+      "id": "pm-1798640748394",
+      "projectId": "learn-evrything-5070",
+      "memberId": "",
+      "externalName": "Prana Ichlasul Kautsar",
+      "affiliation": "external",
+      "contributionRole": "Fullstack Developer",
+      "contributionDescription": "",
+      "isLead": true
+    },
+    {
+      "id": "pm-1798640763074",
+      "projectId": "learn-evrything-5070",
+      "memberId": "",
+      "externalName": "Fathan",
+      "affiliation": "external",
+      "contributionRole": "Fullstack Developer",
+      "contributionDescription": "",
+      "isLead": false
+    },
+    {
+      "id": "pm-1798640776218",
+      "projectId": "learn-evrything-5070",
+      "memberId": "",
+      "externalName": "Hanny Umayah",
+      "affiliation": "external",
+      "contributionRole": "Fullstack Developer",
+      "contributionDescription": "",
+      "isLead": false
+    },
+    {
+      "id": "pm-1798640785459",
+      "projectId": "learn-evrything-5070",
+      "memberId": "",
+      "externalName": "Zidan Azmi",
+      "affiliation": "external",
+      "contributionRole": "Fullstack Developer",
+      "contributionDescription": "",
+      "isLead": false
+    },
+    {
+      "id": "pm-1798640795443",
+      "projectId": "learn-evrything-5070",
+      "memberId": "",
+      "externalName": "Gading Ainunzaky",
+      "affiliation": "external",
       "contributionRole": "Fullstack Developer",
       "contributionDescription": "",
       "isLead": false

@@ -1,15 +1,62 @@
 <script setup>
 import { ref, computed } from 'vue'
-import { getMember } from '../services/api'
-import { allProjects } from '../logic'
+import {
+  getMember,
+  getProjects,
+  getProjectMembers,
+  getMembers,
+  patchMember
+} from '../services/api'
+import { useAuth } from '../composables/useAuth'
+import { useToast } from '../composables/useToast'
+import { getInitials, enrichProjects, getProjectsForMember } from '../logic'
 import StateBox from '../components/StateBox.vue'
 import ProjectCard from '../components/ProjectCard.vue'
 import CategoryBadge from '../components/CategoryBadge.vue'
 import TechnologyBadge from '../components/TechnologyBadge.vue'
 import ContactModal from '../components/ContactModal.vue'
+import CvSectionModal from '../components/CvSectionModal.vue'
+
 const props = defineProps({ id: String })
-const m = ref(null), loading = ref(true), error = ref(false), contact = ref(false)
-const projects = computed(() => m.value ? allProjects([m.value]) : [])
+const { isAdmin, logout } = useAuth()
+const { push } = useToast()
+
+const member = ref(null)
+const allMembers = ref([])
+const allProjects = ref([])
+const allRelations = ref([])
+const loading = ref(true)
+const error = ref(false)
+const errorMessage = ref('')
+const contactOpen = ref(false)
+const editor = ref(null)
+const saving = ref(false)
+const showAllSkills = ref(false)
+
+const visibleSkills = computed(() => {
+  const list = member.value?.skills || []
+  return showAllSkills.value ? list : list.slice(0, 5)
+})
+
+const skillLevelLabel = level => {
+  const n = Number(level) || 0
+  if (n >= 85) return 'Mahir'
+  if (n >= 65) return 'Menengah'
+  return 'Dasar'
+}
+
+const memberProjects = computed(() => {
+  if (!member.value) return []
+  const related = getProjectsForMember(member.value.id, allProjects.value, allRelations.value)
+  return enrichProjects(related, allRelations.value, allMembers.value)
+})
+
+const aboutList = computed(() => {
+  if (!member.value) return []
+  if (member.value.aboutParagraphs?.length) return member.value.aboutParagraphs
+  return member.value.about ? [member.value.about] : []
+})
+
 async function load() {
   loading.value = true
   error.value = false
@@ -35,6 +82,42 @@ async function load() {
   }
 }
 load()
+
+const openEditor = (section, itemIndex = -1) => {
+  if (!isAdmin.value) return
+  editor.value = { section, itemIndex }
+}
+
+async function saveSection(patch) {
+  if (!isAdmin.value || !member.value) return
+  saving.value = true
+  try {
+    const updated = await patchMember(member.value.id, patch)
+    member.value = updated
+    editor.value = null
+    push('Perubahan profil disimpan')
+  } catch {
+    push('Gagal menyimpan perubahan ke API', 'error')
+  } finally {
+    saving.value = false
+  }
+}
+
+async function removeItem(field, index, label) {
+  if (!isAdmin.value || !member.value) return
+  if (!confirm(`Hapus "${label}"?`)) return
+  saving.value = true
+  try {
+    const list = (member.value[field] || []).filter((_, i) => i !== index)
+    const updated = await patchMember(member.value.id, { [field]: list })
+    member.value = updated
+    push('Data dihapus')
+  } catch {
+    push('Gagal menghapus data di API', 'error')
+  } finally {
+    saving.value = false
+  }
+}
 </script>
 
 <template>
@@ -64,15 +147,11 @@ load()
 
       <!-- Profile Header Card -->
       <section class="card overflow-hidden">
-        <!-- Banner atas -->
         <div
           class="h-24 bg-gradient-to-r from-plum-800/80 via-plum-700/60 to-gold-500/15 sm:h-28 dark:from-plum-800/90 dark:via-plum-700/40 dark:to-gold-400/10"
           aria-hidden="true"
         />
-
-        <!-- Isi profil di bawah banner -->
         <div class="px-6 pb-6 sm:px-8 sm:pb-8">
-          <!-- Baris Foto + Tombol Aksi -->
           <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <img
               v-if="member.photo"
@@ -118,7 +197,6 @@ load()
             </div>
           </div>
 
-          <!-- Identitas (sepenuhnya di area bersih, tidak menabrak banner) -->
           <div class="mt-4 min-w-0">
             <div class="flex flex-wrap items-center gap-2">
               <CategoryBadge :label="member.category || member.role" accent="gold" />
@@ -177,13 +255,6 @@ load()
             </div>
           </div>
 
-        <div class="card p-5"><h2 class="font-semibold">Skill</h2>
-          <div v-for="s in m.skills" :key="s.name" class="mt-3 text-sm">
-            <span>{{ s.name }}
-              <span v-if="s.desc" class="block text-xs opacity-70">
-              {{ s.desc }}</span>
-            </span>
-          </div></div>
         </aside>
 
         <!-- Main Content -->
