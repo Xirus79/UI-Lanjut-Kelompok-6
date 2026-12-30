@@ -25,7 +25,11 @@ const typeLabel = computed(() => (projectType.value === 'collaborative' ? 'Colla
 </script>
 
 <template>
-  <article class="card card-hover group flex h-full flex-col overflow-hidden">
+  <article class="card card-hover group relative flex h-full flex-col overflow-hidden">
+    <div v-if="$slots.corner" class="absolute right-2.5 top-2.5 z-10">
+      <slot name="corner" />
+    </div>
+
     <router-link :to="`/proyek/${project.id}`" class="relative block overflow-hidden">
       <div v-if="coverImage" class="relative h-44 w-full overflow-hidden border-b divider bg-white dark:bg-surface-elevatedDark">
         <img
@@ -50,7 +54,7 @@ const typeLabel = computed(() => (projectType.value === 'collaborative' ? 'Colla
         }"
       >
         <div class="subtle-grid pointer-events-none absolute inset-0 opacity-60" aria-hidden="true" />
-        <div class="relative flex items-center justify-between gap-2">
+        <div class="relative flex items-center justify-between gap-2" :class="$slots.corner ? 'pr-14' : ''">
           <span class="rounded-full bg-black/30 px-2.5 py-0.5 text-[11px] font-semibold text-white/90 backdrop-blur-sm">
             {{ project.category }}
           </span>

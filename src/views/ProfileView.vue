@@ -325,7 +325,7 @@ async function removeItem(field, index, label) {
               </div>
               <div class="flex items-center gap-2">
                 <CategoryBadge :label="`${memberProjects.length} Proyek`" accent="gold" />
-                <router-link v-if="isAdmin" to="/admin" class="btn-outline !px-2.5 !py-1 !text-xs">
+                <router-link v-if="isAdmin" to="/admin?tab=projects" class="btn-outline !px-2.5 !py-1 !text-xs">
                   Kelola Proyek
                 </router-link>
               </div>
@@ -333,7 +333,16 @@ async function removeItem(field, index, label) {
 
             <div v-if="memberProjects.length" class="mt-5 grid gap-4 sm:grid-cols-2">
               <div v-for="p in memberProjects" :key="p.id" class="flex flex-col gap-2">
-                <ProjectCard :project="p" />
+                <ProjectCard :project="p">
+                  <template v-if="isAdmin" #corner>
+                    <router-link
+                      :to="`/proyek/${p.id}`"
+                      class="inline-flex items-center rounded-xl border border-[#191420]/15 bg-white/90 px-2.5 py-1 text-xs font-semibold text-[#191420] shadow-sm backdrop-blur-sm transition hover:border-plum-400 hover:text-plum-800 dark:border-white/20 dark:bg-[#191321]/85 dark:text-[#F4EFF8] dark:hover:border-gold-400/50 dark:hover:text-gold-300"
+                    >
+                      Edit
+                    </router-link>
+                  </template>
+                </ProjectCard>
                 <p v-if="p.memberRelation?.contributionRole" class="px-1 text-[11px] muted">
                   Peran: <b class="text-plum-700 dark:text-gold-300">{{ p.memberRelation.contributionRole }}</b>
                 </p>

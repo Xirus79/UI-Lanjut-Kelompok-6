@@ -4,6 +4,7 @@ import {
   getProject,
   getProjectMembersByProject,
   getMembers,
+  patchProject,
   createProjectMember,
   updateProjectMember,
   deleteProjectMember
@@ -16,6 +17,7 @@ import CategoryBadge from '../components/CategoryBadge.vue'
 import TechnologyBadge from '../components/TechnologyBadge.vue'
 import ContributorCard from '../components/ContributorCard.vue'
 import ContributorModal from '../components/ContributorModal.vue'
+import ProjectSectionModal from '../components/ProjectSectionModal.vue'
 import BaseModal from '../components/BaseModal.vue'
 
 const props = defineProps({ id: String })
@@ -29,6 +31,7 @@ const loading = ref(true)
 const error = ref(false)
 const errorMessage = ref('')
 const lightbox = ref(null)
+const editor = ref(null)
 const contributorModalOpen = ref(false)
 const saving = ref(false)
 
@@ -68,6 +71,7 @@ async function load(targetId = props.id) {
   relations.value = []
   members.value = []
   lightbox.value = null
+  editor.value = null
   contributorModalOpen.value = false
 
   if (!targetId) {
@@ -102,6 +106,27 @@ async function load(targetId = props.id) {
 watch(() => props.id, newId => {
   load(newId)
 }, { immediate: true })
+
+const openEditor = section => {
+  if (!isAdmin.value || !project.value) return
+  editor.value = section
+}
+
+async function saveProjectSection(patch) {
+  if (!isAdmin.value || !project.value) return
+  saving.value = true
+  try {
+    const updated = await patchProject(project.value.id, patch)
+    project.value = updated
+    if (updated?.title) document.title = `${updated.title} — PortoLink`
+    editor.value = null
+    push('Perubahan proyek disimpan')
+  } catch {
+    push('Gagal menyimpan perubahan proyek ke JSON Server', 'error')
+  } finally {
+    saving.value = false
+  }
+}
 
 async function addContributor(payload) {
   saving.value = true
@@ -170,16 +195,26 @@ async function removeContributor(c) {
       <article v-if="project" class="space-y-8">
         <!-- 1. Project Header -->
         <header class="card p-6 sm:p-8">
-          <div class="flex flex-wrap items-center gap-2">
-            <CategoryBadge :label="project.category" accent="plum" />
-            <CategoryBadge
-              :label="resolvedType === 'collaborative' ? 'Collaborative' : 'Individual'"
-              :accent="resolvedType === 'collaborative' ? 'gold' : 'muted'"
-            />
-            <CategoryBadge v-if="project.status" :label="project.status" accent="muted" />
-            <span v-if="project.meta || project.createdAt" class="text-xs muted">
-              · {{ project.meta || project.createdAt }}
-            </span>
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <CategoryBadge :label="project.category" accent="plum" />
+              <CategoryBadge
+                :label="resolvedType === 'collaborative' ? 'Collaborative' : 'Individual'"
+                :accent="resolvedType === 'collaborative' ? 'gold' : 'muted'"
+              />
+              <CategoryBadge v-if="project.status" :label="project.status" accent="muted" />
+              <span v-if="project.meta || project.createdAt" class="text-xs muted">
+                · {{ project.meta || project.createdAt }}
+              </span>
+            </div>
+            <button
+              v-if="isAdmin"
+              type="button"
+              class="btn-outline shrink-0 !px-2.5 !py-1 !text-xs"
+              @click="openEditor('header')"
+            >
+              Edit
+            </button>
           </div>
 
           <h1 class="mt-4 font-display text-3xl font-bold leading-tight tracking-tight sm:text-4xl">
@@ -227,7 +262,17 @@ async function removeContributor(c) {
 
         <!-- 2. Project Documentation / Gallery -->
         <section class="space-y-4">
-          <h2 class="font-display text-2xl font-bold">Dokumentasi Proyek</h2>
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="font-display text-2xl font-bold">Dokumentasi Proyek</h2>
+            <button
+              v-if="isAdmin"
+              type="button"
+              class="btn-outline !px-2.5 !py-1 !text-xs"
+              @click="openEditor('gallery')"
+            >
+              Edit
+            </button>
+          </div>
 
           <div v-if="galleryItems.length" class="space-y-4">
             <!-- Primary image -->
@@ -286,7 +331,17 @@ async function removeContributor(c) {
         <!-- 3, 4, 5. Overview, Features, Stack -->
         <div class="grid gap-6 lg:grid-cols-[1.4fr_1fr]">
           <section class="card space-y-5 p-6">
-            <h2 class="font-display text-xl font-bold">Ringkasan Proyek</h2>
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="font-display text-xl font-bold">Ringkasan Proyek</h2>
+              <button
+                v-if="isAdmin"
+                type="button"
+                class="btn-outline !px-2.5 !py-1 !text-xs"
+                @click="openEditor('overview')"
+              >
+                Edit
+              </button>
+            </div>
 
             <div v-if="project.background">
               <h3 class="text-xs font-semibold uppercase tracking-wider text-plum-700 dark:text-gold-400">
@@ -308,9 +363,19 @@ async function removeContributor(c) {
           </section>
 
           <div class="space-y-6">
-            <section v-if="project.features?.length" class="card p-6">
-              <h2 class="font-display text-xl font-bold">Fitur Utama</h2>
-              <ul class="mt-4 space-y-2.5 text-sm">
+            <section v-if="project.features?.length || isAdmin" class="card p-6">
+              <div class="flex items-center justify-between gap-2">
+                <h2 class="font-display text-xl font-bold">Fitur Utama</h2>
+                <button
+                  v-if="isAdmin"
+                  type="button"
+                  class="btn-outline !px-2.5 !py-1 !text-xs"
+                  @click="openEditor('features')"
+                >
+                  Edit
+                </button>
+              </div>
+              <ul v-if="project.features?.length" class="mt-4 space-y-2.5 text-sm">
                 <li v-for="(feat, i) in project.features" :key="i" class="flex items-start gap-2.5">
                   <span class="mt-1 grid h-4 w-4 shrink-0 place-items-center rounded-full bg-gold-500/20 text-[10px] font-bold text-gold-600 dark:text-gold-300">
                     ✓
@@ -318,13 +383,25 @@ async function removeContributor(c) {
                   <span class="muted">{{ feat }}</span>
                 </li>
               </ul>
+              <p v-else-if="isAdmin" class="mt-2 text-xs muted">Belum ada fitur utama. Klik Edit untuk menambahkan.</p>
             </section>
 
-            <section v-if="project.technologies?.length" class="card p-6">
-              <h2 class="font-display text-xl font-bold">Technology Stack</h2>
-              <div class="mt-4 flex flex-wrap gap-2">
+            <section v-if="project.technologies?.length || isAdmin" class="card p-6">
+              <div class="flex items-center justify-between gap-2">
+                <h2 class="font-display text-xl font-bold">Technology Stack</h2>
+                <button
+                  v-if="isAdmin"
+                  type="button"
+                  class="btn-outline !px-2.5 !py-1 !text-xs"
+                  @click="openEditor('technologies')"
+                >
+                  Edit
+                </button>
+              </div>
+              <div v-if="project.technologies?.length" class="mt-4 flex flex-wrap gap-2">
                 <TechnologyBadge v-for="tech in project.technologies" :key="tech" :label="tech" />
               </div>
+              <p v-else-if="isAdmin" class="mt-2 text-xs muted">Belum ada teknologi. Klik Edit untuk menambahkan.</p>
             </section>
           </div>
         </div>
@@ -385,6 +462,17 @@ async function removeContributor(c) {
         </a>
       </div>
     </BaseModal>
+
+    <!-- Project Section Edit Modal (Admin only) -->
+    <ProjectSectionModal
+      v-if="editor && isAdmin && project"
+      :key="`${project.id}-${editor}`"
+      :section="editor"
+      :project="project"
+      :saving="saving"
+      @close="editor = null"
+      @save="saveProjectSection"
+    />
 
     <!-- Contributor Management Modal (Admin only) -->
     <ContributorModal
