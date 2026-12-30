@@ -1,268 +1,566 @@
 <script setup>
 import { ref, computed } from 'vue'
-import { getMember, endorseSkill, updateMember } from '../services/api'
+import {
+  getMember,
+  getProjects,
+  getProjectMembers,
+  getMembers,
+  endorseSkill,
+  patchMember
+} from '../services/api'
 import { useAuth } from '../composables/useAuth'
 import { useToast } from '../composables/useToast'
-import { allProjects, applyEndorse } from '../logic'
+import { applyEndorse, getInitials, enrichProjects, getProjectsForMember } from '../logic'
 import StateBox from '../components/StateBox.vue'
 import ProjectCard from '../components/ProjectCard.vue'
+import CategoryBadge from '../components/CategoryBadge.vue'
+import TechnologyBadge from '../components/TechnologyBadge.vue'
 import ContactModal from '../components/ContactModal.vue'
 import CvSectionModal from '../components/CvSectionModal.vue'
+
 const props = defineProps({ id: String })
 const { isAdmin, logout } = useAuth()
 const { push } = useToast()
-const m = ref(null), loading = ref(true), error = ref(false), contact = ref(false), busy = ref(false)
-const editor = ref(null), saving = ref(false)
+
+const member = ref(null)
+const allMembers = ref([])
+const allProjects = ref([])
+const allRelations = ref([])
+const loading = ref(true)
+const error = ref(false)
+const errorMessage = ref('')
+const contactOpen = ref(false)
+const busy = ref(false)
+const editor = ref(null)
+const saving = ref(false)
+
 const key = `endorse-${props.id}`
 const mine = ref(JSON.parse(localStorage.getItem(key) || '[]'))
-const projects = computed(() => m.value ? allProjects([m.value]) : [])
-const aboutList = computed(() => {
-  if (!m.value) return []
-  if (m.value.aboutParagraphs?.length) return m.value.aboutParagraphs
-  return m.value.about ? [m.value.about] : []
+
+const memberProjects = computed(() => {
+  if (!member.value) return []
+  const related = getProjectsForMember(member.value.id, allProjects.value, allRelations.value)
+  return enrichProjects(related, allRelations.value, allMembers.value)
 })
+
+const aboutList = computed(() => {
+  if (!member.value) return []
+  if (member.value.aboutParagraphs?.length) return member.value.aboutParagraphs
+  return member.value.about ? [member.value.about] : []
+})
+
 async function load() {
-  loading.value = true; error.value = false
-  try { m.value = await getMember(props.id) } catch { error.value = true }
-  loading.value = false
+  loading.value = true
+  error.value = false
+  errorMessage.value = ''
+  try {
+    const [m, projects, relations, members] = await Promise.all([
+      getMember(props.id),
+      getProjects(),
+      getProjectMembers(),
+      getMembers()
+    ])
+    member.value = m
+    allProjects.value = projects
+    allRelations.value = relations
+    allMembers.value = members
+  } catch (err) {
+    error.value = true
+    errorMessage.value = err?.response?.status === 404
+      ? 'Profil anggota tidak ditemukan.'
+      : 'Gagal memuat profil dari JSON Server. Pastikan API berjalan di http://localhost:3001.'
+  } finally {
+    loading.value = false
+  }
 }
 load()
-async function toggle(name) {
+
+async function toggleEndorse(name) {
+  if (!member.value) return
   const on = mine.value.includes(name)
   busy.value = true
   try {
-    await endorseSkill(props.id, name, on ? -1 : 1)
-    m.value.skills = applyEndorse(m.value.skills, name, on ? -1 : 1)
+    const delta = on ? -1 : 1
+    await endorseSkill(member.value.id, name, delta)
+    member.value.skills = applyEndorse(member.value.skills, name, delta)
     mine.value = on ? mine.value.filter(n => n !== name) : [...mine.value, name]
     localStorage.setItem(key, JSON.stringify(mine.value))
-    push(on ? `Endorse ${name} dibatalkan` : `Kamu endorse ${name}`)
-  } catch { push('Gagal menyimpan endorse', 'error') }
-  busy.value = false
+    push(on ? `Endorse ${name} dibatalkan` : `Kamu mendukung skill ${name}`)
+  } catch {
+    push('Gagal menyimpan endorse ke API', 'error')
+  } finally {
+    busy.value = false
+  }
 }
+
 const openEditor = (section, itemIndex = -1) => {
   if (!isAdmin.value) return
   editor.value = { section, itemIndex }
 }
+
 async function saveSection(patch) {
-  if (!isAdmin.value || !m.value) return
+  if (!isAdmin.value || !member.value) return
   saving.value = true
   try {
-    const updated = await updateMember({ ...m.value, ...patch })
-    m.value = updated
+    const updated = await patchMember(member.value.id, patch)
+    member.value = updated
     editor.value = null
-    push('Perubahan CV disimpan')
-  } catch { push('Gagal menyimpan perubahan ke API', 'error') }
-  saving.value = false
+    push('Perubahan profil disimpan')
+  } catch {
+    push('Gagal menyimpan perubahan ke API', 'error')
+  } finally {
+    saving.value = false
+  }
 }
+
 async function removeItem(field, index, label) {
-  if (!isAdmin.value || !m.value) return
+  if (!isAdmin.value || !member.value) return
   if (!confirm(`Hapus "${label}"?`)) return
   saving.value = true
   try {
-    const list = (m.value[field] || []).filter((_, i) => i !== index)
-    const updated = await updateMember({ ...m.value, [field]: list })
-    m.value = updated
+    const list = (member.value[field] || []).filter((_, i) => i !== index)
+    const updated = await patchMember(member.value.id, { [field]: list })
+    member.value = updated
     push('Data dihapus')
-  } catch { push('Gagal menghapus data di API', 'error') }
-  saving.value = false
+  } catch {
+    push('Gagal menghapus data di API', 'error')
+  } finally {
+    saving.value = false
+  }
 }
 </script>
+
 <template>
-  <StateBox :loading="loading" :error="error" :empty="!m" @retry="load">
-    <div v-if="m" class="space-y-4">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <router-link to="/tim" class="btn-ghost -ml-2">← Kembali ke daftar tim</router-link>
-        <div v-if="isAdmin" class="flex flex-wrap items-center gap-2 rounded-xl border border-li/25 bg-li/5 px-3 py-1.5 text-xs dark:border-sun/30 dark:bg-sun/10">
-          <span class="font-semibold text-li dark:text-sun">Mode Admin</span>
-          <span class="hidden opacity-75 sm:inline">· Klik Edit / Tambah di tiap kontainer</span>
-          <router-link to="/admin" class="btn-outline !px-2.5 !py-0.5 !text-xs">Panel Admin</router-link>
-          <button class="btn-ghost !px-2 !py-0.5 !text-xs" @click="logout">Keluar</button>
+  <StateBox
+    :loading="loading"
+    :error="error"
+    :error-message="errorMessage"
+    :empty="!member"
+    loading-variant="text"
+    empty-title="Anggota tidak ditemukan"
+    @retry="load"
+  >
+    <div v-if="member" class="space-y-6">
+      <!-- Top Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <router-link to="/tim" class="btn-ghost -ml-2 !text-xs">← Kembali ke daftar tim</router-link>
+        <div
+          v-if="isAdmin"
+          class="flex flex-wrap items-center gap-2 rounded-xl border border-gold-500/30 bg-gold-500/10 px-3.5 py-1.5 text-xs"
+        >
+          <span class="font-semibold text-gold-600 dark:text-gold-300">Mode Admin</span>
+          <span class="hidden muted sm:inline">· Klik Edit / + Tambah di tiap bagian</span>
+          <router-link to="/admin" class="btn-outline !px-2.5 !py-1 !text-xs">Panel Admin</router-link>
+          <button type="button" class="btn-ghost !px-2 !py-1 !text-xs" @click="logout">Keluar</button>
         </div>
       </div>
 
-      <div class="grid gap-4 lg:grid-cols-[320px_1fr]">
-        <aside class="min-w-0 space-y-4">
-          <div class="card p-5">
-            <div class="flex items-start justify-between gap-2">
-              <img v-if="m.photo" :src="m.photo" :alt="`Foto ${m.name}`" class="h-24 w-24 rounded-3xl object-cover" />
-              <span v-else class="grid h-24 w-24 place-items-center rounded-3xl bg-li text-4xl font-bold text-sun">{{ m.name[0] }}</span>
-              <button v-if="isAdmin" class="btn-outline !px-2.5 !py-1 !text-xs" @click="openEditor('profile')">Edit</button>
+      <!-- Profile Header Card -->
+      <section class="card relative overflow-hidden p-6 sm:p-8">
+        <div
+          class="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-r from-plum-800/80 via-plum-700/60 to-gold-500/15 dark:from-plum-800/90 dark:via-plum-700/40 dark:to-gold-400/10"
+          aria-hidden="true"
+        />
+        <div class="relative flex flex-col gap-5 sm:flex-row sm:items-end">
+          <img
+            v-if="member.photo"
+            :src="member.photo"
+            :alt="`Foto ${member.name}`"
+            class="h-24 w-24 shrink-0 rounded-3xl border-4 border-white object-cover object-top shadow-md sm:h-28 sm:w-28 dark:border-surface-cardDark"
+          />
+          <span
+            v-else
+            class="grid h-24 w-24 shrink-0 place-items-center rounded-3xl border-4 border-white bg-gradient-to-br from-plum-700 to-plum-900 font-display text-3xl font-bold text-gold-300 shadow-md sm:h-28 sm:w-28 dark:border-surface-cardDark"
+          >
+            {{ getInitials(member.name) }}
+          </span>
+
+          <div class="min-w-0 flex-1 sm:pb-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <CategoryBadge :label="member.category || member.role" accent="gold" />
+              <span v-if="member.location" class="text-xs muted">· {{ member.location }}</span>
             </div>
-            <h1 class="mt-3 font-display text-2xl font-bold leading-snug">{{ m.name }}</h1>
-            <p class="font-medium text-li dark:text-sun">{{ m.role }}</p>
-            <p v-if="m.headline" class="mt-1 text-xs opacity-75">{{ m.headline }}</p>
-            <p v-if="!m.aboutParagraphs?.length && m.about" class="mt-3 text-sm leading-relaxed">{{ m.about }}</p>
-            <dl v-if="m.quickInfo?.length" class="mt-4 space-y-2 rounded-xl border border-black/10 bg-black/[0.02] p-3 text-xs dark:border-white/10 dark:bg-white/[0.03]">
-              <div v-for="q in m.quickInfo" :key="q.label" class="border-b border-black/5 pb-2 last:border-none last:pb-0 dark:border-white/5">
-                <dt class="text-[10px] font-semibold uppercase tracking-wider opacity-60">{{ q.label }}</dt>
+            <h1 class="mt-2 font-display text-2xl font-bold leading-tight sm:text-4xl">
+              {{ member.name }}
+            </h1>
+            <p class="mt-1 text-sm font-medium text-plum-700 sm:text-base dark:text-gold-300">
+              {{ member.role }}
+            </p>
+            <p v-if="member.headline" class="mt-1 text-xs muted sm:text-sm">{{ member.headline }}</p>
+          </div>
+
+          <div class="flex shrink-0 flex-wrap gap-2">
+            <button type="button" class="btn-primary" @click="contactOpen = true">Hubungi</button>
+            <a
+              v-if="member.github"
+              :href="member.github"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-outline"
+            >
+              GitHub ↗
+            </a>
+            <a
+              v-if="member.linkedin"
+              :href="member.linkedin"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-outline"
+            >
+              LinkedIn ↗
+            </a>
+            <button
+              v-if="isAdmin"
+              type="button"
+              class="btn-ghost border divider !text-xs"
+              @click="openEditor('profile')"
+            >
+              Edit Profil
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Main Grid -->
+      <div class="grid gap-6 lg:grid-cols-[320px_1fr]">
+        <!-- Sidebar -->
+        <aside class="min-w-0 space-y-5">
+          <!-- Contact & Quick Info -->
+          <div class="card space-y-4 p-5">
+            <h2 class="font-display text-base font-bold">Informasi Ringkas</h2>
+            <dl v-if="member.quickInfo?.length" class="space-y-2.5 text-xs">
+              <div
+                v-for="q in member.quickInfo"
+                :key="q.label"
+                class="border-b divider pb-2 last:border-none last:pb-0"
+              >
+                <dt class="text-[10px] font-semibold uppercase tracking-wider muted">{{ q.label }}</dt>
                 <dd class="mt-0.5 font-semibold">{{ q.value }}</dd>
               </div>
             </dl>
-            <div v-if="m.location || m.email || m.phone" class="mt-3 space-y-1 text-xs opacity-80">
-              <p v-if="m.location && !m.quickInfo?.length">{{ m.location }}</p>
-              <p v-if="m.email" class="break-all">{{ m.email }}</p>
-              <p v-if="m.phone">{{ m.phone }}</p>
-            </div>
-            <div class="mt-4 flex flex-wrap gap-2">
-              <button class="btn-primary" @click="contact = true">Hubungi</button>
-              <a v-if="m.linkedin" :href="m.linkedin" target="_blank" rel="noopener" class="btn-outline">LinkedIn</a>
-              <a v-if="m.github" :href="m.github" target="_blank" rel="noopener" class="btn-outline">GitHub</a>
+
+            <div class="space-y-2 text-xs">
+              <div v-if="member.email" class="flex flex-col">
+                <span class="text-[10px] font-semibold uppercase tracking-wider muted">Email</span>
+                <a :href="`mailto:${member.email}`" class="mt-0.5 break-all font-medium hover:text-plum-700 hover:underline dark:hover:text-gold-300">
+                  {{ member.email }}
+                </a>
+              </div>
+              <div v-if="member.phone" class="flex flex-col">
+                <span class="text-[10px] font-semibold uppercase tracking-wider muted">Telepon</span>
+                <span class="mt-0.5 font-medium">{{ member.phone }}</span>
+              </div>
+              <div v-if="member.location && !member.quickInfo?.length" class="flex flex-col">
+                <span class="text-[10px] font-semibold uppercase tracking-wider muted">Lokasi</span>
+                <span class="mt-0.5 font-medium">{{ member.location }}</span>
+              </div>
+              <div class="flex flex-col pt-1">
+                <span class="text-[10px] font-semibold uppercase tracking-wider muted">Proyek Terkait</span>
+                <span class="mt-0.5 font-semibold text-plum-700 dark:text-gold-400">
+                  {{ memberProjects.length }} proyek terhubung
+                </span>
+              </div>
             </div>
           </div>
 
+          <!-- Skills & Endorse -->
           <div class="card p-5">
             <div class="flex items-center justify-between gap-2">
-              <h2 class="font-semibold">Skill &amp; Endorse</h2>
-              <button v-if="isAdmin" class="btn-outline !px-2.5 !py-1 !text-xs" @click="openEditor('skills')">Edit</button>
-            </div>
-            <p class="mt-1 text-xs opacity-70">Endorse = dukungan bahwa skill ini memang dikuasai. Klik lagi untuk membatalkan.</p>
-            <p v-if="!m.skills?.length" class="mt-3 text-xs opacity-60">Belum ada skill.</p>
-            <div v-for="s in m.skills" :key="s.name" class="mt-3 flex items-center justify-between gap-2 text-sm">
-              <span class="min-w-0">
-                <span class="font-medium">{{ s.name }}</span> ({{ s.endorsements }})
-                <span v-if="s.desc" class="block text-xs opacity-70">{{ s.desc }}</span>
-              </span>
-              <button :disabled="busy" :aria-pressed="mine.includes(s.name)" :class="mine.includes(s.name) ? 'btn-primary shrink-0' : 'btn-outline shrink-0'" @click="toggle(s.name)">
-                {{ mine.includes(s.name) ? 'Batalkan' : 'Endorse' }}
+              <h2 class="font-display text-base font-bold">Skill &amp; Endorse</h2>
+              <button
+                v-if="isAdmin"
+                type="button"
+                class="btn-outline !px-2.5 !py-1 !text-xs"
+                @click="openEditor('skills')"
+              >
+                Edit
               </button>
+            </div>
+            <p class="mt-1 text-xs muted">Klik Endorse untuk memberi dukungan pada keahlian anggota ini.</p>
+
+            <p v-if="!member.skills?.length" class="mt-4 text-xs muted">Belum ada skill tercatat.</p>
+            <div v-else class="mt-4 space-y-3">
+              <div
+                v-for="s in member.skills"
+                :key="s.name"
+                class="rounded-xl border divider p-3"
+              >
+                <div class="flex items-start justify-between gap-2">
+                  <div class="min-w-0">
+                    <p class="text-sm font-semibold leading-snug">{{ s.name }}</p>
+                    <p v-if="s.desc" class="mt-0.5 text-[11px] leading-relaxed muted">{{ s.desc }}</p>
+                  </div>
+                  <button
+                    type="button"
+                    :disabled="busy"
+                    :aria-pressed="mine.includes(s.name)"
+                    class="shrink-0 rounded-lg px-2.5 py-1 text-[11px] font-semibold transition"
+                    :class="
+                      mine.includes(s.name)
+                        ? 'bg-plum-700 text-white dark:bg-gold-500 dark:text-[#16111D]'
+                        : 'border divider muted hover:border-plum-400/50 hover:text-plum-800 dark:hover:border-gold-400/40 dark:hover:text-gold-300'
+                    "
+                    @click="toggleEndorse(s.name)"
+                  >
+                    {{ mine.includes(s.name) ? '✓ ' : '+ ' }}{{ s.endorsements || 0 }}
+                  </button>
+                </div>
+                <div v-if="s.level" class="mt-2 h-1.5 overflow-hidden rounded-full bg-black/[0.06] dark:bg-white/[0.08]">
+                  <div
+                    class="h-full rounded-full bg-plum-600 dark:bg-gold-400"
+                    :style="{ width: `${Math.min(100, Math.max(0, Number(s.level) || 0))}%` }"
+                  />
+                </div>
+              </div>
             </div>
           </div>
         </aside>
 
-        <div class="min-w-0 space-y-4">
-          <section v-if="m.aboutParagraphs?.length || m.highlights?.length || isAdmin" class="card p-5">
+        <!-- Main Content -->
+        <div class="min-w-0 space-y-6">
+          <!-- About -->
+          <section v-if="aboutList.length || member.highlights?.length || isAdmin" class="card p-6">
             <div class="flex items-center justify-between gap-2">
-              <h2 class="font-display text-xl font-bold">Tentang Saya</h2>
-              <button v-if="isAdmin" class="btn-outline !px-2.5 !py-1 !text-xs" @click="openEditor('about')">Edit</button>
+              <h2 class="font-display text-xl font-bold">Tentang</h2>
+              <button
+                v-if="isAdmin"
+                type="button"
+                class="btn-outline !px-2.5 !py-1 !text-xs"
+                @click="openEditor('about')"
+              >
+                Edit
+              </button>
             </div>
-            <div v-if="aboutList.length" class="mt-3 space-y-3 text-sm leading-relaxed opacity-90">
+            <div v-if="aboutList.length" class="mt-3 space-y-3 text-sm leading-relaxed muted">
               <p v-for="(para, idx) in aboutList" :key="idx">{{ para }}</p>
             </div>
-            <p v-else-if="isAdmin" class="mt-2 text-xs opacity-60">Belum ada deskripsi Tentang Saya. Klik Edit untuk mengisi.</p>
-            <div v-if="m.highlights?.length" class="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
-              <div v-for="h in m.highlights" :key="h.label" class="rounded-xl border border-black/10 p-3 dark:border-white/10">
-                <p class="font-display text-xl font-bold text-li dark:text-sun">{{ h.value }}</p>
+            <p v-else-if="isAdmin" class="mt-2 text-xs muted">Belum ada deskripsi. Klik Edit untuk mengisi.</p>
+
+            <div v-if="member.highlights?.length" class="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
+              <div
+                v-for="h in member.highlights"
+                :key="h.label"
+                class="rounded-xl border divider bg-black/[0.015] p-3.5 dark:bg-white/[0.02]"
+              >
+                <p class="font-display text-xl font-bold text-plum-700 dark:text-gold-400">{{ h.value }}</p>
                 <p class="mt-1 text-xs font-semibold">{{ h.label }}</p>
-                <p v-if="h.sub" class="mt-0.5 text-[11px] opacity-70">{{ h.sub }}</p>
+                <p v-if="h.sub" class="mt-0.5 text-[11px] muted">{{ h.sub }}</p>
               </div>
             </div>
           </section>
 
-          <section v-if="m.experience?.length || isAdmin" class="card p-5">
-            <div class="flex items-center justify-between gap-2">
-              <h2 class="font-display text-xl font-bold">Pengalaman Kerja, Akademik &amp; Organisasi</h2>
-              <button v-if="isAdmin" class="btn-outline !px-2.5 !py-1 !text-xs" @click="openEditor('experience')">+ Tambah</button>
+          <!-- Portfolio Projects (from projectMembers relation API) -->
+          <section class="card p-6">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 class="font-display text-xl font-bold">Portofolio Proyek</h2>
+                <p class="mt-0.5 text-xs muted">
+                  Seluruh proyek yang memiliki relasi dengan {{ member.name }} (individual &amp; kolaboratif).
+                </p>
+              </div>
+              <div class="flex items-center gap-2">
+                <CategoryBadge :label="`${memberProjects.length} Proyek`" accent="gold" />
+                <router-link v-if="isAdmin" to="/admin" class="btn-outline !px-2.5 !py-1 !text-xs">
+                  Kelola Proyek
+                </router-link>
+              </div>
             </div>
-            <p v-if="!m.experience?.length && isAdmin" class="mt-2 text-xs opacity-60">Belum ada pengalaman. Klik + Tambah untuk menambahkan.</p>
-            <div v-if="m.experience?.length" class="mt-4 space-y-4">
-              <article v-for="(e, idx) in m.experience" :key="`${e.title}-${idx}`" class="rounded-xl border border-black/10 p-4 text-sm dark:border-white/10">
-                <div class="flex flex-wrap items-start justify-between gap-2">
-                  <div>
-                    <h3 class="font-semibold text-base">{{ e.title }}</h3>
-                    <p v-if="e.org" class="font-medium text-li dark:text-sun">{{ e.org }}</p>
-                  </div>
-                  <div class="flex flex-wrap items-center gap-1.5 text-xs">
-                    <span v-if="e.period" class="rounded-full border border-black/10 px-2.5 py-0.5 dark:border-white/15">{{ e.period }}</span>
-                    <span v-if="e.location" class="opacity-70">{{ e.location }}</span>
-                    <span v-if="e.type" class="chip">{{ e.type }}</span>
-                  </div>
-                </div>
-                <p v-if="e.desc" class="mt-2 leading-relaxed opacity-85">{{ e.desc }}</p>
-                <ul v-if="e.points?.length" class="mt-2 list-disc space-y-1 pl-5 opacity-85">
-                  <li v-for="(pt, pIdx) in e.points" :key="pIdx">{{ pt }}</li>
-                </ul>
-                <div v-if="e.tags?.length" class="mt-3 flex flex-wrap gap-1.5">
-                  <span v-for="tag in e.tags" :key="tag" class="chip">{{ tag }}</span>
-                </div>
-                <div v-if="isAdmin" class="mt-3 flex justify-end gap-2 border-t border-black/5 pt-2 dark:border-white/10">
-                  <button class="btn-ghost !px-2.5 !py-1 !text-xs" @click="openEditor('experience', idx)">Edit</button>
-                  <button class="btn-ghost !px-2.5 !py-1 !text-xs text-red-600" :disabled="saving" @click="removeItem('experience', idx, e.title)">Hapus</button>
-                </div>
-              </article>
+
+            <div v-if="memberProjects.length" class="mt-5 grid gap-4 sm:grid-cols-2">
+              <div v-for="p in memberProjects" :key="p.id" class="flex flex-col gap-2">
+                <ProjectCard :project="p" />
+                <p v-if="p.memberRelation?.contributionRole" class="px-1 text-[11px] muted">
+                  Peran: <b class="text-plum-700 dark:text-gold-300">{{ p.memberRelation.contributionRole }}</b>
+                </p>
+              </div>
             </div>
+            <p v-else class="mt-4 rounded-xl border border-dashed divider p-6 text-center text-sm muted">
+              Belum ada proyek yang terhubung dengan anggota ini.
+            </p>
           </section>
 
-          <section v-if="projects.length || isAdmin" class="card p-5">
-            <div class="flex items-center justify-between gap-2">
-              <h2 class="font-display text-xl font-bold">Portofolio Proyek</h2>
-              <button v-if="isAdmin" class="btn-outline !px-2.5 !py-1 !text-xs" @click="openEditor('projects')">+ Tambah</button>
-            </div>
-            <p v-if="!projects.length && isAdmin" class="mt-2 text-xs opacity-60">Belum ada proyek. Klik + Tambah untuk menambahkan.</p>
-            <div v-if="projects.length" class="mt-4 grid gap-4 sm:grid-cols-2">
-              <ProjectCard v-for="(p, idx) in projects" :key="p.id" :project="p">
-                <template v-if="isAdmin" #admin>
-                  <button class="btn-ghost ml-auto !px-2 !py-1 !text-xs" @click="openEditor('projects', idx)">Edit</button>
-                  <button class="btn-ghost !px-2 !py-1 !text-xs text-red-600" :disabled="saving" @click="removeItem('projects', idx, p.title)">Hapus</button>
-                </template>
-              </ProjectCard>
-            </div>
-          </section>
-
-          <section v-if="m.skillGroups?.length || isAdmin" class="card p-5">
+          <!-- Skill Groups -->
+          <section v-if="member.skillGroups?.length || isAdmin" class="card p-6">
             <div class="flex items-center justify-between gap-2">
               <h2 class="font-display text-xl font-bold">Keahlian &amp; Bahasa</h2>
-              <button v-if="isAdmin" class="btn-outline !px-2.5 !py-1 !text-xs" @click="openEditor('skillGroups')">Edit</button>
+              <button
+                v-if="isAdmin"
+                type="button"
+                class="btn-outline !px-2.5 !py-1 !text-xs"
+                @click="openEditor('skillGroups')"
+              >
+                Edit
+              </button>
             </div>
-            <p v-if="!m.skillGroups?.length && isAdmin" class="mt-2 text-xs opacity-60">Belum ada kelompok Keahlian &amp; Bahasa. Klik Edit untuk menambahkan.</p>
-            <div v-if="m.skillGroups?.length" class="mt-4 grid gap-4 md:grid-cols-3">
-              <div v-for="g in m.skillGroups" :key="g.title" class="rounded-xl border border-black/10 p-4 dark:border-white/10">
-                <h3 class="font-semibold">{{ g.title }}</h3>
-                <p v-if="g.desc" class="mt-1 text-xs leading-relaxed opacity-75">{{ g.desc }}</p>
+            <p v-if="!member.skillGroups?.length && isAdmin" class="mt-2 text-xs muted">
+              Belum ada kategori keahlian. Klik Edit untuk menambahkan.
+            </p>
+            <div v-if="member.skillGroups?.length" class="mt-4 grid gap-4 md:grid-cols-3">
+              <div v-for="g in member.skillGroups" :key="g.title" class="rounded-xl border divider p-4">
+                <h3 class="font-display text-sm font-bold">{{ g.title }}</h3>
+                <p v-if="g.desc" class="mt-1 text-xs leading-relaxed muted">{{ g.desc }}</p>
                 <ul class="mt-3 space-y-2 text-xs">
-                  <li v-for="item in g.items" :key="item.name" class="flex items-center justify-between gap-2 rounded-lg border border-black/10 px-2.5 py-2 dark:border-white/10">
+                  <li
+                    v-for="item in g.items"
+                    :key="item.name"
+                    class="flex items-center justify-between gap-2 rounded-lg border divider px-2.5 py-2"
+                  >
                     <span class="font-medium">{{ item.name }}</span>
-                    <span v-if="item.tag" class="shrink-0 font-semibold text-li dark:text-sun">{{ item.tag }}</span>
+                    <span v-if="item.tag" class="shrink-0 font-semibold text-plum-700 dark:text-gold-400">
+                      {{ item.tag }}
+                    </span>
                   </li>
                 </ul>
               </div>
             </div>
           </section>
 
-          <section v-if="m.education?.length || isAdmin" class="card p-5">
+          <!-- Experience -->
+          <section v-if="member.experience?.length || isAdmin" class="card p-6">
             <div class="flex items-center justify-between gap-2">
-              <h2 class="font-display text-xl font-bold">Pendidikan</h2>
-              <button v-if="isAdmin" class="btn-outline !px-2.5 !py-1 !text-xs" @click="openEditor('education')">+ Tambah</button>
+              <h2 class="font-display text-xl font-bold">Pengalaman</h2>
+              <button
+                v-if="isAdmin"
+                type="button"
+                class="btn-outline !px-2.5 !py-1 !text-xs"
+                @click="openEditor('experience')"
+              >
+                + Tambah
+              </button>
             </div>
-            <p v-if="!m.education?.length && isAdmin" class="mt-2 text-xs opacity-60">Belum ada riwayat pendidikan. Klik + Tambah untuk menambahkan.</p>
-            <div v-for="(e, idx) in m.education" :key="`${e.title}-${idx}`" class="mt-3 flex flex-wrap items-start justify-between gap-2 border-b border-black/5 pb-3 text-sm last:border-none last:pb-0 dark:border-white/10">
-              <div class="min-w-0 flex-1">
-                <b>{{ e.title }}</b>
-                <p class="text-li dark:text-sun">{{ [e.org, e.period].filter(Boolean).join(' · ') }}</p>
-                <p v-if="e.desc" class="mt-1 opacity-75">{{ e.desc }}</p>
-              </div>
-              <div v-if="isAdmin" class="flex shrink-0 gap-1">
-                <button class="btn-ghost !px-2 !py-1 !text-xs" @click="openEditor('education', idx)">Edit</button>
-                <button class="btn-ghost !px-2 !py-1 !text-xs text-red-600" :disabled="saving" @click="removeItem('education', idx, e.title)">Hapus</button>
-              </div>
+            <p v-if="!member.experience?.length && isAdmin" class="mt-2 text-xs muted">
+              Belum ada pengalaman. Klik + Tambah untuk menambahkan.
+            </p>
+            <div v-if="member.experience?.length" class="mt-4 space-y-4">
+              <article
+                v-for="(e, idx) in member.experience"
+                :key="`${e.title}-${idx}`"
+                class="rounded-xl border divider p-4 text-sm"
+              >
+                <div class="flex flex-wrap items-start justify-between gap-2">
+                  <div>
+                    <h3 class="font-display text-base font-bold">{{ e.title }}</h3>
+                    <p v-if="e.org" class="text-xs font-medium text-plum-700 dark:text-gold-300">{{ e.org }}</p>
+                  </div>
+                  <div class="flex flex-wrap items-center gap-1.5 text-xs">
+                    <span v-if="e.period" class="rounded-full border divider px-2.5 py-0.5 muted">{{ e.period }}</span>
+                    <CategoryBadge v-if="e.type" :label="e.type" accent="plum" />
+                  </div>
+                </div>
+                <p v-if="e.location" class="mt-1 text-xs muted">{{ e.location }}</p>
+                <p v-if="e.desc" class="mt-2 leading-relaxed muted">{{ e.desc }}</p>
+                <ul v-if="e.points?.length" class="mt-2 list-disc space-y-1 pl-5 text-xs leading-relaxed muted">
+                  <li v-for="(pt, pIdx) in e.points" :key="pIdx">{{ pt }}</li>
+                </ul>
+                <div v-if="e.tags?.length" class="mt-3 flex flex-wrap gap-1.5">
+                  <TechnologyBadge v-for="tag in e.tags" :key="tag" :label="tag" />
+                </div>
+                <div v-if="isAdmin" class="mt-3 flex justify-end gap-2 border-t divider pt-2">
+                  <button type="button" class="btn-ghost !px-2.5 !py-1 !text-xs" @click="openEditor('experience', idx)">Edit</button>
+                  <button
+                    type="button"
+                    class="btn-ghost !px-2.5 !py-1 !text-xs text-red-500"
+                    :disabled="saving"
+                    @click="removeItem('experience', idx, e.title)"
+                  >
+                    Hapus
+                  </button>
+                </div>
+              </article>
             </div>
           </section>
 
-          <section v-if="m.certifications?.length || isAdmin" class="card p-5">
-            <div class="flex items-center justify-between gap-2">
-              <h2 class="font-display text-xl font-bold">Sertifikasi</h2>
-              <button v-if="isAdmin" class="btn-outline !px-2.5 !py-1 !text-xs" @click="openEditor('certifications')">+ Tambah</button>
-            </div>
-            <p v-if="!m.certifications?.length && isAdmin" class="mt-2 text-xs opacity-60">Belum ada sertifikasi. Klik + Tambah untuk menambahkan.</p>
-            <div v-for="(c, idx) in m.certifications" :key="`${c.title}-${idx}`" class="mt-3 flex flex-wrap items-start justify-between gap-2 border-b border-black/5 pb-3 text-sm last:border-none last:pb-0 dark:border-white/10">
-              <div class="min-w-0 flex-1">
-                <b>{{ c.title }}</b>
-                <p class="opacity-80">{{ c.org }}</p>
+          <!-- Education & Certifications Grid -->
+          <div class="grid gap-6 md:grid-cols-2">
+            <section v-if="member.education?.length || isAdmin" class="card p-6">
+              <div class="flex items-center justify-between gap-2">
+                <h2 class="font-display text-xl font-bold">Pendidikan</h2>
+                <button
+                  v-if="isAdmin"
+                  type="button"
+                  class="btn-outline !px-2.5 !py-1 !text-xs"
+                  @click="openEditor('education')"
+                >
+                  + Tambah
+                </button>
               </div>
-              <div v-if="isAdmin" class="flex shrink-0 gap-1">
-                <button class="btn-ghost !px-2 !py-1 !text-xs" @click="openEditor('certifications', idx)">Edit</button>
-                <button class="btn-ghost !px-2 !py-1 !text-xs text-red-600" :disabled="saving" @click="removeItem('certifications', idx, c.title)">Hapus</button>
+              <p v-if="!member.education?.length && isAdmin" class="mt-2 text-xs muted">Belum ada data pendidikan.</p>
+              <div
+                v-for="(e, idx) in member.education"
+                :key="`${e.title}-${idx}`"
+                class="mt-4 border-b divider pb-3 text-sm last:border-none last:pb-0"
+              >
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <p class="font-semibold">{{ e.title }}</p>
+                    <p class="text-xs text-plum-700 dark:text-gold-300">
+                      {{ [e.org, e.period].filter(Boolean).join(' · ') }}
+                    </p>
+                    <p v-if="e.desc" class="mt-1 text-xs muted">{{ e.desc }}</p>
+                  </div>
+                  <div v-if="isAdmin" class="flex shrink-0 gap-1">
+                    <button type="button" class="btn-ghost !px-2 !py-1 !text-xs" @click="openEditor('education', idx)">Edit</button>
+                    <button
+                      type="button"
+                      class="btn-ghost !px-2 !py-1 !text-xs text-red-500"
+                      :disabled="saving"
+                      @click="removeItem('education', idx, e.title)"
+                    >
+                      Hapus
+                    </button>
+                  </div>
+                </div>
               </div>
-            </div>
-          </section>
+            </section>
+
+            <section v-if="member.certifications?.length || isAdmin" class="card p-6">
+              <div class="flex items-center justify-between gap-2">
+                <h2 class="font-display text-xl font-bold">Sertifikasi</h2>
+                <button
+                  v-if="isAdmin"
+                  type="button"
+                  class="btn-outline !px-2.5 !py-1 !text-xs"
+                  @click="openEditor('certifications')"
+                >
+                  + Tambah
+                </button>
+              </div>
+              <p v-if="!member.certifications?.length" class="mt-3 text-xs muted">
+                Belum ada sertifikasi yang ditambahkan.
+              </p>
+              <div
+                v-for="(c, idx) in member.certifications"
+                :key="`${c.title}-${idx}`"
+                class="mt-4 flex items-start justify-between gap-2 border-b divider pb-3 text-sm last:border-none last:pb-0"
+              >
+                <div>
+                  <p class="font-semibold">{{ c.title }}</p>
+                  <p class="text-xs muted">{{ c.org }}</p>
+                </div>
+                <div v-if="isAdmin" class="flex shrink-0 gap-1">
+                  <button type="button" class="btn-ghost !px-2 !py-1 !text-xs" @click="openEditor('certifications', idx)">Edit</button>
+                  <button
+                    type="button"
+                    class="btn-ghost !px-2 !py-1 !text-xs text-red-500"
+                    :disabled="saving"
+                    @click="removeItem('certifications', idx, c.title)"
+                  >
+                    Hapus
+                  </button>
+                </div>
+              </div>
+            </section>
+          </div>
         </div>
       </div>
-      <ContactModal v-if="contact" :member="m" @close="contact = false" />
+
+      <ContactModal v-if="contactOpen" :member="member" @close="contactOpen = false" />
       <CvSectionModal
         v-if="editor && isAdmin"
         :key="`${editor.section}-${editor.itemIndex}`"
         :section="editor.section"
         :item-index="editor.itemIndex"
-        :member="m"
+        :member="member"
         :saving="saving"
         @close="editor = null"
         @save="saveSection"

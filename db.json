@@ -102,96 +102,6 @@
           "org": "System Analyst"
         }
       ],
-      "projects": [
-        {
-          "background": "Tugas besar mata kuliah Analisis Perancangan Sistem Informasi.",
-          "goal": "",
-          "contribution": "",
-          "image": "/reza/class-diagram.png",
-          "demo": "",
-          "github": "",
-          "id": "reza-apsi",
-          "title": "Proyek Tugas Besar: Analisis Perancangan Sistem Informasi",
-          "category": "System Analyst",
-          "desc": "Tugas besar mata kuliah Analisis Perancangan Sistem Informasi berupa pemodelan UML: class, activity, dan sequence diagram.",
-          "features": [
-            "Class diagram",
-            "Activity diagram",
-            "Sequence diagram"
-          ],
-          "stack": [
-            "UML"
-          ],
-          "color": "#0F766E",
-          "images": [
-            {
-              "src": "/reza/class-diagram.png",
-              "caption": "Class diagram"
-            },
-            {
-              "src": "/reza/activity-kurir.png",
-              "caption": "Activity diagram: kurir"
-            },
-            {
-              "src": "/reza/sequence-pengiriman.png",
-              "caption": "Sequence diagram: pengiriman produk akhir"
-            },
-            {
-              "src": "/reza/sequence-validasi.png",
-              "caption": "Sequence diagram: validasi"
-            },
-            {
-              "src": "/reza/sequence-menu-validasi.png",
-              "caption": "Sequence diagram: menu validasi"
-            }
-          ]
-        },
-        {
-          "background": "Latihan mata kuliah Pengembangan UI Lanjut.",
-          "goal": "",
-          "contribution": "",
-          "image": "",
-          "demo": "",
-          "github": "https://github.com/R3ZA2/belajar-vue",
-          "id": "reza-vue",
-          "title": "Gatherly (belajar-vue)",
-          "category": "Frontend",
-          "desc": "Latihan mata kuliah Pengembangan UI Lanjut: website event komunitas dengan Vue.",
-          "features": [
-            "Daftar dan detail event",
-            "Halaman kategori",
-            "Navigasi bertingkat dengan breadcrumb"
-          ],
-          "stack": [
-            "Vue 3",
-            "Vue Router",
-            "Pinia",
-            "Vite"
-          ],
-          "color": "#15803D"
-        },
-        {
-          "background": "Halaman CV daring yang memuat profil, pendidikan, dan pengalaman saya.",
-          "goal": "",
-          "contribution": "",
-          "image": "",
-          "demo": "",
-          "github": "https://github.com/R3ZA2/CV",
-          "id": "reza-cv",
-          "title": "Website CV Pribadi",
-          "category": "Frontend",
-          "desc": "Halaman CV satu halaman berisi kontak, pendidikan, keahlian, bahasa, dan pengalaman.",
-          "features": [
-            "Sidebar foto dan kontak",
-            "Riwayat kerja dan organisasi"
-          ],
-          "stack": [
-            "HTML",
-            "CSS"
-          ],
-          "color": "#C2410C"
-        }
-      ],
       "linkedin": ""
     },
     {
@@ -438,8 +348,7 @@
         {
           "title": "S1 Sistem Informasi (Semester 7)",
           "org": "Telkom University Jakarta",
-          "period": "2023 - sekarang "
-        
+          "period": "2023 - sekarang"
         },
         {
           "title": "SMK Mitra Industri MM2100",
@@ -457,132 +366,7 @@
           "period": "2010 - 2016"
         }
       ],
-      "certifications": [],
-      "projects": [
-        {
-          "id": "affan-fruvit",
-          "title": "Web Fruvit",
-          "category": "E-Commerce / Web",
-          "meta": "Fruvit",
-          "desc": "Website pemesanan produk buah segar Fruvit (Salad Buah Creamy Cheese, Susu Jelly, dan Buah Potong) yang dilengkapi katalog menu, keranjang belanja, cek pesanan, serta opsi pembayaran QRIS/Cash untuk pickup dan delivery.",
-          "background": "Website pemesanan produk buah segar Fruvit (Salad Buah Creamy Cheese, Susu Jelly, dan Buah Potong) untuk memudahkan pelanggan melihat menu dan melakukan pemesanan secara daring.",
-          "goal": "Menyediakan alur pemesanan produk buah segar yang praktis melalui katalog menu, keranjang belanja, cek pesanan, serta opsi pembayaran QRIS/Cash untuk pickup dan delivery.",
-          "contribution": " Pengembangan UI/UX dan fitur web menggunakan Laravel dan MySQL , Hosting website menggunakan vercel dan TiDB Cloud.",
-          "features": [
-            "Katalog menu (Salad Buah Creamy Cheese, Susu Jelly, dan Buah Potong)",
-            "Keranjang belanja",
-            "Cek pesanan",
-            "Opsi pembayaran QRIS/Cash untuk pickup dan delivery"
-          ],
-          "stack": [
-            "E-Commerce",
-            "Laravel",
-            "MySQL",
-            "UI/UX"
-          ],
-          "color": "#0F766E",
-          "image": "/affan/fruvit.png",
-          "demo": "https://fruvitid.vercel.app/",
-          "github": "https://github.com/DwitamaGalih/FRUVIT.ID"
-        },
-        {
-          "id": "affan-siar",
-          "title": "SIAR - Sistem Informasi Arsip & Routing",
-          "category": "Sistem Informasi",
-          "meta": "2026 · F.Psi UI",
-          "desc": "Platform pengelolaan arsip dan surat untuk Fakultas Psikologi Universitas Indonesia dengan fitur penomoran otomatis, pembuatan naskah, routing distribusi naskah, serta autentikasi Login SSO Fakultas dan email.",
-          "background": "Platform pengelolaan arsip dan surat untuk Fakultas Psikologi Universitas Indonesia agar pengelolaan naskah dan distribusinya berjalan terstruktur dan efisien.",
-          "goal": "Menyediakan penomoran otomatis, pembuatan naskah, dan routing distribusi naskah yang terintegrasi dengan autentikasi Login SSO Fakultas dan email.",
-          "contribution": "Pengembangan platform sistem informasi arsip & routing menggunakan Laravel.",
-          "features": [
-            "Penomoran surat otomatis",
-            "Pembuatan naskah",
-            "Routing distribusi naskah",
-            "Autentikasi Login SSO Fakultas dan email"
-          ],
-          "stack": [
-            "Sistem Informasi",
-            "Laravel",
-            "SSO Fakultas",
-            "Arsip & Routing"
-          ],
-          "color": "#047857",
-          "image": "/affan/siar.jpg",
-          "demo": "https://siar-psi-ui.vercel.app/",
-          "github": "https://github.com/Leitzch/SIAR"
-        },
-        {
-          "id": "affan-sikokin",
-          "title": "SI-KOKIN - Sistem Informasi Kontrak Kinerja",
-          "category": "Sistem Informasi",
-          "meta": "2026 · F.Psi UI",
-          "desc": "Portal terpadu untuk Fakultas Psikologi Universitas Indonesia yang mendukung perencanaan kontrak kinerja, penurunan target, serta evaluasi realisasi kinerja unit kerja dengan akses Login SSO UI.",
-          "background": "Portal terpadu untuk Fakultas Psikologi Universitas Indonesia guna mendukung pengelolaan kontrak kinerja di tingkat unit kerja.",
-          "goal": "Mendukung perencanaan kontrak kinerja, penurunan target, serta evaluasi realisasi kinerja unit kerja dengan akses Login SSO UI.",
-          "contribution": "Pengembangan portal monitoring kontrak kinerja menggunakan Laravel pada fitur cascanding kontrak kinerja.",
-          "features": [
-            "Perencanaan kontrak kinerja",
-            "Penurunan target unit kerja",
-            "Evaluasi realisasi kinerja unit kerja",
-            "Akses Login SSO UI"
-          ],
-          "stack": [
-            "Sistem Informasi",
-            "Laravel",
-            "SSO UI",
-            "Monitoring Kinerja"
-          ],
-          "color": "#115E59",
-          "image": "/affan/sikokin.png",
-          "demo": "https://si-kokin.vercel.app/",
-          "github": "https://github.com/Leitzch/Si-Kokin"
-        },
-        {
-          "id": "affan-wattcare",
-          "title": "WattCare - Aplikasi Monitoring Konsumsi Listrik",
-          "category": "Web App",
-          "meta": "2026 · PPL Kel. C",
-          "desc": "Aplikasi web berbasis Laravel 11 untuk memantau dan menganalisis penggunaan listrik rumah tangga, dilengkapi kalkulasi kWh harian, estimasi biaya PLN, emisi CO₂, grafik 7 hari, alert boros berbasis golongan VA, serta rekomendasi tips hemat energi.",
-          "background": "Proyek Perangkat Lunak (PPL) Kelompok C untuk membantu pengguna mencatat perangkat elektronik, memantau konsumsi listrik rumah tangga, serta menghitung estimasi biaya dan emisi CO₂ secara otomatis.",
-          "goal": "Menyediakan dashboard monitoring pemakaian listrik harian, grafik 7 hari, alert lonjakan konsumsi berbasis golongan VA, serta rekomendasi penghematan energi.",
-          "contribution": "Berkontribusi pada pengembangan fitur Tips & Rekomendasi Hemat Energi serta Monitoring Emisi CO₂.",
-          "features": [
-            "Dashboard monitoring kWh harian, estimasi biaya PLN & grafik 7 hari",
-            "Kalkulasi otomatis emisi CO₂ (0,89 kg CO₂/kWh)",
-            "Alert lonjakan konsumsi harian berbasis golongan VA",
-            "Manajemen perangkat elektronik, riwayat & filter rentang tanggal",
-            "Rekomendasi & tips hemat energi"
-          ],
-          "stack": [
-            "Laravel 11",
-            "MySQL",
-            "Blade",
-            "Chart.js"
-          ],
-          "color": "#0284C7",
-          "image": "/affan/wattcare-dashboard.jpg",
-          "demo": "",
-          "github": "https://github.com/PPL23-04C/SI2304-KELC",
-          "images": [
-            {
-              "src": "/affan/wattcare-dashboard.jpg",
-              "caption": "Dashboard — Monitoring total penggunaan kWh, estimasi biaya, emisi CO₂, alert harian & grafik 7 hari"
-            },
-            {
-              "src": "/affan/wattcare-input.jpg",
-              "caption": "Input Data — Pencatatan perangkat elektronik, daya (Watt), lama pemakaian & jumlah unit"
-            },
-            {
-              "src": "/affan/wattcare-riwayat.jpg",
-              "caption": "Riwayat — Filter data berdasarkan rentang tanggal dan kategori alat beserta grafik riwayat"
-            },
-            {
-              "src": "/affan/wattcare-rekomendasi.jpg",
-              "caption": "Rekomendasi — Tips dan saran hemat listrik untuk efisiensi biaya bulanan"
-            }
-          ]
-        }
-      ]
+      "certifications": []
     },
     {
       "id": 1,
@@ -637,57 +421,14 @@
           "desc": "Fokus pada interaksi manusia dan komputer."
         }
       ],
-      "projects": [
-        {
-          "id": "kopi-app-ui",
-          "title": "Redesign Aplikasi Kopi Lokal",
-          "category": "UI/UX",
-          "desc": "Perancangan ulang aplikasi pemesanan kopi berdasarkan hasil usability testing.",
-          "features": [
-            "Riset 12 pengguna",
-            "Prototipe interaktif",
-            "Design system"
-          ],
-          "stack": [
-            "Figma",
-            "Maze"
-          ],
-          "color": "#C2410C",
-          "demo": "https://example.com/demo",
-          "github": "https://github.com/username/kopi-app-ui",
-          "background": "Berawal dari kebutuhan nyata: Perancangan ulang aplikasi pemesanan kopi berdasarkan hasil usability testing.",
-          "goal": "Menghasilkan Redesign Aplikasi Kopi Lokal yang mudah digunakan.",
-          "contribution": "Aulia Rahma (UI/UX Designer): perancangan dan implementasi.",
-          "image": ""
-        },
-        {
-          "id": "campus-portal-ux",
-          "title": "UX Audit Portal Kampus",
-          "category": "UI/UX",
-          "desc": "Evaluasi heuristik dan rekomendasi perbaikan portal akademik.",
-          "features": [
-            "Heuristic evaluation",
-            "Journey map"
-          ],
-          "stack": [
-            "Figma",
-            "Miro"
-          ],
-          "color": "#7C3AED",
-          "demo": "https://example.com/demo",
-          "github": "https://github.com/username/campus-portal-ux",
-          "background": "Berawal dari kebutuhan nyata: Evaluasi heuristik dan rekomendasi perbaikan portal akademik.",
-          "goal": "Menghasilkan UX Audit Portal Kampus yang mudah digunakan.",
-          "contribution": "Aulia Rahma (UI/UX Designer): perancangan dan implementasi.",
-          "image": ""
-        }
-      ],
       "github": "https://github.com/auliarahma",
-      "linkedin": "https://linkedin.com/in/auliarahma"
+      "linkedin": "https://linkedin.com/in/auliarahma",
+      "photo": "",
+      "certifications": []
     },
     {
       "id": 2,
-      "name": "Pricennza ",
+      "name": "Pricennza",
       "role": "Frontend Developer",
       "category": "Frontend",
       "headline": "Frontend Developer | Vue.js & Tailwind CSS",
@@ -738,54 +479,10 @@
           "desc": "Peminatan pengembangan perangkat lunak."
         }
       ],
-      "projects": [
-        {
-          "id": "ukm-dashboard",
-          "title": "Dashboard Inventori UMKM",
-          "category": "Frontend",
-          "desc": "Dashboard stok dan penjualan untuk UMKM dengan grafik real-time.",
-          "features": [
-            "Grafik penjualan",
-            "Mode gelap",
-            "Ekspor CSV"
-          ],
-          "stack": [
-            "Vue 3",
-            "Tailwind",
-            "Chart.js"
-          ],
-          "color": "#0369A1",
-          "demo": "https://example.com/demo",
-          "github": "https://github.com/username/ukm-dashboard",
-          "background": "Berawal dari kebutuhan nyata: Dashboard stok dan penjualan untuk UMKM dengan grafik real-time.",
-          "goal": "Menghasilkan Dashboard Inventori UMKM yang mudah digunakan.",
-          "contribution": "Bima Pratama (Frontend Developer): perancangan dan implementasi.",
-          "image": ""
-        },
-        {
-          "id": "event-landing",
-          "title": "Landing Page Event Kampus",
-          "category": "Frontend",
-          "desc": "Situs pendaftaran event dengan formulir validasi dan animasi ringan.",
-          "features": [
-            "Formulir validasi",
-            "SEO dasar"
-          ],
-          "stack": [
-            "Vue 3",
-            "Vite"
-          ],
-          "color": "#15803D",
-          "demo": "https://example.com/demo",
-          "github": "https://github.com/username/event-landing",
-          "background": "Berawal dari kebutuhan nyata: Situs pendaftaran event dengan formulir validasi dan animasi ringan.",
-          "goal": "Menghasilkan Landing Page Event Kampus yang mudah digunakan.",
-          "contribution": "Bima Pratama (Frontend Developer): perancangan dan implementasi.",
-          "image": ""
-        }
-      ],
       "github": "https://github.com/bimapratama",
-      "linkedin": "https://linkedin.com/in/bimapratama"
+      "linkedin": "https://linkedin.com/in/bimapratama",
+      "photo": "",
+      "certifications": []
     },
     {
       "id": 3,
@@ -840,54 +537,10 @@
           "desc": "Mata kuliah basis data dan arsitektur enterprise."
         }
       ],
-      "projects": [
-        {
-          "id": "library-api",
-          "title": "REST API Perpustakaan Digital",
-          "category": "Backend",
-          "desc": "API peminjaman buku dengan autentikasi JWT dan dokumentasi Swagger.",
-          "features": [
-            "JWT auth",
-            "Pagination",
-            "Swagger docs"
-          ],
-          "stack": [
-            "Node.js",
-            "Express",
-            "PostgreSQL"
-          ],
-          "color": "#6D28D9",
-          "demo": "https://example.com/demo",
-          "github": "https://github.com/username/library-api",
-          "background": "Berawal dari kebutuhan nyata: API peminjaman buku dengan autentikasi JWT dan dokumentasi Swagger.",
-          "goal": "Menghasilkan REST API Perpustakaan Digital yang mudah digunakan.",
-          "contribution": "Citra Dewi (Backend Developer): perancangan dan implementasi.",
-          "image": ""
-        },
-        {
-          "id": "queue-system",
-          "title": "Sistem Antrian Klinik",
-          "category": "Backend",
-          "desc": "Layanan antrian dengan notifikasi status melalui WebSocket.",
-          "features": [
-            "WebSocket",
-            "Role-based access"
-          ],
-          "stack": [
-            "Node.js",
-            "Redis"
-          ],
-          "color": "#BE123C",
-          "demo": "https://example.com/demo",
-          "github": "https://github.com/username/queue-system",
-          "background": "Berawal dari kebutuhan nyata: Layanan antrian dengan notifikasi status melalui WebSocket.",
-          "goal": "Menghasilkan Sistem Antrian Klinik yang mudah digunakan.",
-          "contribution": "Citra Dewi (Backend Developer): perancangan dan implementasi.",
-          "image": ""
-        }
-      ],
       "github": "https://github.com/citradewi",
-      "linkedin": "https://linkedin.com/in/citradewi"
+      "linkedin": "https://linkedin.com/in/citradewi",
+      "photo": "",
+      "certifications": []
     },
     {
       "id": 4,
@@ -942,53 +595,10 @@
           "desc": "Peminatan pengembangan aplikasi bergerak."
         }
       ],
-      "projects": [
-        {
-          "id": "trash-bank",
-          "title": "Aplikasi Bank Sampah",
-          "category": "Mobile",
-          "desc": "Aplikasi pencatatan setoran sampah dan poin untuk warga.",
-          "features": [
-            "Scan QR",
-            "Riwayat poin",
-            "Mode offline"
-          ],
-          "stack": [
-            "Flutter",
-            "Firebase"
-          ],
-          "color": "#B45309",
-          "demo": "https://example.com/demo",
-          "github": "https://github.com/username/trash-bank",
-          "background": "Berawal dari kebutuhan nyata: Aplikasi pencatatan setoran sampah dan poin untuk warga.",
-          "goal": "Menghasilkan Aplikasi Bank Sampah yang mudah digunakan.",
-          "contribution": "Dimas Nugroho (Mobile Developer): perancangan dan implementasi.",
-          "image": ""
-        },
-        {
-          "id": "study-planner",
-          "title": "Study Planner",
-          "category": "Mobile",
-          "desc": "Perencana belajar dengan pengingat dan statistik mingguan.",
-          "features": [
-            "Pengingat",
-            "Statistik"
-          ],
-          "stack": [
-            "Flutter",
-            "SQLite"
-          ],
-          "color": "#0F766E",
-          "demo": "https://example.com/demo",
-          "github": "https://github.com/username/study-planner",
-          "background": "Berawal dari kebutuhan nyata: Perencana belajar dengan pengingat dan statistik mingguan.",
-          "goal": "Menghasilkan Study Planner yang mudah digunakan.",
-          "contribution": "Dimas Nugroho (Mobile Developer): perancangan dan implementasi.",
-          "image": ""
-        }
-      ],
       "github": "https://github.com/dimasnugroho",
-      "linkedin": "https://linkedin.com/in/dimasnugroho"
+      "linkedin": "https://linkedin.com/in/dimasnugroho",
+      "photo": "",
+      "certifications": []
     },
     {
       "id": 5,
@@ -1043,53 +653,10 @@
           "desc": "Mata kuliah business intelligence."
         }
       ],
-      "projects": [
-        {
-          "id": "retail-bi",
-          "title": "Dashboard BI Penjualan Ritel",
-          "category": "Data",
-          "desc": "Analisis tren penjualan dan segmentasi pelanggan dengan RFM.",
-          "features": [
-            "Segmentasi RFM",
-            "Forecast sederhana"
-          ],
-          "stack": [
-            "Power BI",
-            "SQL",
-            "Python"
-          ],
-          "color": "#BE185D",
-          "demo": "https://example.com/demo",
-          "github": "https://github.com/username/retail-bi",
-          "background": "Berawal dari kebutuhan nyata: Analisis tren penjualan dan segmentasi pelanggan dengan RFM.",
-          "goal": "Menghasilkan Dashboard BI Penjualan Ritel yang mudah digunakan.",
-          "contribution": "Eka Putri (Data Analyst): perancangan dan implementasi.",
-          "image": ""
-        },
-        {
-          "id": "survey-analysis",
-          "title": "Analisis Survei Kepuasan",
-          "category": "Data",
-          "desc": "Pengolahan survei 300 responden dan uji statistik dasar.",
-          "features": [
-            "Uji korelasi",
-            "Visualisasi"
-          ],
-          "stack": [
-            "Python",
-            "Pandas"
-          ],
-          "color": "#4338CA",
-          "demo": "https://example.com/demo",
-          "github": "https://github.com/username/survey-analysis",
-          "background": "Berawal dari kebutuhan nyata: Pengolahan survei 300 responden dan uji statistik dasar.",
-          "goal": "Menghasilkan Analisis Survei Kepuasan yang mudah digunakan.",
-          "contribution": "Eka Putri (Data Analyst): perancangan dan implementasi.",
-          "image": ""
-        }
-      ],
       "github": "https://github.com/ekaputri",
-      "linkedin": "https://linkedin.com/in/ekaputri"
+      "linkedin": "https://linkedin.com/in/ekaputri",
+      "photo": "",
+      "certifications": []
     },
     {
       "id": 6,
@@ -1144,53 +711,764 @@
           "desc": "Mata kuliah analisis bisnis dan tata kelola TI."
         }
       ],
-      "projects": [
+      "github": "https://github.com/farhanali",
+      "linkedin": "https://linkedin.com/in/farhanali",
+      "photo": "",
+      "certifications": []
+    }
+  ],
+  "projects": [
+    {
+      "id": "reza-apsi",
+      "title": "Proyek Tugas Besar: Analisis Perancangan Sistem Informasi",
+      "description": "Tugas besar mata kuliah Analisis Perancangan Sistem Informasi berupa pemodelan UML: class, activity, dan sequence diagram.",
+      "category": "System Analysis",
+      "meta": "",
+      "projectType": "individual",
+      "status": "",
+      "background": "Tugas besar mata kuliah Analisis Perancangan Sistem Informasi.",
+      "goal": "",
+      "features": [
+        "Class diagram",
+        "Activity diagram",
+        "Sequence diagram"
+      ],
+      "technologies": [
+        "UML"
+      ],
+      "coverImage": "/reza/class-diagram.png",
+      "gallery": [
         {
-          "id": "logistic-prd",
-          "title": "PRD Aplikasi Pelacakan Pengiriman",
-          "category": "Product",
-          "desc": "Dokumen kebutuhan produk lengkap dengan user story dan prioritas.",
-          "features": [
-            "User story",
-            "Roadmap",
-            "RICE scoring"
-          ],
-          "stack": [
-            "Jira",
-            "Notion"
-          ],
-          "color": "#047857",
-          "demo": "https://example.com/demo",
-          "github": "https://github.com/username/logistic-prd",
-          "background": "Berawal dari kebutuhan nyata: Dokumen kebutuhan produk lengkap dengan user story dan prioritas.",
-          "goal": "Menghasilkan PRD Aplikasi Pelacakan Pengiriman yang mudah digunakan.",
-          "contribution": "Farhan Ali (Product Manager): perancangan dan implementasi.",
-          "image": ""
+          "src": "/reza/class-diagram.png",
+          "caption": "Class diagram"
         },
         {
-          "id": "process-bpmn",
-          "title": "Pemodelan Proses Bisnis Koperasi",
-          "category": "Product",
-          "desc": "Pemetaan proses as-is dan to-be menggunakan BPMN.",
-          "features": [
-            "BPMN as-is/to-be",
-            "Gap analysis"
-          ],
-          "stack": [
-            "Bizagi",
-            "Draw.io"
-          ],
-          "color": "#1D4ED8",
-          "demo": "https://example.com/demo",
-          "github": "https://github.com/username/process-bpmn",
-          "background": "Berawal dari kebutuhan nyata: Pemetaan proses as-is dan to-be menggunakan BPMN.",
-          "goal": "Menghasilkan Pemodelan Proses Bisnis Koperasi yang mudah digunakan.",
-          "contribution": "Farhan Ali (Product Manager): perancangan dan implementasi.",
-          "image": ""
+          "src": "/reza/activity-kurir.png",
+          "caption": "Activity diagram: kurir"
+        },
+        {
+          "src": "/reza/sequence-pengiriman.png",
+          "caption": "Sequence diagram: pengiriman produk akhir"
+        },
+        {
+          "src": "/reza/sequence-validasi.png",
+          "caption": "Sequence diagram: validasi"
+        },
+        {
+          "src": "/reza/sequence-menu-validasi.png",
+          "caption": "Sequence diagram: menu validasi"
         }
       ],
-      "github": "https://github.com/farhanali",
-      "linkedin": "https://linkedin.com/in/farhanali"
+      "demoUrl": "",
+      "repositoryUrl": "",
+      "documentationUrl": "",
+      "color": "#0F766E",
+      "createdAt": ""
+    },
+    {
+      "id": "reza-vue",
+      "title": "Gatherly (belajar-vue)",
+      "description": "Latihan mata kuliah Pengembangan UI Lanjut: website event komunitas dengan Vue.",
+      "category": "Frontend",
+      "meta": "",
+      "projectType": "individual",
+      "status": "",
+      "background": "Latihan mata kuliah Pengembangan UI Lanjut.",
+      "goal": "",
+      "features": [
+        "Daftar dan detail event",
+        "Halaman kategori",
+        "Navigasi bertingkat dengan breadcrumb"
+      ],
+      "technologies": [
+        "Vue 3",
+        "Vue Router",
+        "Pinia",
+        "Vite"
+      ],
+      "coverImage": "",
+      "gallery": [],
+      "demoUrl": "",
+      "repositoryUrl": "https://github.com/R3ZA2/belajar-vue",
+      "documentationUrl": "",
+      "color": "#15803D",
+      "createdAt": ""
+    },
+    {
+      "id": "reza-cv",
+      "title": "Website CV Pribadi",
+      "description": "Halaman CV satu halaman berisi kontak, pendidikan, keahlian, bahasa, dan pengalaman.",
+      "category": "Frontend",
+      "meta": "",
+      "projectType": "individual",
+      "status": "",
+      "background": "Halaman CV daring yang memuat profil, pendidikan, dan pengalaman saya.",
+      "goal": "",
+      "features": [
+        "Sidebar foto dan kontak",
+        "Riwayat kerja dan organisasi"
+      ],
+      "technologies": [
+        "HTML",
+        "CSS"
+      ],
+      "coverImage": "",
+      "gallery": [],
+      "demoUrl": "",
+      "repositoryUrl": "https://github.com/R3ZA2/CV",
+      "documentationUrl": "",
+      "color": "#C2410C",
+      "createdAt": ""
+    },
+    {
+      "id": "affan-fruvit",
+      "title": "Web Fruvit",
+      "description": "Website pemesanan produk buah segar Fruvit (Salad Buah Creamy Cheese, Susu Jelly, dan Buah Potong) yang dilengkapi katalog menu, keranjang belanja, cek pesanan, serta opsi pembayaran QRIS/Cash untuk pickup dan delivery.",
+      "category": "E-Commerce / Web",
+      "meta": "Fruvit",
+      "projectType": "individual",
+      "status": "",
+      "background": "Website pemesanan produk buah segar Fruvit (Salad Buah Creamy Cheese, Susu Jelly, dan Buah Potong) untuk memudahkan pelanggan melihat menu dan melakukan pemesanan secara daring.",
+      "goal": "Menyediakan alur pemesanan produk buah segar yang praktis melalui katalog menu, keranjang belanja, cek pesanan, serta opsi pembayaran QRIS/Cash untuk pickup dan delivery.",
+      "features": [
+        "Katalog menu (Salad Buah Creamy Cheese, Susu Jelly, dan Buah Potong)",
+        "Keranjang belanja",
+        "Cek pesanan",
+        "Opsi pembayaran QRIS/Cash untuk pickup dan delivery"
+      ],
+      "technologies": [
+        "E-Commerce",
+        "Laravel",
+        "MySQL",
+        "UI/UX"
+      ],
+      "coverImage": "/affan/fruvit.png",
+      "gallery": [],
+      "demoUrl": "https://fruvitid.vercel.app/",
+      "repositoryUrl": "https://github.com/DwitamaGalih/FRUVIT.ID",
+      "documentationUrl": "",
+      "color": "#0F766E",
+      "createdAt": ""
+    },
+    {
+      "id": "affan-siar",
+      "title": "SIAR - Sistem Informasi Arsip & Routing",
+      "description": "Platform pengelolaan arsip dan surat untuk Fakultas Psikologi Universitas Indonesia dengan fitur penomoran otomatis, pembuatan naskah, routing distribusi naskah, serta autentikasi Login SSO Fakultas dan email.",
+      "category": "Sistem Informasi",
+      "meta": "2026 · F.Psi UI",
+      "projectType": "individual",
+      "status": "",
+      "background": "Platform pengelolaan arsip dan surat untuk Fakultas Psikologi Universitas Indonesia agar pengelolaan naskah dan distribusinya berjalan terstruktur dan efisien.",
+      "goal": "Menyediakan penomoran otomatis, pembuatan naskah, dan routing distribusi naskah yang terintegrasi dengan autentikasi Login SSO Fakultas dan email.",
+      "features": [
+        "Penomoran surat otomatis",
+        "Pembuatan naskah",
+        "Routing distribusi naskah",
+        "Autentikasi Login SSO Fakultas dan email"
+      ],
+      "technologies": [
+        "Sistem Informasi",
+        "Laravel",
+        "SSO Fakultas",
+        "Arsip & Routing"
+      ],
+      "coverImage": "/affan/siar.jpg",
+      "gallery": [],
+      "demoUrl": "https://siar-psi-ui.vercel.app/",
+      "repositoryUrl": "https://github.com/Leitzch/SIAR",
+      "documentationUrl": "",
+      "color": "#047857",
+      "createdAt": "2026"
+    },
+    {
+      "id": "affan-sikokin",
+      "title": "SI-KOKIN - Sistem Informasi Kontrak Kinerja",
+      "description": "Portal terpadu untuk Fakultas Psikologi Universitas Indonesia yang mendukung perencanaan kontrak kinerja, penurunan target, serta evaluasi realisasi kinerja unit kerja dengan akses Login SSO UI.",
+      "category": "Sistem Informasi",
+      "meta": "2026 · F.Psi UI",
+      "projectType": "individual",
+      "status": "",
+      "background": "Portal terpadu untuk Fakultas Psikologi Universitas Indonesia guna mendukung pengelolaan kontrak kinerja di tingkat unit kerja.",
+      "goal": "Mendukung perencanaan kontrak kinerja, penurunan target, serta evaluasi realisasi kinerja unit kerja dengan akses Login SSO UI.",
+      "features": [
+        "Perencanaan kontrak kinerja",
+        "Penurunan target unit kerja",
+        "Evaluasi realisasi kinerja unit kerja",
+        "Akses Login SSO UI"
+      ],
+      "technologies": [
+        "Sistem Informasi",
+        "Laravel",
+        "SSO UI",
+        "Monitoring Kinerja"
+      ],
+      "coverImage": "/affan/sikokin.png",
+      "gallery": [],
+      "demoUrl": "https://si-kokin.vercel.app/",
+      "repositoryUrl": "https://github.com/Leitzch/Si-Kokin",
+      "documentationUrl": "",
+      "color": "#115E59",
+      "createdAt": "2026"
+    },
+    {
+      "id": "affan-wattcare",
+      "title": "WattCare - Aplikasi Monitoring Konsumsi Listrik",
+      "description": "Aplikasi web berbasis Laravel 11 untuk memantau dan menganalisis penggunaan listrik rumah tangga, dilengkapi kalkulasi kWh harian, estimasi biaya PLN, emisi CO₂, grafik 7 hari, alert boros berbasis golongan VA, serta rekomendasi tips hemat energi.",
+      "category": "Web App",
+      "meta": "2026 · PPL Kel. C",
+      "projectType": "collaborative",
+      "status": "",
+      "background": "Proyek Perangkat Lunak (PPL) Kelompok C untuk membantu pengguna mencatat perangkat elektronik, memantau konsumsi listrik rumah tangga, serta menghitung estimasi biaya dan emisi CO₂ secara otomatis.",
+      "goal": "Menyediakan dashboard monitoring pemakaian listrik harian, grafik 7 hari, alert lonjakan konsumsi berbasis golongan VA, serta rekomendasi penghematan energi.",
+      "features": [
+        "Dashboard monitoring kWh harian, estimasi biaya PLN & grafik 7 hari",
+        "Kalkulasi otomatis emisi CO₂ (0,89 kg CO₂/kWh)",
+        "Alert lonjakan konsumsi harian berbasis golongan VA",
+        "Manajemen perangkat elektronik, riwayat & filter rentang tanggal",
+        "Rekomendasi & tips hemat energi"
+      ],
+      "technologies": [
+        "Laravel 11",
+        "MySQL",
+        "Blade",
+        "Chart.js"
+      ],
+      "coverImage": "/affan/wattcare-dashboard.jpg",
+      "gallery": [
+        {
+          "src": "/affan/wattcare-dashboard.jpg",
+          "caption": "Dashboard — Monitoring total penggunaan kWh, estimasi biaya, emisi CO₂, alert harian & grafik 7 hari"
+        },
+        {
+          "src": "/affan/wattcare-input.jpg",
+          "caption": "Input Data — Pencatatan perangkat elektronik, daya (Watt), lama pemakaian & jumlah unit"
+        },
+        {
+          "src": "/affan/wattcare-riwayat.jpg",
+          "caption": "Riwayat — Filter data berdasarkan rentang tanggal dan kategori alat beserta grafik riwayat"
+        },
+        {
+          "src": "/affan/wattcare-rekomendasi.jpg",
+          "caption": "Rekomendasi — Tips dan saran hemat listrik untuk efisiensi biaya bulanan"
+        }
+      ],
+      "demoUrl": "",
+      "repositoryUrl": "https://github.com/PPL23-04C/SI2304-KELC",
+      "documentationUrl": "",
+      "color": "#0284C7",
+      "createdAt": "2026"
+    },
+    {
+      "id": "kopi-app-ui",
+      "title": "Redesign Aplikasi Kopi Lokal",
+      "description": "Perancangan ulang aplikasi pemesanan kopi berdasarkan hasil usability testing.",
+      "category": "UI/UX Design",
+      "meta": "",
+      "projectType": "individual",
+      "status": "",
+      "background": "Berawal dari kebutuhan nyata: Perancangan ulang aplikasi pemesanan kopi berdasarkan hasil usability testing.",
+      "goal": "Menghasilkan Redesign Aplikasi Kopi Lokal yang mudah digunakan.",
+      "features": [
+        "Riset 12 pengguna",
+        "Prototipe interaktif",
+        "Design system"
+      ],
+      "technologies": [
+        "Figma",
+        "Maze"
+      ],
+      "coverImage": "",
+      "gallery": [],
+      "demoUrl": "https://example.com/demo",
+      "repositoryUrl": "https://github.com/username/kopi-app-ui",
+      "documentationUrl": "",
+      "color": "#C2410C",
+      "createdAt": ""
+    },
+    {
+      "id": "campus-portal-ux",
+      "title": "UX Audit Portal Kampus",
+      "description": "Evaluasi heuristik dan rekomendasi perbaikan portal akademik.",
+      "category": "UI/UX Design",
+      "meta": "",
+      "projectType": "individual",
+      "status": "",
+      "background": "Berawal dari kebutuhan nyata: Evaluasi heuristik dan rekomendasi perbaikan portal akademik.",
+      "goal": "Menghasilkan UX Audit Portal Kampus yang mudah digunakan.",
+      "features": [
+        "Heuristic evaluation",
+        "Journey map"
+      ],
+      "technologies": [
+        "Figma",
+        "Miro"
+      ],
+      "coverImage": "",
+      "gallery": [],
+      "demoUrl": "https://example.com/demo",
+      "repositoryUrl": "https://github.com/username/campus-portal-ux",
+      "documentationUrl": "",
+      "color": "#7C3AED",
+      "createdAt": ""
+    },
+    {
+      "id": "ukm-dashboard",
+      "title": "Dashboard Inventori UMKM",
+      "description": "Dashboard stok dan penjualan untuk UMKM dengan grafik real-time.",
+      "category": "Frontend",
+      "meta": "",
+      "projectType": "individual",
+      "status": "",
+      "background": "Berawal dari kebutuhan nyata: Dashboard stok dan penjualan untuk UMKM dengan grafik real-time.",
+      "goal": "Menghasilkan Dashboard Inventori UMKM yang mudah digunakan.",
+      "features": [
+        "Grafik penjualan",
+        "Mode gelap",
+        "Ekspor CSV"
+      ],
+      "technologies": [
+        "Vue 3",
+        "Tailwind",
+        "Chart.js"
+      ],
+      "coverImage": "",
+      "gallery": [],
+      "demoUrl": "https://example.com/demo",
+      "repositoryUrl": "https://github.com/username/ukm-dashboard",
+      "documentationUrl": "",
+      "color": "#0369A1",
+      "createdAt": ""
+    },
+    {
+      "id": "event-landing",
+      "title": "Landing Page Event Kampus",
+      "description": "Situs pendaftaran event dengan formulir validasi dan animasi ringan.",
+      "category": "Frontend",
+      "meta": "",
+      "projectType": "individual",
+      "status": "",
+      "background": "Berawal dari kebutuhan nyata: Situs pendaftaran event dengan formulir validasi dan animasi ringan.",
+      "goal": "Menghasilkan Landing Page Event Kampus yang mudah digunakan.",
+      "features": [
+        "Formulir validasi",
+        "SEO dasar"
+      ],
+      "technologies": [
+        "Vue 3",
+        "Vite"
+      ],
+      "coverImage": "",
+      "gallery": [],
+      "demoUrl": "https://example.com/demo",
+      "repositoryUrl": "https://github.com/username/event-landing",
+      "documentationUrl": "",
+      "color": "#15803D",
+      "createdAt": ""
+    },
+    {
+      "id": "library-api",
+      "title": "REST API Perpustakaan Digital",
+      "description": "API peminjaman buku dengan autentikasi JWT dan dokumentasi Swagger.",
+      "category": "Backend",
+      "meta": "",
+      "projectType": "individual",
+      "status": "",
+      "background": "Berawal dari kebutuhan nyata: API peminjaman buku dengan autentikasi JWT dan dokumentasi Swagger.",
+      "goal": "Menghasilkan REST API Perpustakaan Digital yang mudah digunakan.",
+      "features": [
+        "JWT auth",
+        "Pagination",
+        "Swagger docs"
+      ],
+      "technologies": [
+        "Node.js",
+        "Express",
+        "PostgreSQL"
+      ],
+      "coverImage": "",
+      "gallery": [],
+      "demoUrl": "https://example.com/demo",
+      "repositoryUrl": "https://github.com/username/library-api",
+      "documentationUrl": "",
+      "color": "#6D28D9",
+      "createdAt": ""
+    },
+    {
+      "id": "queue-system",
+      "title": "Sistem Antrian Klinik",
+      "description": "Layanan antrian dengan notifikasi status melalui WebSocket.",
+      "category": "Backend",
+      "meta": "",
+      "projectType": "individual",
+      "status": "",
+      "background": "Berawal dari kebutuhan nyata: Layanan antrian dengan notifikasi status melalui WebSocket.",
+      "goal": "Menghasilkan Sistem Antrian Klinik yang mudah digunakan.",
+      "features": [
+        "WebSocket",
+        "Role-based access"
+      ],
+      "technologies": [
+        "Node.js",
+        "Redis"
+      ],
+      "coverImage": "",
+      "gallery": [],
+      "demoUrl": "https://example.com/demo",
+      "repositoryUrl": "https://github.com/username/queue-system",
+      "documentationUrl": "",
+      "color": "#BE123C",
+      "createdAt": ""
+    },
+    {
+      "id": "trash-bank",
+      "title": "Aplikasi Bank Sampah",
+      "description": "Aplikasi pencatatan setoran sampah dan poin untuk warga.",
+      "category": "Mobile Development",
+      "meta": "",
+      "projectType": "individual",
+      "status": "",
+      "background": "Berawal dari kebutuhan nyata: Aplikasi pencatatan setoran sampah dan poin untuk warga.",
+      "goal": "Menghasilkan Aplikasi Bank Sampah yang mudah digunakan.",
+      "features": [
+        "Scan QR",
+        "Riwayat poin",
+        "Mode offline"
+      ],
+      "technologies": [
+        "Flutter",
+        "Firebase"
+      ],
+      "coverImage": "",
+      "gallery": [],
+      "demoUrl": "https://example.com/demo",
+      "repositoryUrl": "https://github.com/username/trash-bank",
+      "documentationUrl": "",
+      "color": "#B45309",
+      "createdAt": ""
+    },
+    {
+      "id": "study-planner",
+      "title": "Study Planner",
+      "description": "Perencana belajar dengan pengingat dan statistik mingguan.",
+      "category": "Mobile Development",
+      "meta": "",
+      "projectType": "individual",
+      "status": "",
+      "background": "Berawal dari kebutuhan nyata: Perencana belajar dengan pengingat dan statistik mingguan.",
+      "goal": "Menghasilkan Study Planner yang mudah digunakan.",
+      "features": [
+        "Pengingat",
+        "Statistik"
+      ],
+      "technologies": [
+        "Flutter",
+        "SQLite"
+      ],
+      "coverImage": "",
+      "gallery": [],
+      "demoUrl": "https://example.com/demo",
+      "repositoryUrl": "https://github.com/username/study-planner",
+      "documentationUrl": "",
+      "color": "#0F766E",
+      "createdAt": ""
+    },
+    {
+      "id": "retail-bi",
+      "title": "Dashboard BI Penjualan Ritel",
+      "description": "Analisis tren penjualan dan segmentasi pelanggan dengan RFM.",
+      "category": "Data Analytics",
+      "meta": "",
+      "projectType": "individual",
+      "status": "",
+      "background": "Berawal dari kebutuhan nyata: Analisis tren penjualan dan segmentasi pelanggan dengan RFM.",
+      "goal": "Menghasilkan Dashboard BI Penjualan Ritel yang mudah digunakan.",
+      "features": [
+        "Segmentasi RFM",
+        "Forecast sederhana"
+      ],
+      "technologies": [
+        "Power BI",
+        "SQL",
+        "Python"
+      ],
+      "coverImage": "",
+      "gallery": [],
+      "demoUrl": "https://example.com/demo",
+      "repositoryUrl": "https://github.com/username/retail-bi",
+      "documentationUrl": "",
+      "color": "#BE185D",
+      "createdAt": ""
+    },
+    {
+      "id": "survey-analysis",
+      "title": "Analisis Survei Kepuasan",
+      "description": "Pengolahan survei 300 responden dan uji statistik dasar.",
+      "category": "Data Analytics",
+      "meta": "",
+      "projectType": "individual",
+      "status": "",
+      "background": "Berawal dari kebutuhan nyata: Pengolahan survei 300 responden dan uji statistik dasar.",
+      "goal": "Menghasilkan Analisis Survei Kepuasan yang mudah digunakan.",
+      "features": [
+        "Uji korelasi",
+        "Visualisasi"
+      ],
+      "technologies": [
+        "Python",
+        "Pandas"
+      ],
+      "coverImage": "",
+      "gallery": [],
+      "demoUrl": "https://example.com/demo",
+      "repositoryUrl": "https://github.com/username/survey-analysis",
+      "documentationUrl": "",
+      "color": "#4338CA",
+      "createdAt": ""
+    },
+    {
+      "id": "logistic-prd",
+      "title": "PRD Aplikasi Pelacakan Pengiriman",
+      "description": "Dokumen kebutuhan produk lengkap dengan user story dan prioritas.",
+      "category": "Product Management",
+      "meta": "",
+      "projectType": "individual",
+      "status": "",
+      "background": "Berawal dari kebutuhan nyata: Dokumen kebutuhan produk lengkap dengan user story dan prioritas.",
+      "goal": "Menghasilkan PRD Aplikasi Pelacakan Pengiriman yang mudah digunakan.",
+      "features": [
+        "User story",
+        "Roadmap",
+        "RICE scoring"
+      ],
+      "technologies": [
+        "Jira",
+        "Notion"
+      ],
+      "coverImage": "",
+      "gallery": [],
+      "demoUrl": "https://example.com/demo",
+      "repositoryUrl": "https://github.com/username/logistic-prd",
+      "documentationUrl": "",
+      "color": "#047857",
+      "createdAt": ""
+    },
+    {
+      "id": "process-bpmn",
+      "title": "Pemodelan Proses Bisnis Koperasi",
+      "description": "Pemetaan proses as-is dan to-be menggunakan BPMN.",
+      "category": "Product Management",
+      "meta": "",
+      "projectType": "individual",
+      "status": "",
+      "background": "Berawal dari kebutuhan nyata: Pemetaan proses as-is dan to-be menggunakan BPMN.",
+      "goal": "Menghasilkan Pemodelan Proses Bisnis Koperasi yang mudah digunakan.",
+      "features": [
+        "BPMN as-is/to-be",
+        "Gap analysis"
+      ],
+      "technologies": [
+        "Bizagi",
+        "Draw.io"
+      ],
+      "coverImage": "",
+      "gallery": [],
+      "demoUrl": "https://example.com/demo",
+      "repositoryUrl": "https://github.com/username/process-bpmn",
+      "documentationUrl": "",
+      "color": "#1D4ED8",
+      "createdAt": ""
+    }
+  ],
+  "projectMembers": [
+    {
+      "id": "pm-1",
+      "projectId": "reza-apsi",
+      "memberId": 7,
+      "externalName": "",
+      "affiliation": "internal",
+      "contributionRole": "System Analyst",
+      "contributionDescription": "",
+      "isLead": true
+    },
+    {
+      "id": "pm-2",
+      "projectId": "reza-vue",
+      "memberId": 7,
+      "externalName": "",
+      "affiliation": "internal",
+      "contributionRole": "System Analyst",
+      "contributionDescription": "",
+      "isLead": true
+    },
+    {
+      "id": "pm-3",
+      "projectId": "reza-cv",
+      "memberId": 7,
+      "externalName": "",
+      "affiliation": "internal",
+      "contributionRole": "System Analyst",
+      "contributionDescription": "",
+      "isLead": true
+    },
+    {
+      "id": "pm-4",
+      "projectId": "affan-fruvit",
+      "memberId": 8,
+      "externalName": "",
+      "affiliation": "internal",
+      "contributionRole": "Web Developer",
+      "contributionDescription": "Pengembangan UI/UX dan fitur web menggunakan Laravel dan MySQL , Hosting website menggunakan vercel dan TiDB Cloud.",
+      "isLead": true
+    },
+    {
+      "id": "pm-5",
+      "projectId": "affan-siar",
+      "memberId": 8,
+      "externalName": "",
+      "affiliation": "internal",
+      "contributionRole": "Web Developer",
+      "contributionDescription": "Pengembangan platform sistem informasi arsip & routing menggunakan Laravel.",
+      "isLead": true
+    },
+    {
+      "id": "pm-6",
+      "projectId": "affan-sikokin",
+      "memberId": 8,
+      "externalName": "",
+      "affiliation": "internal",
+      "contributionRole": "Web Developer",
+      "contributionDescription": "Pengembangan portal monitoring kontrak kinerja menggunakan Laravel pada fitur cascanding kontrak kinerja.",
+      "isLead": true
+    },
+    {
+      "id": "pm-7",
+      "projectId": "affan-wattcare",
+      "memberId": 8,
+      "externalName": "",
+      "affiliation": "internal",
+      "contributionRole": "Web Developer",
+      "contributionDescription": "Berkontribusi pada pengembangan fitur Tips & Rekomendasi Hemat Energi serta Monitoring Emisi CO₂.",
+      "isLead": true
+    },
+    {
+      "id": "pm-8",
+      "projectId": "kopi-app-ui",
+      "memberId": 1,
+      "externalName": "",
+      "affiliation": "internal",
+      "contributionRole": "System Analyst",
+      "contributionDescription": "Furqon Arif Fadillah (System Analyst): perancangan dan implementasi.",
+      "isLead": true
+    },
+    {
+      "id": "pm-9",
+      "projectId": "campus-portal-ux",
+      "memberId": 1,
+      "externalName": "",
+      "affiliation": "internal",
+      "contributionRole": "System Analyst",
+      "contributionDescription": "Furqon Arif Fadillah (System Analyst): perancangan dan implementasi.",
+      "isLead": true
+    },
+    {
+      "id": "pm-10",
+      "projectId": "ukm-dashboard",
+      "memberId": 2,
+      "externalName": "",
+      "affiliation": "internal",
+      "contributionRole": "Frontend Developer",
+      "contributionDescription": "Pricennza (Frontend Developer): perancangan dan implementasi.",
+      "isLead": true
+    },
+    {
+      "id": "pm-11",
+      "projectId": "event-landing",
+      "memberId": 2,
+      "externalName": "",
+      "affiliation": "internal",
+      "contributionRole": "Frontend Developer",
+      "contributionDescription": "Pricennza (Frontend Developer): perancangan dan implementasi.",
+      "isLead": true
+    },
+    {
+      "id": "pm-12",
+      "projectId": "library-api",
+      "memberId": 3,
+      "externalName": "",
+      "affiliation": "internal",
+      "contributionRole": "Backend Developer",
+      "contributionDescription": "Fariel (Backend Developer): perancangan dan implementasi.",
+      "isLead": true
+    },
+    {
+      "id": "pm-13",
+      "projectId": "queue-system",
+      "memberId": 3,
+      "externalName": "",
+      "affiliation": "internal",
+      "contributionRole": "Backend Developer",
+      "contributionDescription": "Fariel (Backend Developer): perancangan dan implementasi.",
+      "isLead": true
+    },
+    {
+      "id": "pm-14",
+      "projectId": "trash-bank",
+      "memberId": 4,
+      "externalName": "",
+      "affiliation": "internal",
+      "contributionRole": "Mobile Developer",
+      "contributionDescription": "Bryan (Mobile Developer): perancangan dan implementasi.",
+      "isLead": true
+    },
+    {
+      "id": "pm-15",
+      "projectId": "study-planner",
+      "memberId": 4,
+      "externalName": "",
+      "affiliation": "internal",
+      "contributionRole": "Mobile Developer",
+      "contributionDescription": "Bryan (Mobile Developer): perancangan dan implementasi.",
+      "isLead": true
+    },
+    {
+      "id": "pm-16",
+      "projectId": "retail-bi",
+      "memberId": 5,
+      "externalName": "",
+      "affiliation": "internal",
+      "contributionRole": "Data Analyst",
+      "contributionDescription": "Eka Putri (Data Analyst): perancangan dan implementasi.",
+      "isLead": true
+    },
+    {
+      "id": "pm-17",
+      "projectId": "survey-analysis",
+      "memberId": 5,
+      "externalName": "",
+      "affiliation": "internal",
+      "contributionRole": "Data Analyst",
+      "contributionDescription": "Eka Putri (Data Analyst): perancangan dan implementasi.",
+      "isLead": true
+    },
+    {
+      "id": "pm-18",
+      "projectId": "logistic-prd",
+      "memberId": 6,
+      "externalName": "",
+      "affiliation": "internal",
+      "contributionRole": "Product Manager",
+      "contributionDescription": "Farhan Ali (Product Manager): perancangan dan implementasi.",
+      "isLead": true
+    },
+    {
+      "id": "pm-19",
+      "projectId": "process-bpmn",
+      "memberId": 6,
+      "externalName": "",
+      "affiliation": "internal",
+      "contributionRole": "Product Manager",
+      "contributionDescription": "Farhan Ali (Product Manager): perancangan dan implementasi.",
+      "isLead": true
     }
   ]
 }
