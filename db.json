@@ -434,58 +434,261 @@
     },
     {
       "id": 2,
-      "name": "Pricennza",
-      "role": "Frontend Developer",
-      "category": "Frontend",
-      "headline": "Frontend Developer | Vue.js & Tailwind CSS",
-      "location": "Depok, Indonesia",
-      "email": "bima@example.com",
+      "name": "Pricenza Alexandria Prestinne",
+      "role": "Business Process & System Analyst",
+      "category": "System Analyst",
+      "headline": "S1 Sistem Informasi | Analisis Proses Bisnis · Tata Kelola Organisasi · Sistem Informasi",
+      "location": "Jakarta, Indonesia",
+      "email": "pricenzaalexie@gmail.com",
       "color": [
-        "#0A66C2",
-        "#38BDF8"
+        "#7A1E2C",
+        "#E5B427"
       ],
       "openToCollab": true,
-      "about": "Frontend developer yang menyukai antarmuka responsif dan aksesibel. Aktif membangun komponen yang dapat dipakai ulang dengan Vue 3.",
+      "about": "Mahasiswi S1 Sistem Informasi Telkom University yang tertarik pada analisis proses bisnis, tata kelola organisasi, dan sistem informasi untuk meningkatkan kinerja organisasi, efisiensi operasional, dan pengambilan keputusan.",
+      "aboutParagraphs": [
+        "Saya mahasiswi Sistem Informasi yang tertarik pada analisis proses bisnis, tata kelola organisasi, dan sistem informasi. Saya senang memanfaatkan teknologi dan data untuk meningkatkan kinerja organisasi, efisiensi operasional, dan pengambilan keputusan.",
+        "Melalui proyek akademik dan pengalaman kepemimpinan, saya mengasah pemikiran analitis, koordinasi pemangku kepentingan, manajemen proyek, penganggaran, dan kolaborasi lintas fungsi. Saya proaktif, adaptif, teliti, dan terus ingin belajar."
+      ],
+      "quickInfo": [
+        {
+          "label": "Domisili",
+          "value": "Jakarta"
+        },
+        {
+          "label": "Kampus",
+          "value": "Telkom University"
+        },
+        {
+          "label": "Fokus Utama",
+          "value": "Proses Bisnis & Tata Kelola TI"
+        },
+        {
+          "label": "Telepon",
+          "value": "087791164895"
+        }
+      ],
+      "highlights": [
+        {
+          "value": "5",
+          "label": "Pengalaman",
+          "sub": "Organisasi, Olahraga & Profesional"
+        },
+        {
+          "value": "COBIT",
+          "label": "Tata Kelola TI",
+          "sub": "SAP ERP & Analisis Proses"
+        },
+        {
+          "value": "340+",
+          "label": "Tiket Terjual",
+          "sub": "Acara Musik Lokal (2024)"
+        },
+        {
+          "value": "DPM",
+          "label": "Divisi Strategis",
+          "sub": "Telkom University"
+        }
+      ],
       "skills": [
         {
-          "name": "Vue.js",
-          "level": 90
+          "name": "Analisis Proses Bisnis",
+          "desc": "Analisis dan pemetaan proses bisnis serta identifikasi kebutuhan."
         },
         {
-          "name": "Tailwind CSS",
-          "level": 88
+          "name": "Tata Kelola TI (COBIT)",
+          "desc": "Tata kelola organisasi dan evaluasi kebijakan berbasis kerangka COBIT."
         },
         {
-          "name": "JavaScript",
-          "level": 85
+          "name": "SAP ERP",
+          "desc": "Pemahaman penggunaan sistem ERP untuk mendukung proses bisnis."
         },
         {
-          "name": "Vite",
-          "level": 75
+          "name": "Dokumentasi & Pelaporan",
+          "desc": "Dokumentasi proses, penulisan laporan, dan evaluasi kegiatan."
+        },
+        {
+          "name": "Analisis Data & Microsoft Office",
+          "desc": "Pengolahan data menggunakan Excel dan perangkat Microsoft Office."
+        },
+        {
+          "name": "Canva & Figma",
+          "desc": "Penyusunan materi visual, presentasi, dan perancangan antarmuka dasar."
+        }
+      ],
+      "skillGroups": [
+        {
+          "title": "Keahlian Teknis",
+          "desc": "Kompetensi analisis proses bisnis, tata kelola TI, dan perangkat pendukung.",
+          "items": [
+            {
+              "name": "Analisis dan pemetaan proses bisnis"
+            },
+            {
+              "name": "Tata kelola TI (COBIT)"
+            },
+            {
+              "name": "SAP ERP"
+            },
+            {
+              "name": "Identifikasi dan analisis kebutuhan"
+            },
+            {
+              "name": "Dokumentasi proses dan penulisan laporan"
+            },
+            {
+              "name": "Analisis data (Excel), Microsoft Office"
+            },
+            {
+              "name": "Canva dan Figma"
+            }
+          ]
+        },
+        {
+          "title": "Soft Skills",
+          "desc": "Kemampuan analitis, koordinasi, kepemimpinan, dan kolaborasi lintas fungsi.",
+          "items": [
+            {
+              "name": "Berpikir analitis dan kritis"
+            },
+            {
+              "name": "Pemecahan masalah"
+            },
+            {
+              "name": "Koordinasi pemangku kepentingan dan proyek"
+            },
+            {
+              "name": "Kepemimpinan dan kerja tim"
+            },
+            {
+              "name": "Komunikasi dan presentasi"
+            },
+            {
+              "name": "Manajemen waktu dan ketelitian"
+            },
+            {
+              "name": "Adaptif dan terus belajar"
+            }
+          ]
         }
       ],
       "experience": [
         {
-          "title": "Frontend Intern",
-          "org": "Software House Jakarta",
-          "period": "2025 · 4 bulan",
-          "desc": "Membangun dashboard internal dengan Vue 3 dan Pinia."
+          "title": "Anggota Divisi Strategis, DPM",
+          "org": "Telkom University",
+          "period": "Mei 2025 – sekarang",
+          "location": "Jakarta, Indonesia",
+          "type": "Organisasi",
+          "desc": "Berperan dalam perencanaan strategis, analisis kebijakan, dan pengawasan tata kelola lembaga mahasiswa.",
+          "points": [
+            "Menyusun dan mengevaluasi rencana strategis tahunan",
+            "Menganalisis kebijakan dan memberi rekomendasi strategis",
+            "Menyelaraskan koordinasi BEM, UKM, dan lembaga mahasiswa",
+            "Menginisiasi forum lintas departemen untuk aspirasi mahasiswa",
+            "Berkontribusi pada Grand Design dan pengawasan tata kelola"
+          ],
+          "tags": [
+            "Strategi",
+            "Tata Kelola",
+            "Koordinasi"
+          ]
+        },
+        {
+          "title": "Duta Wisata Jakarta Barat",
+          "org": "Kantor Wali Kota Jakarta Barat",
+          "period": "10–13 Juni 2025",
+          "location": "Jakarta Barat, Indonesia",
+          "type": "Profesional",
+          "desc": "Menjadi penghubung resmi dan mempresentasikan budaya serta aset wisata Jakarta kepada delegasi Malaysia.",
+          "points": [
+            "Mempresentasikan sejarah, budaya, dan aset wisata Jakarta kepada delegasi Malaysia",
+            "Menjadi penghubung resmi pemerintah dan tamu asing sesuai protokol",
+            "Memandu kunjungan dan memberi penjelasan sejarah",
+            "Turut mempererat hubungan budaya dan citra wisata Jakarta"
+          ],
+          "tags": [
+            "Public Speaking",
+            "Protokoler",
+            "Pariwisata"
+          ]
+        },
+        {
+          "title": "Panitia Acara & Humas, Basketball League",
+          "org": "Telkom University",
+          "period": "Mei – Agustus 2025",
+          "location": "Jakarta, Indonesia",
+          "type": "Kepanitiaan",
+          "desc": "Mengelola teknis acara, promosi media sosial, serta pelaporan turnamen basket antardepartemen.",
+          "points": [
+            "Mengelola pelaksanaan turnamen basket antardepartemen",
+            "Menyusun rundown dan mengatur teknis acara",
+            "Bekerja sama dengan wasit, keamanan, dan unit kampus",
+            "Meningkatkan partisipasi lewat promosi media sosial",
+            "Menyusun laporan pertanggungjawaban dan evaluasi"
+          ],
+          "tags": [
+            "Event Management",
+            "Humas",
+            "Evaluasi"
+          ]
+        },
+        {
+          "title": "Manajer UKM Basket",
+          "org": "Telkom University",
+          "period": "Okt 2024 – April 2025",
+          "location": "Jakarta, Indonesia",
+          "type": "Organisasi",
+          "desc": "Memimpin operasional latihan, kompetisi, logistik, serta pengelolaan anggaran dan koordinasi eksternal UKM Basket.",
+          "points": [
+            "Mengelola latihan, kompetisi, dan logistik harian",
+            "Memimpin koordinasi sparring, turnamen, dan program latihan",
+            "Mengelola anggaran, laporan keuangan, dan proposal dana",
+            "Berkoordinasi dengan pelatih, sponsor, dan pihak kampus",
+            "Membina anggota aktif agar performa dan disiplin terjaga"
+          ],
+          "tags": [
+            "Kepemimpinan",
+            "Penganggaran",
+            "Manajemen Tim"
+          ]
+        },
+        {
+          "title": "Penjual Tiket Acara Musik Lokal",
+          "org": "Jakarta Selatan",
+          "period": "Agustus 2024",
+          "location": "Jakarta Selatan, Indonesia",
+          "type": "Profesional",
+          "desc": "Menjalankan pemasaran, transaksi, dan rekonsiliasi penjualan tiket acara musik lokal.",
+          "points": [
+            "Menjual 340+ tiket lewat pemasaran langsung dan digital",
+            "Menjalankan promosi melalui media sosial dan jaringan pribadi",
+            "Mengelola transaksi tunai dan digital secara akurat",
+            "Menyusun laporan penjualan dan rekonsiliasi tiket bersama penyelenggara"
+          ],
+          "tags": [
+            "Pemasaran",
+            "Transaksi",
+            "Rekonsiliasi"
+          ]
         }
       ],
       "education": [
         {
-          "title": "S1 Sistem Informasi",
-          "org": "Telkom University Jakarta",
-          "period": "2023 – sekarang",
-          "desc": "Peminatan pengembangan perangkat lunak."
+          "title": "S1 Teknik Industri",
+          "org": "Telkom University",
+          "period": "2023 – sekarang"
+        },
+        {
+          "title": "SMA Negeri 101 Jakarta",
+          "org": "MIPA",
+          "period": "2020 – 2023"
         }
       ],
-      "github": "https://github.com/bimapratama",
-      "linkedin": "https://linkedin.com/in/bimapratama",
-      "photo": "",
+      "github": "https://github.com/alexie2125",
+      "linkedin": "",
+      "photo": "/pricenza/foto.jpg",
       "certifications": [],
-      "phone": "",
-      "quickInfo": []
+      "phone": "087791164895"
     },
     {
       "id": 3,
